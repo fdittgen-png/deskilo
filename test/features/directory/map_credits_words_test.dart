@@ -6,6 +6,7 @@ import 'package:deskilo/features/directory/presentation/directory_map.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/device_answers.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -16,6 +17,7 @@ const _nord = PublicWorkspace('nord', 'https://host.example', 'key', {
 });
 
 void main() {
+  setUp(leaveTheFolderQuestionOpen);
   testWidgets('the credits of the map have German names in German', (tester) async {
     await pumpApp(
       tester,

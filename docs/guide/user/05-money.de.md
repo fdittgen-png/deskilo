@@ -2428,7 +2428,7 @@ Sie kommen von einem anderen Programm und möchten Kunden, Lieferanten und Waren
 
 Öffnen Sie **Lager** im Menü, direkt unter **Einkäufe und Lieferanten**. Alles zu Artikeln und Beständen erreichen Sie dort, und nur dort wird es eingerichtet. Ihre Seiten des Alltags stehen direkt unter ihrem Namen; **Berichte** enthält den Lagerwert und den Verfallsbericht, **Einrichtung** die Lagerorte, die Packeinheiten, die Artikelgruppen und die Lagereinstellungen.
 
-- **Lager** zeigt, was nach Artikel, Variante, Charge und Lagerort vorrätig ist, mit der genauen Menge. Die Seite hat zwei Reiter, **Bestand** und **Bewegungen**. **Bewegungen** ist das Protokoll jeder Bewegung; öffnen Sie eine, um zu sehen, was sich bewegt hat, wie gespeichert und wie eingegeben.
+- **Lager** zeigt, was nach Artikel, Variante, Charge und Lagerort vorrätig ist, mit der genauen Menge. Lieferungen eines Artikels ohne Chargencode zählen an ihrem Lagerort zusammen. Die Seite hat zwei Reiter, **Bestand** und **Bewegungen**. **Bewegungen** ist das Protokoll jeder Bewegung; öffnen Sie eine, um zu sehen, was sich bewegt hat, wie gespeichert und wie eingegeben.
 - **Umlagerungen** zeigt die Ware, die zwischen zwei Standorten unterwegs ist; hier lagern Sie Ware um, empfangen, was angekommen ist, und entnehmen Ware.
 - **Artikel** ist das Artikelregister: die Lagereinstellungen jedes Artikels, seine Varianten und seine Lieferantenartikel.
 - **Lagerorte** enthält die Standorte, Zonen, Regale und Fächer mit ihren Adressen.
@@ -3286,7 +3286,7 @@ Sie stellen die Rechnungen des ganzen Arbeitsbereichs aus, mahnen sie und möcht
 
 1. Öffnen Sie die [Rechnungsstellung](app:/invoices).
 2. Lesen Sie **Offen an Sie**: was **Überfällig** und was **Noch nicht fällig** ist.
-3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag öffnet sich mit **Ansehen**, bis dort **Alles ist erledigt.** steht.
+3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag hat eine Schaltfläche, die seine Arbeit öffnet, bis dort **Alles ist erledigt.** steht.
 4. Lesen Sie darunter die Kunden und ihre Rechnungen; tippen Sie auf **Neu** für eine einzelne Rechnung und auf **Mehr** für die anderen Werkzeuge.
 
 **Gut zu wissen**
