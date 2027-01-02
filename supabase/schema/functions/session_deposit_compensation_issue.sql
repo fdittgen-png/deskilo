@@ -39,7 +39,7 @@ begin
   v_vat_totals := jsonb_build_array(jsonb_build_object('percent', 0, 'category', 'O', 'gross_cents', -p_amount,
                     'net_cents', -p_amount, 'vat_cents', 0, 'exemption_reason', public.indemnity_vat_reason(v_lang))
                   || public.vat_components_entry(v_country, 0, -p_amount, 0));
-  select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;
+  v_issuer_name := public.invoice_issued_by(p_deposit.workspace_id, p_actor, v_inv.member_id, v_inv.workspace_name);
   perform pg_advisory_xact_lock(hashtext(p_deposit.workspace_id::text));
   -- the series the owner set up for credit notes, else the invoices' (as invoice_credit_note_whole_core numbers one)
   v_number := public.next_document_number(p_deposit.workspace_id,

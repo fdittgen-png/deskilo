@@ -126,7 +126,14 @@ begin
       using errcode = 'DKI01', detail = 'invoice_feature_disabled';
   end if;
   select * into v_workspace from public.workspaces where id = p_workspace_id;
-  v_lines := public.invoice_lines_for(p_member_id, p_period, p_kind);
+  if p_replaces is null then
+    v_lines := public.invoice_lines_for(p_member_id, p_period, p_kind);
+  else
+    -- what takes the place of a document that stands states its month as it is, credits alone included
+    select coalesce(jsonb_agg(t.line order by t.ord), '[]'::jsonb) into v_lines
+      from jsonb_array_elements(public.invoice_lines_for(p_member_id, p_period)) with ordinality as t(line, ord)
+     where p_kind = 'full' or (p_kind = 'subscription') = (t.line ->> 'kind' is not distinct from 'subscription');
+  end if;
   -- #954 — one representation of the rate on every line: a number,
   -- 0 when the line carried none, so every reader and every export
   -- sees the same thing.
@@ -448,6 +455,7 @@ begin
                              and s.journal = 'credit_note')
          then 'credit_note' else 'invoice' end);
 
+  v_issuer_name := public.invoice_issued_by(p_workspace_id, v_actor, v_subject.id, v_workspace.name);
   v_id := gen_random_uuid();
   v_signature := encode(extensions.digest(convert_to(concat_ws('|',
       v_id::text, v_number, p_workspace_id::text, v_subject.id::text,

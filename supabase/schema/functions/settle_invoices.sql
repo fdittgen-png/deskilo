@@ -119,8 +119,7 @@ begin
       'vat_cents', gross - net) order by percent desc), '[]'::jsonb)
     into v_vat from by_rate;
 
-  select coalesce(display_name, '') into v_issuer_name
-    from public.profiles where id = v_actor.user_id;
+  v_issuer_name := public.invoice_issued_by(p_workspace_id, v_actor, v_subject.id, v_workspace.name);
 
   v_number := public.next_document_number(p_workspace_id, 'invoice');
 
