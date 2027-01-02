@@ -12,7 +12,7 @@ import { sumOf } from './turns.mjs';
  */
 export class StepFailure extends Error {
   constructor(who, step, reason, found = {}) {
-    super(who + ' ' + step + ': ' + reason);
+    super(who + ' ' + step + ': ' + reason, found instanceof Error ? { cause: found } : undefined);
     this.name = 'StepFailure';
     Object.assign(this, { step, expected: found.expected, seen: found.seen ?? reason });
   }
