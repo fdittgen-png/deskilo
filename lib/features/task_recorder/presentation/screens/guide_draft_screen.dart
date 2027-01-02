@@ -155,6 +155,7 @@ class _GuideDraftScreenState extends ConsumerState<GuideDraftScreen> {
       context,
       said,
       replace: true,
+      undo: true,
       action: SnackBarAction(
         key: const ValueKey('guide-undo-last'),
         label: context.l10n.kitCommitUndo,

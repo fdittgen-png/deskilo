@@ -392,6 +392,7 @@ class LevelCanvasFlows {
       context,
       context.l10n.editorWallSaved,
       replace: true,
+      undo: true,
       action: SnackBarAction(
         key: const ValueKey('editor-wall-undo'),
         label: context.l10n.editorWallUndo,

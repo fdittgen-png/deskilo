@@ -50,6 +50,7 @@ class MeSnoozeButton extends ConsumerWidget {
       context,
       context.l10n.meSnoozed,
       replace: true,
+      undo: true,
       action: SnackBarAction(
         key: const ValueKey('me-overview-snooze-undo'),
         label: context.l10n.meSnoozeUndo,

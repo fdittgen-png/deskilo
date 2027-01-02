@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import 'app_durations.dart';
 import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
 import 'kit/kit_metrics.dart';
 import 'me_kit/me_tokens.dart';
+import 'open_modal.dart';
 
 /// The colours of a notice, the mark before its message, and its width where
 /// it does not take the window's, and a small line under the message; without one, a notice has the theme's
@@ -44,8 +46,11 @@ typedef _Look = ({
 ///
 /// A notice closes by itself, with one exception: a refusal that carries its
 /// way out (`wayOut`) waits until the person follows it, closes it, or the
-/// next notice takes its place. One that belongs to its page (`ofPage`) goes
-/// with it, when the person opens another. A bar that comes in at the end of
+/// next notice takes its place. A notice belongs to its page: it goes when the
+/// person opens another, and when a dialog or a sheet opens over the page, whose
+/// buttons it would cover. One that offers an undo (`undo`) stays in both cases, and a
+/// refusal with its way out goes with its page only if it says so (`ofPage`).
+/// A bar that comes in at the end of
 /// the page while a notice stands there goes under it: the notice moves up.
 abstract final class AppSnack {
   /// The notice of each messenger that waits for the person, so that the next
@@ -121,6 +126,8 @@ abstract final class AppSnack {
     /// On a wide window no wider than a sentence needs, for a page that is
     /// itself under a bar across the window (the Demo).
     bool narrow = false,
+    /// Whether [action] takes back what was done: the notice then stays when the page is left.
+    bool undo = false,
   }) {
     final brightness = Theme.of(context).brightness;
     final foreground = AppStatusColors.onSuccessOf(brightness);
@@ -136,6 +143,7 @@ abstract final class AppSnack {
       ),
       replace: replace,
       actions: [?secondaryAction, ?action],
+      undo: undo,
     );
   }
 
@@ -151,9 +159,11 @@ abstract final class AppSnack {
     SnackBarAction? action,
     RefusalAction? wayOut,
     bool ofPage = false,
+    /// As in [success].
+    bool undo = false,
   }) {
-    final notice = _show(context, text, replace: replace, actions: [?action], wayOut: wayOut);
-    if (ofPage || (wayOut?.ofPage ?? false)) _goesWithPage(context, notice);
+    final notice = _show(context, text, replace: replace, actions: [?action], wayOut: wayOut, undo: undo);
+    if (wayOut != null && (ofPage || wayOut.ofPage)) _goesWithPage(context, notice);
   }
 
   /// Takes away what stands on the page of [context] and what still waits
@@ -169,6 +179,7 @@ abstract final class AppSnack {
     required bool replace,
     List<SnackBarAction> actions = const [],
     RefusalAction? wayOut,
+    bool undo = false,
   }) {
     assert(actions.isEmpty || wayOut == null, 'a way out is the only button of its notice');
     final messenger = ScaffoldMessenger.of(context);
@@ -191,12 +202,16 @@ abstract final class AppSnack {
     if (!_follows) {
       _follows = true;
       BottomActionBarInset.height.addListener(_rise);
+      modalsOpened.addListener(_giveWay);
     }
-    final notice = _Notice(
+    late final _Notice notice;
+    notice = _Notice(
       messenger,
       waits: waits,
+      undo: undo,
       above: (bar) => SnackBar(
         persist: waits,
+        onVisible: () => notice.seen = true,
         duration: assisted ? AppDurations.assistedNotice : AppDurations.notice,
         showCloseIcon: assisted || waits,
         closeIconColor: waits ? look?.foreground : null,
@@ -211,13 +226,25 @@ abstract final class AppSnack {
       ),
     );
     _raise(notice);
+    if (!waits && !undo) _goesWithPage(context, notice);
     return notice;
   }
 
   /// Takes [notice] away when the person leaves the page of [context]. Outside a router it stays.
   static void _goesWithPage(BuildContext context, _Notice notice) {
     final router = GoRouter.maybeOf(context);
-    if (router != null) notice.stopWaiting = whenAddressLeft(router, () => _takeAway(notice));
+    if (router == null) return;
+    // What is raised together with the way to another page, or waits behind another notice, is still to be read.
+    notice.stopWaiting = whenAddressLeft(router, () {
+      if (notice.waits || notice.seen) _takeAway(notice);
+    });
+  }
+
+  /// A dialog or a sheet opens over the page: the notices that stand there make room for its buttons.
+  static void _giveWay() {
+    for (final notice in _standing) {
+      if (notice.seen && !notice.waits && !notice.undo) _takeAway(notice);
+    }
   }
 
   /// Takes [notice] away at once; the others of its messenger stay.
@@ -304,12 +331,18 @@ abstract final class AppSnack {
 
 /// A notice from when it is raised until it closes.
 class _Notice {
-  _Notice(this.messenger, {required this.waits, required this.above});
+  _Notice(this.messenger, {required this.waits, required this.undo, required this.above});
 
   final ScaffoldMessengerState messenger;
 
   /// Whether it stays until the person closes it.
   final bool waits;
+
+  /// Whether it offers to take back what was done.
+  final bool undo;
+
+  /// Whether it has come in before the eyes of the person; one that waits behind another has not.
+  bool seen = false;
 
   /// The notice as it stands above a bar of this height; 0 without one.
   final SnackBar Function(double bar) above;

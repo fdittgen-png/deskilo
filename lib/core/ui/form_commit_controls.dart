@@ -170,6 +170,7 @@ mixin _ImmediateCommit<T, W extends StatefulWidget> on State<W> {
         context,
         l10n.kitCommitSaved,
         replace: true,
+        undo: true,
         action: SnackBarAction(
           key: const ValueKey('kit-commit-undo'),
           label: l10n.kitCommitUndo,
