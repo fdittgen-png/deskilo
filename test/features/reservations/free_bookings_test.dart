@@ -84,6 +84,7 @@ void main() {
     await tester.tap(find.byKey(open));
     await tester.pumpAndSettle();
     expect(find.textContaining('Ann still has 2 bookings ahead, the last one on'), findsOneWidget);
+    expect(find.byType(FreeBookingsQuestion), findsOneWidget);
     expect(find.textContaining('2028'), findsOneWidget);
     expect(repository.cancelled, isEmpty);
     await tester.tap(find.byKey(const ValueKey('member-left-free-confirm')));

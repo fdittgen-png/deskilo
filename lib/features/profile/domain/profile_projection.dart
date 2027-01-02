@@ -80,14 +80,6 @@ Set<ProfilePurpose> projectionPurposes(Map<String, dynamic> row) {
   };
 }
 
-/// The name lists write for one `member_profiles` row: the structured name for whoever may read it, since lists feed
-/// documents; else the name the person shows. Empty when the row carries none.
-String nameFromProjection(Map<String, dynamic> row) {
-  final profile = profileFromProjection(row);
-  final full = [profile.identity.firstName.trim(), profile.identity.lastName.trim().toUpperCase()].where((s) => s.isNotEmpty).join(' ');
-  return full.isNotEmpty ? full : profile.displayName;
-}
-
 /// One `member_profiles` row as a [Profile]. Fields of a purpose the
 /// caller does not hold stay at their empty defaults; nothing is read
 /// from outside the group its purpose names.

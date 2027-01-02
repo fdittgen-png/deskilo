@@ -4,10 +4,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/clock.dart' show clockProvider;
-import '../../workspace/providers/workspace_providers.dart';
 import '../application/free_bookings.dart';
 import '../domain/reservation.dart';
 import 'reservation_providers.dart';
+import 'reservation_workspace_seam.dart';
 
 /// The way bookings are freed in the business on screen.
 final freeBookingsProvider = Provider<FreeBookings>(

@@ -11,7 +11,6 @@ import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../../../core/validation/pending_validation.dart';
-import '../../profile/domain/profile_projection.dart';
 import '../domain/invitation_answer.dart';
 import '../domain/member.dart';
 import '../domain/member_term_answer.dart';
@@ -19,6 +18,7 @@ import '../domain/member_term_change.dart';
 import '../domain/membership_repository.dart';
 import '../domain/new_member_defaults.dart';
 import '../domain/overage_policy.dart';
+import 'member_name_row.dart';
 import 'supabase_managed_identity.dart';
 import 'supabase_member_status.dart';
 import 'supabase_workspace_rows.dart';
@@ -182,7 +182,7 @@ mixin SupabaseMembership on SupabaseWorkspaceRows, SupabaseManagedIdentity
     // feed documents, for whoever may read it (the operational group);
     // the display name stays the fallback.
     final nameByUser = {
-      for (final r in profileRows) r['id'] as String: nameFromProjection(r),
+      for (final r in profileRows) r['id'] as String: memberNameOfRow(r),
     };
     return {
       for (final r in memberRows)

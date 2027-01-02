@@ -4,6 +4,7 @@
 import 'package:deskilo/core/demo/data/me_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart' show demoFirstSpaceId;
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/member_left_seam.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
@@ -11,7 +12,6 @@ import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/free_bookings_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:deskilo/core/demo/demo_space_ids.dart' show demoFirstSpaceId;
 
 void main() {
   test('leaving twice writes one notice, and the bookings stay', () async {

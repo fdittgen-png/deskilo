@@ -18,6 +18,7 @@ import 'dart:convert';
 
 import 'package:deskilo/features/profile/data/supabase_profile_repository.dart';
 import 'package:deskilo/features/profile/domain/profile_projection.dart';
+import 'package:deskilo/features/workspace/data/member_name_row.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -117,12 +118,12 @@ void main() {
     };
     final profile = profileFromProjection(row);
     expect((profile.displayName, profile.identity.phone, profile.whatsapp, profile.neverSeen), ('Ann', '', '', false));
-    expect(nameFromProjection(row), 'Ann');
+    expect(memberNameOfRow(row), 'Ann');
   });
 
   test('the name of a list is the structured one where it may be read', () {
     expect(
-      nameFromProjection({
+      memberNameOfRow({
         'id': 'u-1',
         'purposes': ['community', 'operational'],
         'community': {'display_name': 'annie'},
@@ -130,7 +131,7 @@ void main() {
       }),
       'Ann LEE',
     );
-    expect(nameFromProjection({'id': 'u-1', 'purposes': <String>[]}), '');
+    expect(memberNameOfRow({'id': 'u-1', 'purposes': <String>[]}), '');
   });
 
   test('a space mate read carries no billing identity', () async {
