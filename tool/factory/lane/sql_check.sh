@@ -24,6 +24,8 @@ anchored=$(echo "$files" | grep '^supabase/migrations/')
 if [ -n "$anchored" ]; then
   python3 -I "$HOME/.claude/lane-tools/anchor_check.py" $anchored && echo "sql_check: no patch depends on the line breaks of an old function" || status=1
 fi
+# The real database runs all migrations in one session: a helper of the same name as an earlier one needs 'or replace' (1608, 2 Jan).
+[ -z "$anchored" ] || ! grep -nEi '^[[:space:]]*create[[:space:]]+function[[:space:]]+pg_temp\.' $anchored /dev/null || { echo "sql_check: write 'create or replace function pg_temp...' there"; status=1; }
 # A pgTAP file that leaves a guard of posted documents switched off makes a check red that only the merge run knows (25 Dec).
 tests=$(echo "$files" | grep '^supabase/tests/database/')
 if [ -n "$tests" ]; then
