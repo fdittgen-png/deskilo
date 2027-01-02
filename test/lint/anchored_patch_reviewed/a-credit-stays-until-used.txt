@@ -1,0 +1,6 @@
+# Restates invoice_lines_for(uuid, text, text), the lines of one kind of document, and patches invoice_lines_for(uuid, text) at
+# asserted anchors. Compared line by line with the snapshot of the schema before it (supabase/schema/functions, pg_get_functiondef):
+# the three kinds pick the same lines in the same order; new is that credits larger than the charges stay out, and that a credit
+# line names its entry. The lines of the whole month keep every earlier patch. pgTAP 1694 runs the new rule; 169, 208, 211, 212,
+# 364, 528, 957, 966, 972 and 975 the earlier ones.
+invoice_lines_for@1694

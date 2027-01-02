@@ -78,7 +78,7 @@ revoke execute on function public.purchase_credit_paid(uuid, timestamptz) from p
 comment on function public.purchase_credit_paid(uuid, timestamptz) is
   'What was paid back of an approved expense just before the instant.';
 
--- restates 0524
+-- restates 1281
 create or replace function public.payment_left_cents(p_ledger_id uuid)
  returns bigint
  language sql
@@ -94,7 +94,9 @@ as $function$
          end::bigint
     from public.ledger_entries le where le.id = p_ledger_id and le.kind = 'credit';
 $function$;
+revoke execute on function public.payment_left_cents(uuid) from public, anon;
 
+-- restates 1319
 create or replace function public.match_credit_taken_by(p_event_id uuid)
  returns text
  language sql
@@ -111,6 +113,7 @@ as $function$
    order by i.issued_at, i.id
    limit 1;
 $function$;
+revoke execute on function public.match_credit_taken_by(uuid) from public, anon;
 
 select pg_temp.credit_patch('public.match_invoice_part(public.members, uuid, uuid, text, text, integer, uuid)', array[
   array['  if exists (
@@ -151,7 +154,7 @@ select pg_temp.credit_patch('public.invoice_lines_for(uuid, text)', array[
       -- the entry a credit line uses up: credit_held_by reads it
       || case when v_row.kind = ''credit'' then jsonb_build_object(''credit_id'', v_row.entry_id) else ''{}''::jsonb end);']]);
 
--- restates 0142
+-- restates 1319
 create or replace function public.invoice_lines_for(p_member_id uuid, p_period text, p_kind text)
  returns jsonb
  language plpgsql
@@ -174,6 +177,7 @@ begin
   return v_out;
 end;
 $function$;
+revoke execute on function public.invoice_lines_for(uuid, text, text) from public, anon;
 
 select pg_temp.credit_patch('public.preview_invoice(uuid, uuid, text)', array[
   array['public.invoice_lines_for(p_member_id, p_period);', 'public.invoice_lines_for(p_member_id, p_period, ''full'');']]);
@@ -199,6 +203,7 @@ as $function$
      and exists (select 1 from public.ledger_entries c
                   where c.id = p_ob.legacy_member_credit_id and c.amount_cents > public.purchase_credit_paid(c.id));
 $function$;
+revoke execute on function public.purchase_obligation_invoice(public.purchase_obligations) from public, anon;
 
 select pg_temp.credit_patch('public.member_account(uuid)', array[
   array['  select coalesce(sum(le.amount_cents - public.payment_used_cents(le.id)), 0) into v_credit',
@@ -234,8 +239,8 @@ select pg_temp.credit_patch('public.customer_statement_items_of(uuid, uuid[], ti
 select pg_temp.credit_patch('public.customer_statement_moves(uuid, uuid, jsonb, jsonb, timestamptz, text)', array[
   array['                          where x.workspace_id = p_workspace_id and x.member_id = le.member_id
                             and x.period = le.period and x.issued_at = p_at) then ''applied''',
-'                          where x.id = public.credit_held_by(le.id, p_at + interval ''1 microsecond'') and x.issued_at = p_at) then ''applied''
-            when abs(m.na) < abs(m.pa) and public.purchase_credit_paid(m.id, p_at + interval ''1 microsecond'')
+'                          where x.id = public.credit_held_by(le.id, p_at + make_interval(secs => 0.000001)) and x.issued_at = p_at) then ''applied''
+            when abs(m.na) < abs(m.pa) and public.purchase_credit_paid(m.id, p_at + make_interval(secs => 0.000001))
                                             <> public.purchase_credit_paid(m.id, p_at) then ''refunded''']]);
 
 select pg_temp.credit_patch('public.customer_statement_period_v1(uuid, uuid, date, date)', array[
@@ -286,7 +291,7 @@ as $function$
   select coalesce((
     select sum(x.amount_cents) <= 0
       from public.invoices i
-     cross join lateral public.customer_statement_items(i.workspace_id, i.member_id, p_at + interval '1 microsecond') x
+     cross join lateral public.customer_statement_items(i.workspace_id, i.member_id, p_at + make_interval(secs => 0.000001)) x
      where i.id = p_invoice_id and x.currency = i.currency
        -- a credit that came with a payment still to be decided is nobody's yet
        and not (x.kind = 'credit' and public.match_credit_waits(x.item_id))

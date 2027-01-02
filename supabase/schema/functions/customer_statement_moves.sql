@@ -41,8 +41,8 @@ AS $function$
             when exists (select 1 from public.ledger_credit_moves cm
                           where (cm.from_credit_id = m.id or cm.reversal_ledger_id = m.id) and cm.moved_at = p_at) then 'moved'
             when exists (select 1 from public.invoices x
-                          where x.id = public.credit_held_by(le.id, p_at + interval '1 microsecond') and x.issued_at = p_at) then 'applied'
-            when abs(m.na) < abs(m.pa) and public.purchase_credit_paid(m.id, p_at + interval '1 microsecond')
+                          where x.id = public.credit_held_by(le.id, p_at + make_interval(secs => 0.000001)) and x.issued_at = p_at) then 'applied'
+            when abs(m.na) < abs(m.pa) and public.purchase_credit_paid(m.id, p_at + make_interval(secs => 0.000001))
                                             <> public.purchase_credit_paid(m.id, p_at) then 'refunded'
             when abs(m.na) > abs(m.pa) then 'freed'
             else 'allocated'

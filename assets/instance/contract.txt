@@ -6709,7 +6709,7 @@ routine public.customer_order_type_set(p_workspace_id uuid, p_order customer_ord
 routine public.customer_order_v1(p_workspace_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:743a7342d760
 routine public.customer_orders_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:4fca48999865
 routine public.customer_orders_v1(p_workspace_id uuid, p_status text, p_counts boolean, p_type text, p_late boolean) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:274a3afd198e
-routine public.customer_owes_nothing(p_invoice_id uuid, p_at timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:50f246f07bde
+routine public.customer_owes_nothing(p_invoice_id uuid, p_at timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:d654e16cb5c8
 routine public.customer_quote_actor(p_workspace uuid) -> members | function | definer | stable | exec:service_role | body:960642c8bb9a
 routine public.customer_quote_decide(p_workspace_id uuid, p_quote_id uuid, p_revision integer, p_decision text, p_decided_on date, p_source text, p_evidence text, p_recorder uuid) -> jsonb | function | definer | volatile | exec:service_role | body:2d2bf96c5a5e
 routine public.customer_quote_dry_run(p_workspace uuid, p_actor members, p_subject uuid, p_lines jsonb, p_on date, p_abroad jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:a01ae2464a42
@@ -6728,7 +6728,7 @@ routine public.customer_record_owner(p_workspace_id uuid, p_subject uuid) -> tex
 routine public.customer_statement_items(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamp with time zone) -> TABLE(currency text, kind text, item_id uuid, amount_cents bigint, sort_at timestamp with time zone, sort_key text, line jsonb) | function | definer | stable | exec:service_role | body:178e5e38d194
 routine public.customer_statement_items_keyed(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:9766143b001c
 routine public.customer_statement_items_of(p_workspace_id uuid, p_member_ids uuid[], p_cutoff timestamp with time zone) -> TABLE(member_id uuid, currency text, kind text, item_id uuid, amount_cents bigint, sort_at timestamp with time zone, sort_key text, line jsonb) | function | definer | stable | exec:service_role | body:8b9f92c84346
-routine public.customer_statement_moves(p_workspace_id uuid, p_member_id uuid, p_prev jsonb, p_next jsonb, p_at timestamp with time zone, p_tz text) -> jsonb | function | definer | stable | exec:service_role | body:0da62ea36e91
+routine public.customer_statement_moves(p_workspace_id uuid, p_member_id uuid, p_prev jsonb, p_next jsonb, p_at timestamp with time zone, p_tz text) -> jsonb | function | definer | stable | exec:service_role | body:2696ec867357
 routine public.customer_statement_period_v1(p_workspace_id uuid, p_member_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4b02d3af4f88
 routine public.customer_statement_v1(p_workspace_id uuid, p_member_id uuid, p_as_of date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:03afcf2f0b4c
 routine public.customer_vat_check(p_member_id uuid, p_vat_id text) -> jsonb | function | definer | stable | exec:service_role | body:2a85b7e23511

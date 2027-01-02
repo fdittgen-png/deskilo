@@ -9,7 +9,7 @@ AS $function$
   select coalesce((
     select sum(x.amount_cents) <= 0
       from public.invoices i
-     cross join lateral public.customer_statement_items(i.workspace_id, i.member_id, p_at + interval '1 microsecond') x
+     cross join lateral public.customer_statement_items(i.workspace_id, i.member_id, p_at + make_interval(secs => 0.000001)) x
      where i.id = p_invoice_id and x.currency = i.currency
        -- a credit that came with a payment still to be decided is nobody's yet
        and not (x.kind = 'credit' and public.match_credit_waits(x.item_id))

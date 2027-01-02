@@ -6,7 +6,7 @@
 -- figure of the overview, on the customer's own page and for the reminders. Three orders of 100.00: one credited whole of
 -- which 40.00 were paid back, one whose last 60.00 were given up, one whose last 60.00 wait for their approval. Rolled back.
 begin;
-select plan(103);
+select plan(104);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00574200' || lpad(n::text, 4, '0'))::uuid;
@@ -220,7 +220,10 @@ select is(pg_temp.as_user(1, format('select public.record_invoice_reminder(%L)::
 select is(pg_temp.as_user(1, format('select public.begin_reminder_email_v1(%L, %L, 1, %L, %L)::text', pg_temp.u(101), pg_temp.inv('c'), 'en', pg_temp.u(901))),
   'ERR 22023', '... nor sent');
 select is(pg_temp.answer('c', 'invoice_payment', false), 'ok', 'the payment is refused');
-select is(pg_temp.reminder('c'), 'overdue free 6000 0 1', 'the invoice is asked for again');
+select is((select string_agg(x.kind || ' ' || x.amount_cents, ', ' order by x.kind, x.amount_cents) || ' = ' || sum(x.amount_cents)
+             from public.customer_statement_items(pg_temp.u(101), pg_temp.u(203), now() + interval '30 days') x),
+  'credit -6000, invoice 6000 = 0', 'the 60.00 that came in stay theirs, assigned to nothing, beside the 60.00 that are open');
+select is(pg_temp.reminder('c'), 'overdue in_credit 6000 0 none', 'so the payment waits no more, and nobody is reminded who owes nothing on the whole');
 select is(pg_temp.listed('c'), 'to_collect 6000 0 0', '... and listed so');
 do $s$ begin perform pg_temp.pay('c', 6000, 'exact'); end $s$;
 select is(pg_temp.answer('c', 'invoice_payment', true), 'ok', 'paid again, the payment is approved');
