@@ -476,6 +476,7 @@ defined,public.hmrc_submissions,declaration_id,public.vat_declarations,id,hmrc_s
 defined,public.hmrc_submissions,workspace_id,public.workspaces,id,hmrc_submissions_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.identity_bindings,installation_id,public.installation_identity,installation_id,identity_bindings_installation_id_fkey,NO ACTION,NO ACTION,true
 defined,public.identity_bindings,local_user_id,auth.users,id,identity_bindings_local_user_id_fkey,CASCADE,NO ACTION,true
+defined,public.identity_status_outbox,handled_by,auth.users,id,identity_status_outbox_handled_by_fkey,SET NULL,NO ACTION,true
 defined,public.identity_status_outbox,target_installation_id,public.enrolled_installations,installation_id,identity_status_outbox_target_installation_id_fkey,NO ACTION,NO ACTION,true
 defined,public.installation_features,feature_key,public.feature_registry_entries,feature_key,installation_features_feature_key_fkey,CASCADE,NO ACTION,true
 defined,public.instance_delegates,granted_by,auth.users,id,instance_delegates_granted_by_fkey,SET NULL,NO ACTION,true

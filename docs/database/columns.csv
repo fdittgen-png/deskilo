@@ -2973,6 +2973,9 @@ public,identity_status_outbox,table,18,company_id,uuid,false,,,,false,,
 public,identity_status_outbox,table,19,site_id,uuid,false,,,,false,,
 public,identity_status_outbox,table,20,created_by_user,uuid,false,,,,false,,
 public,identity_status_outbox,table,21,modified_by_user,uuid,false,,,,false,,
+public,identity_status_outbox,table,22,handled_at,timestamp with time zone,false,,,,false,,When an operator settled the refused message in another way; null while it waits or was never refused.
+public,identity_status_outbox,table,23,handled_by,uuid,false,,,,false,auth.users.id,The operator who settled it; null once that account is gone.
+public,identity_status_outbox,table,24,handled_note,text,false,,,,false,,"With whom and how it was settled, in the words of the operator."
 public,installation_features,table,1,feature_key,text,true,,,,true,public.feature_registry_entries.feature_key,
 public,installation_features,table,2,enabled,boolean,true,,,,false,,
 public,installation_features,table,3,created_datetime,timestamp with time zone,true,now(),,,false,,

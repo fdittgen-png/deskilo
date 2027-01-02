@@ -31,6 +31,7 @@ file, worked out by hand before the first run.
 | 6 The app's own checks | the reconciliation and the check of the month report nothing. Fault: an online payment without its entry in the account | 2026-12-28 | a97d55915f |
 | 7 A closed month stays | every answer of the month, and its journal, return, export and customer statements word for word, after the next months. Fault: a document dated into closed June | 2026-12-28 | a97d55915f |
 | 8 Each reads only its own | three owners, a member of the staff without finances and a customer: every table that carries a business, and the reading functions that need no more than a business and days. Fault: a policy that opens the invoices | 2026-12-28 | a97d55915f |
+| A sale followed from every end | a place in a class, an hour in a hired room, a rent with its deposit, a class taught by a freelancer, a linked order of goods, an invoice paid online: from the booking, the invoice, the bill at the partner and the money on each side the same documents are reached, read by the owner of each business; none leads to another customer. Nobody reads who the customers and suppliers of another business are or what its goods cost. Faults: a bill that lost its invoice, a policy that opens the bills | 2027-01-01 | f86993be48 |
 
 No point is marked `todo` in the file: the app answers what is asked for in each of these cycles.
 
@@ -38,6 +39,7 @@ No point is marked `todo` in the file: the app answers what is asked for in each
 
 The test runs on the server alone, with invented businesses. It says nothing about these cycles:
 
+- what a freelancer sells to people of their own in a room they hire: the app does not hold it yet (#5166), so the trace of a room ends at the payment for it;
 - the screens and the printed papers: that a person finds each step, and that an invoice, a statement or a fee statement reads right on paper;
 - a real provider of online payments, with its own settlement and fees; here the server is told what a provider would report;
 - the export read into a real accountant's program; here only what the app hands over is compared;
