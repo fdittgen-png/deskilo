@@ -12,6 +12,7 @@ import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/act_trace.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../application/bound_reservation.dart' show BoundReservation;
 import '../../application/change_reservation.dart';
 import '../../domain/booking_success_text.dart';
 import '../../domain/own_booking_removal.dart';
@@ -79,24 +80,16 @@ Future<void> openMySeat(
     await requestBookingDeletion(context, ref, mine, bound: bound);
     return;
   }
-  final goAhead = await askBeforeCancelling(context, mine, cancelling: action == MySeatAction.cancel);
-  if (goAhead == null || !context.mounted) return;
-  CancelScope? scopeOfCancel;
-  if (action == MySeatAction.cancel) {
-    final repeats = mine.seriesId != null;
-    scopeOfCancel = goAhead.asked && !repeats
-        ? CancelScope.thisOne
-        : await CancelScopeQuestion.ask(context, ref, mine, repeats: repeats);
-    if (scopeOfCancel == null || !context.mounted) return;
-  }
+  final cancel = action == MySeatAction.cancel ? await _askedToCancel(scope, bound, mine) : null;
+  if ((action == MySeatAction.cancel && cancel == null) || !context.mounted) return;
   // #1881 — the attempt before the command, its real answer after.
   final command = myReservationCommand(action);
   final recorded = command == null
       ? null
       : taskObserver.attempt(command.action);
   try {
-    await switch (scopeOfCancel) {
-      final chosen? => bound.withReservations((r) => cancelReservation(r, mine, scope: chosen)),
+    await switch (cancel) {
+      (goAhead: _, scope: final chosen) => bound.withReservations((r) => cancelReservation(r, mine, scope: chosen)),
       null => bound.perform(action, mine.id),
     };
     if (command != null) recorded?.resolve(command.done);
@@ -132,7 +125,25 @@ Future<void> openMySeat(
   if (!context.mounted || !await bound.isCurrent()) return;
   invalidateBookingData(ref);
   if (context.mounted) AppSnack.success(context, _done(context, action, seat, mine), replace: true);
-  goAhead.cancelled();
+  cancel?.goAhead.cancelled();
+}
+
+/// What the person answers before their own booking [mine] is cancelled: the go-ahead, and which dates go. Null when they
+/// keep it, or when the business on screen is no longer that of [bound], which is said instead of asking.
+Future<({CancelGoAhead goAhead, CancelScope scope})?> _askedToCancel(
+  SeatActionScope scope,
+  BoundReservation bound,
+  Reservation mine,
+) async {
+  final SeatActionScope(:context, :ref) = scope;
+  if (!await scope.stillBound(bound) || !context.mounted) return null;
+  final goAhead = await askBeforeCancelling(context, mine);
+  if (goAhead == null || !context.mounted) return null;
+  final repeats = mine.seriesId != null;
+  final chosen = goAhead.asked && !repeats
+      ? CancelScope.thisOne
+      : await CancelScopeQuestion.ask(context, ref, mine, repeats: repeats);
+  return chosen == null ? null : (goAhead: goAhead, scope: chosen);
 }
 
 /// What a person reads once [action] on their own booking [mine] of [seat] is done.

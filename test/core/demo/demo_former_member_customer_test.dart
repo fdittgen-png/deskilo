@@ -116,7 +116,8 @@ void main() {
     // among the customers, with until when she was a member
     demo.read(routerProvider).go(Routes.moneyCustomers);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Ellie Hughes'), findsWidgets);
+    // a customer is listed with the family name in capitals
+    expect(find.textContaining('Ellie HUGHES'), findsOneWidget);
     expect(find.textContaining('Was a member until'), findsNWidgets(2), reason: 'Callum and Ellie');
 
     // invoiced on the same record
