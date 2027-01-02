@@ -9,6 +9,7 @@ import 'dart:ui' show Tristate;
 
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
+import 'package:deskilo/core/ui/app_snack.dart';
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/room_booked_span.dart';
@@ -461,7 +462,7 @@ void main() {
     await _tap(tester, _key('planner-discard'));
     expect(await _draft(studio), isEmpty);
     expect(_drawn(tester), ['Yoga 19 10:00', 'Pilates 19 12:00']);
-    await press(tester, find.widgetWithText(SnackBarAction, 'Undo'));
+    await press(tester, find.widgetWithText(UndoAction, 'Undo'));
     expect(_drawn(tester), ['Pilates 19 12:00', 'Yoga 20 10:00 waiting']);
   });
 
