@@ -87,9 +87,16 @@ Future<void> _give(DemoItemGroups groups, Map<String, Object?> parameters) async
   await groups.save('ws-1', requestId: 'r-give', groupId: drinks.id, expectedRevision: drinks.revision, body: ItemGroupDraft(name: drinks.name, parentId: drinks.parentId, parameters: parameters));
 }
 
+/// Brings the control [key] into view, scrolling to a row the list has not built yet, and taps it.
 Future<void> _tap(WidgetTester tester, String key) async {
-  await tester.ensureVisible(find.byKey(ValueKey(key)));
-  await tester.tap(find.byKey(ValueKey(key)));
+  final it = find.byKey(ValueKey(key));
+  await _frames(tester); // a field just typed in scrolls itself back into view first
+  if (it.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(it, 120, scrollable: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).last);
+  }
+  await tester.ensureVisible(it);
+  await tester.pump(); // the list has moved only after a frame
+  await tester.tap(it);
   await _frames(tester);
 }
 
@@ -399,6 +406,24 @@ void main() {
         await _tap(tester, 'item-group-delete');
         expect((await w.groups('ws-1')).map((g) => g.name), isNot(contains('Gift baskets')));
       });
+
+      // ids of new groups are random: one before every other, one after them
+      for (final id in const ['00000000-0000-4000-8000-000000000001', 'ffffffff-ffff-4fff-8fff-ffffffffffff']) {
+        testWidgets('a new group stands at its name and the last row can be opened, with the id ${id[0]}…', (tester) async {
+          final w = await _open(
+            tester,
+            size,
+            seed: (groups) async {
+              await groups.save('ws-1', requestId: 'r-first', groupId: id, expectedRevision: 0, body: const ItemGroupDraft(name: 'Bakery', parentId: null, parameters: {}));
+              await groups.save('ws-1', requestId: 'r-sub', groupId: '${id[0]}-sub', expectedRevision: 0, body: const ItemGroupDraft(name: 'Cold drinks', parentId: 'demo-group-drinks', parameters: {}));
+              await groups.save('ws-1', requestId: 'r-last', groupId: '${id[0]}-last', expectedRevision: 0, body: const ItemGroupDraft(name: 'Zero waste', parentId: null, parameters: {}));
+            },
+          );
+          expect((await w.groups('ws-1')).map((g) => g.name), ['Bakery', 'Drinks', 'Cold drinks', 'Hot drinks', 'Homeware', 'Zero waste']);
+          await _tap(tester, 'item-group-${id[0]}-last');
+          expect(find.byKey(const ValueKey('item-group-delete')), findsOneWidget, reason: 'the page of the group is open');
+        });
+      }
 
       testWidgets('the tag mode of an item comes from its group, is overridden on the item and goes back; a tag per piece needs tracking by piece', (tester) async {
         final w = await _open(
