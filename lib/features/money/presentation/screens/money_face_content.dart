@@ -23,6 +23,7 @@ import '../widgets/bill_view.dart';
 import '../widgets/documents_face.dart';
 import '../widgets/expense_schedule_sheet.dart';
 import '../widgets/invoice_overview.dart';
+import '../widgets/membership_pause_notice.dart';
 import '../widgets/money_faces_view.dart';
 import '../widgets/my_credits_table.dart';
 import '../widgets/my_finances_link_card.dart';
@@ -79,6 +80,8 @@ class MoneyFaceContent {
             ? null
             : () => ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.invoices),
         cards: [
+          // the reader's own pause before what it leaves to pay
+          MembershipPauseNotice(memberId: data.member?.id),
           ...data.attemptsCard,
           if (data.account case final account? when account.isNotable)
             AccountCard(
@@ -241,6 +244,7 @@ class MoneyFaceContent {
   List<Widget> billChildren() {
     final account = data.account;
     return [
+      MembershipPauseNotice(memberId: data.member?.id),
       if (account != null && account.isNotable) ...[
         AccountCard(account: account, currencyCode: data.currencyCode),
         const SizedBox(height: AppSpacing.sm),
