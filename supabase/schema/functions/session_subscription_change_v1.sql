@@ -32,13 +32,13 @@ begin
   if v_s.revision is distinct from p_expected_revision then
     perform public.refuse('DKO11', jsonb_build_object('reason', 'revision', 'revision', v_s.revision), 'the subscription moved');
   end if;
-  if v_s.state = 'cancelled' or (p_action = 'resume') = (v_s.state = 'active') then
+  if v_s.state = 'cancelled' or (p_action = 'resume' and v_s.state = 'active') or (p_action = 'pause' and v_s.state = 'paused') then
     perform public.refuse('DKO07', jsonb_build_object('reason', 'not_now', 'state', v_s.state), 'the subscription is not in a state for this');
   end if;
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
   update public.session_subscriptions
      set state = case p_action when 'pause' then 'paused' when 'cancel' then 'cancelled' else 'active' end,
-         state_from = case when p_action = 'resume' then null else p_from end,
+         state_from = case when p_action = 'resume' then null else least(state_from, p_from) end,
          end_date = case when p_action = 'cancel' then greatest(p_from - 1, start_date) else end_date end,
          revision = revision + 1
    where id = v_s.id

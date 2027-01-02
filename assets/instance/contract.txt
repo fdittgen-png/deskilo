@@ -9332,11 +9332,11 @@ routine public.session_setting_minutes(p_workspace_id uuid, p_key text) -> inter
 routine public.session_shared_room_guard() -> trigger | function | definer | volatile | exec:service_role | body:3db73989c3c4
 routine public.session_state_occupies(p_state text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:77bc07e0a897
 routine public.session_subscription_bill(p_sub session_subscriptions, p_period text) -> boolean | function | definer | volatile | exec:service_role | body:739fef58e188
-routine public.session_subscription_change_v1(p_workspace_id uuid, p_request_id uuid, p_subscription_id uuid, p_expected_revision integer, p_action text, p_from date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:98d9fa9b2792
+routine public.session_subscription_change_v1(p_workspace_id uuid, p_request_id uuid, p_subscription_id uuid, p_expected_revision integer, p_action text, p_from date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:078435dd841d
 routine public.session_subscription_end(p_s session_subscriptions, p_end date, p_request_id uuid, p_by uuid) -> session_subscriptions | function | definer | volatile | exec:service_role | body:b2c05d77f1e6
 routine public.session_subscription_end_v1(p_workspace_id uuid, p_request_id uuid, p_subscription_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5df3640aa7ff
 routine public.session_subscription_follow_month() -> trigger | function | definer | volatile | exec:service_role | body:6bd8bc749aef
-routine public.session_subscription_later_months_back(p_subscription uuid, p_period text) -> void | function | definer | volatile | exec:service_role | body:99e25840ce16
+routine public.session_subscription_later_months_back(p_subscription uuid, p_period text) -> void | function | definer | volatile | exec:service_role | body:20a0937fb810
 routine public.session_subscription_month(p_sub session_subscriptions, p_period text, p_due date, p_request_id uuid) -> session_entitlements | function | definer | volatile | exec:service_role | body:c73c12489884
 routine public.session_subscription_month_end(p_s session_subscriptions) -> date | function | definer | stable | exec:service_role | body:182acadd405f
 routine public.session_subscription_open_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_start date, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bd3b7f36cc56

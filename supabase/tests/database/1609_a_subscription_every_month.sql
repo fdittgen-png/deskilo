@@ -3,7 +3,7 @@
 -- the night run bills each further month once, run twice, a day late and over the turn of the year; a further month may be
 -- used at once and pays for no new booking while the subscription is behind; it ends at the end of a month or with its sale.
 begin;
-select plan(76);
+select plan(80);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001609' || lpad(n::text, 4, '0'))::uuid;
@@ -93,7 +93,7 @@ grant execute on all functions in schema pg_temp to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'monthly1609-' || n || '@example.test',
-       '', now(), now(), now() from generate_series(1, 21) n;
+       '', now(), now(), now() from generate_series(1, 23) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, default_locale) values
   (pg_temp.u(101), 'Studio Mois', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev',
@@ -128,12 +128,14 @@ select pg_temp.u(700 + n), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_te
        'scheduled', 1500, 'EUR'
   from (values (1, '2031-11-25 10:00+01'::timestamptz), (2, '2031-11-26 10:00+01'), (3, '2031-12-02 10:00+01'),
                (4, '2031-12-30 10:00+01'), (5, '2031-11-30 10:00+01'),
-               (6, '2032-03-20 10:00+01'), (7, '2032-04-10 10:00+02')) v(n, s);
+               (6, '2032-03-20 10:00+01'), (7, '2032-04-10 10:00+02'),
+               (8, '2032-03-31 18:00+02')) v(n, s);
 insert into public.class_public_workspaces (workspace_id) values (pg_temp.u(101));
 insert into public.class_teacher_opt_ins (workspace_id, practitioner_id, member_id, account_id)
 values (pg_temp.u(101), pg_temp.u(501), pg_temp.u(201), pg_temp.u(1));
 insert into public.class_listings (workspace_id, session_id, practitioner_id, service_id, audience)
-select pg_temp.u(101), pg_temp.u(700 + n), pg_temp.u(501), pg_temp.u(301), 'members' from generate_series(1, 7) n;
+select pg_temp.u(101), pg_temp.u(700 + n), pg_temp.u(501), pg_temp.u(301), case when n = 8 then 'registered' else 'members' end
+  from generate_series(1, 8) n;
 insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, price_minor, currency, catalogue_item_id) values
   (pg_temp.u(901), pg_temp.u(101), 'session_pass', 'Cinq cours', 5, 60, 6000, 'EUR', null),
   (pg_temp.u(903), pg_temp.u(101), 'membership', 'Abonnement', null, null, 6900, 'EUR', pg_temp.u(301)),
@@ -307,13 +309,34 @@ do $$ begin perform pg_temp.run_as(20, format('select public.cancel_session_book
 do $$ begin perform pg_temp.night(); end $$;
 select is(pg_temp.stands(220), 'cancelled 2032-03-31 / 2032-03 active, 2032-04 revoked / 1',
   'the booking given back before the month begins, the night run credits it');
+-- two customers who are no members bought online
+insert into public.setting_values (scope, workspace_id, key, value, note)
+values ('workspace', pg_temp.u(101), 'sessions.guest_purchases', 'true'::jsonb, 'the studio sells to guests');
+create function pg_temp.guest(n int) returns public.session_subscriptions language sql as $f$
+  select s.* from public.session_subscriptions s join public.class_guest_keys g on g.member_id = s.member_id where g.account_id = pg_temp.u(n)
+$f$;
+create function pg_temp.guest_ends(n int, p_req int, p_of int) returns text language sql as $f$
+  select pg_temp.run_as(n, format('select public.session_subscription_end_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req), (pg_temp.guest(p_of)).id))
+$f$;
+select is((select string_agg(pg_temp.f(pg_temp.run_as(n, format('select public.class_buy_v1(%L, %L, %L, %L, %L::jsonb, true)::text', pg_temp.u(101),
+    pg_temp.u(1060 + n), pg_temp.u(708), pg_temp.u(903), '{"first_name": "Gaston", "last_name": "Roux", "street": "2 rue Y", "postal_code": "69001", "city": "Lyon", "country_code": "fr"}')),
+    'state'), ' ') from generate_series(22, 23) n) || ' ' || (pg_temp.guest(22)).state, 'held held active', 'two customers without membership buy it online');
+select is(pg_temp.guest_ends(23, 1070, 22), 'ERR DKN01', 'neither ends the subscription of the other');
+select is(pg_temp.f(pg_temp.guest_ends(22, 1071, 22), 'end_date') || ' ' || (pg_temp.guest(22)).state || ' ' || (pg_temp.guest(23)).state,
+  '2032-03-31 cancelled active', 'each ends the own one');
 -- a subscription that is paused
+do $$ begin perform pg_temp.run_as(1, format('select public.session_subscription_change_v1(%L, %L, %L, 1, ''pause'', ''2032-05-01'')::text',
+  pg_temp.u(101), pg_temp.u(1072), (pg_temp.sub(202)).id)); end $$;
+select is(pg_temp.f(pg_temp.run_as(1, format('select public.session_subscription_change_v1(%L, %L, %L, 2, ''cancel'', ''2032-07-01'')::text',
+  pg_temp.u(101), pg_temp.u(1073), (pg_temp.sub(202)).id)), 'state') || ' ' || (pg_temp.sub(202)).end_date || ' ' || (pg_temp.sub(202)).state_from,
+  'cancelled 2032-06-30 2032-05-01', 'the desk ends one that is paused, and it stays paused until then');
 do $$ begin perform pg_temp.run_as(1, format('select public.session_subscription_change_v1(%L, %L, %L, 1, ''pause'', ''2032-04-01'')::text',
   pg_temp.u(101), pg_temp.u(1056), (pg_temp.sub(221)).id)); end $$;
 select is(pg_temp.f(pg_temp.ends(21, 1057, 221), 'state') || ' ' || (pg_temp.sub(221)).end_date, 'cancelled 2032-03-31', 'a paused subscription is ended too');
 do $$ begin perform pg_temp.clock('2032-05-02'); end $$;
 do $$ begin perform pg_temp.night(); end $$;
-select is(pg_temp.months(221), '2032-03 active, 2032-04 revoked', 'and has no invoice for May');
+select is(pg_temp.months(221) || ' / ' || pg_temp.months(202), '2032-03 active, 2032-04 revoked / 2032-01 active, 2032-02 active, 2032-03 active, 2032-04 active',
+  'and neither has an invoice for May');
 select is(pg_temp.months(214) || ' / ' || pg_temp.months(217), '2032-03 active, 2032-04 revoked / 2032-03 active, 2032-04 revoked',
   'what was ended has no further month');
 

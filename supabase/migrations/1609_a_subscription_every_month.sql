@@ -345,9 +345,11 @@ begin
              join public.session_entitlements e on e.id = p.entitlement_id
             where p.subscription_id = p_subscription and e.state <> 'revoked'
               and p.period > p_period
-              and not exists (select 1 from public.session_entitlement_uses u where u.entitlement_id = e.id and u.state = 'used')
             order by p.period
   loop
+    -- a booking takes its month under the same lock: who comes second sees what the first one did
+    perform 1 from public.session_entitlements e where e.id = r.entitlement_id for update;
+    continue when exists (select 1 from public.session_entitlement_uses u where u.entitlement_id = r.entitlement_id and u.state = 'used');
     update public.session_entitlements e set state = 'revoked', revision = e.revision + 1
      where e.id = r.entitlement_id and e.state <> 'revoked';
     if not exists (select 1 from public.invoices c where c.credit_of_invoice_id = r.invoice_id and c.voided_at is null) then
@@ -478,10 +480,14 @@ begin
   end if;
   execute v_def;
 
-  -- ended by the desk: what was billed after the end is credited
+  -- ended by the desk, also while it is paused, and then what is paused stays so until the end: what was billed after the end
+  -- is credited
   v_def := pg_temp.place_replace(
     pg_get_functiondef('public.session_subscription_change_v1(uuid, uuid, uuid, int, text, date)'::regprocedure),
-    'p_action,\s*p_from,\s*v_me\);',
+    '\(p_action\s*=\s*''resume''\)\s*=\s*\(v_s\.state\s*=\s*''active''\)',
+    $new$(p_action = 'resume' and v_s.state = 'active') or (p_action = 'pause' and v_s.state = 'paused')$new$);
+  v_def := pg_temp.place_replace(v_def, 'then\s+null\s+else\s+p_from\s+end', 'then null else least(state_from, p_from) end');
+  v_def := pg_temp.place_replace(v_def, 'p_action,\s*p_from,\s*v_me\);',
     E'\\&\n  if p_action = ''cancel'' then perform public.session_subscription_settle_end(v_s); end if;');
   if v_def is null then
     raise exception '1609: the change of a subscription is not as expected' using errcode = 'DKG11';
