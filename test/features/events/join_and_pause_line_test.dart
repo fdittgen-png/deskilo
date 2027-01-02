@@ -87,7 +87,7 @@ void main() {
   test('a request taken back with its pause says that the pause does not come, not that it is asked for', () {
     final l10n = lookupAppLocalizations(const Locale('en'));
     const asked = {'after': 'paused', 'effective_on': '2027-01-05', 'until': '2027-02-09'};
-    final day = AppFormat(locale: 'en', currencyCode: 'EUR').date(DateTime(2027, 1, 5));
+    final day = const AppFormat(locale: 'en', currencyCode: 'EUR').date(DateTime(2027, 1, 5));
     expect(
       _line(l10n, EventType.memberStatusChange, {...asked, ..._calledOff}, EventStatus.withdrawn),
       l10n.eventMemberPauseCalledOff('Bruno', day),

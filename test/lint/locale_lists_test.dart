@@ -250,7 +250,7 @@ void main() {
       'lib/features/help/presentation/help_assets.dart',
       'web/boot_status.js',
       'supabase/functions/send-push/index.ts',
-      'lib/features/workspace/presentation/widgets/invite_sheet.dart',
+      'lib/features/workspace/presentation/widgets/invitation_text.dart',
     ]) {
       expect(text, contains(site), reason: site);
     }

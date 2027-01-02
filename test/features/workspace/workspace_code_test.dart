@@ -107,13 +107,18 @@ void main() {
     expect(find.text('Owner invite'), findsNothing);
   });
 
+  /// Goes to the field of a new ID: the menu of the page, its line, and yes to the question what that ends.
+  Future<void> askForNewId(WidgetTester tester) async {
+    for (final step in const ['workspace-code-more', 'workspace-code-edit', 'workspace-code-change-go']) {
+      await tester.tap(find.byKey(ValueKey(step)));
+      await tester.pumpAndSettle();
+    }
+  }
+
   testWidgets('owner sets a new alphanumeric ID', (tester) async {
     final workspace = await pumpWorkspaceCode(tester);
 
-    // The role segments (#0030) push this button below the test fold.
-    await tester.ensureVisible(find.text('Change workspace ID'));
-    await tester.tap(find.text('Change workspace ID'));
-    await tester.pumpAndSettle();
+    await askForNewId(tester);
     await tester.enterText(find.byType(TextField), 'KRAFTWERK7');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
@@ -126,9 +131,7 @@ void main() {
       (tester) async {
     final workspace = await pumpWorkspaceCode(tester);
 
-    await tester.ensureVisible(find.text('Change workspace ID'));
-    await tester.tap(find.text('Change workspace ID'));
-    await tester.pumpAndSettle();
+    await askForNewId(tester);
     await tester.enterText(find.byType(TextField), 'AB');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
