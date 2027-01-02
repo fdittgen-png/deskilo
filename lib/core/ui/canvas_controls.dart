@@ -155,15 +155,15 @@ class _CanvasControlsState extends State<CanvasControls>
     _glide.forward(from: 0);
   }
 
-  /// #4822 — the x scale. getMaxScaleOnAxis also reads the unscaled z
-  /// axis, so a plan fitted below 1:1 (a phone) read as 1: the bars and
-  /// the zoom steps worked from a window smaller than the one on screen.
   /// The scale of the last fit; null before the first.
   double? _fitted;
 
   /// The smallest scale a person can reach: what shows the whole drawing stays within reach.
   double get _minScale => math.min(widget.minScale, _fitted ?? widget.minScale);
 
+  /// #4822 — the x scale. getMaxScaleOnAxis also reads the unscaled z
+  /// axis, so a plan fitted below 1:1 (a phone) read as 1: the bars and
+  /// the zoom steps worked from a window smaller than the one on screen.
   double _scaleOf(Matrix4 m) => m.entry(0, 0);
 
   Offset _sceneTopLeft(Matrix4 m) {
