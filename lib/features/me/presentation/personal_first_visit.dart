@@ -126,10 +126,13 @@ bool _sourceFailed(WidgetRef ref, NextCommitment? next) {
   return (next: next, fact: read ? true : (next.complete ? false : null));
 }
 
+/// Whether the person has a name: the one given at sign-up, or the one of the personal details.
+bool _hasName(Profile p) => p.fullName.trim().isNotEmpty;
+
 /// The profile fact: a name and a photo; null while it is being read.
 bool? _profileFact(AsyncValue<Profile?> profile) {
   final p = profile.value;
-  return p == null ? null : p.displayName.trim().isNotEmpty && p.hasAvatar;
+  return p == null ? null : _hasName(p) && p.hasAvatar;
 }
 
 /// Reads the sources once for the first-visit decision and the checklist.
@@ -161,11 +164,19 @@ HomeState homeStateOf(WidgetRef ref) {
   );
 }
 
-String _stepLabel(AppLocalizations l10n, StartedStep step) => switch (step) {
+/// What the step about the profile asks for: only what is missing.
+String _profileStepLabel(AppLocalizations l10n, Profile? p) => switch ((p != null && _hasName(p), p?.hasAvatar ?? false)) {
+  (true, false) => l10n.meStartedProfilePhoto,
+  (false, true) => l10n.meStartedProfileName,
+  _ => l10n.meStartedProfile,
+};
+
+/// The words of a first [step].
+String _stepLabel(WidgetRef ref, AppLocalizations l10n, StartedStep step) => switch (step) {
   StartedStep.account => l10n.meStartedAccount,
   StartedStep.space => l10n.meStartedSpace,
   StartedStep.booking => l10n.meStartedBooking,
-  StartedStep.profile => l10n.meStartedProfile,
+  StartedStep.profile => _profileStepLabel(l10n, ref.watch(myProfileProvider).value),
 };
 
 IconData _stepIcon(StartedStep step) => switch (step) {
@@ -176,13 +187,13 @@ IconData _stepIcon(StartedStep step) => switch (step) {
 };
 
 /// One of the first steps: a finished one with its tick, the next one in the accent, the others quiet.
-class _Step extends StatelessWidget {
+class _Step extends ConsumerWidget {
   const _Step({required this.row});
 
   final ({StartedStep step, StartedState state}) row;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n, t = MeTokens.of(context), done = row.state == StartedState.done;
     final (color, word) = switch (row.state) {
       StartedState.done => (t.states.success, l10n.meStartedDone),
@@ -191,7 +202,7 @@ class _Step extends StatelessWidget {
     };
     return MeEntry(
       key: ValueKey('me-started-${row.step.name}'),
-      title: _stepLabel(l10n, row.step),
+      title: _stepLabel(ref, l10n, row.step),
       hue: color,
       face: MeFace.sign(done ? Icons.check_rounded : _stepIcon(row.step), hue: color),
       corner: word == null
@@ -224,7 +235,7 @@ class FirstStepsRow extends ConsumerWidget {
         children: [
           MeEntry(
             key: const ValueKey('me-first-steps-open'),
-            title: l10n.meStartedLeft(left, _stepLabel(l10n, next)),
+            title: l10n.meStartedLeft(left, _stepLabel(ref, l10n, next)),
             face: MeFace.sign(_stepIcon(next)),
             corner: Icon(Icons.chevron_right_rounded, color: MeTokens.of(context).secondaryText),
             onTap: _openStep(context, next),

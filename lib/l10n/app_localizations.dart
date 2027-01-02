@@ -62062,6 +62062,18 @@ abstract class AppLocalizations {
   /// **'Add your name and photo'**
   String get meStartedProfile;
 
+  /// First step of a new account when the photo is there and only the name is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name'**
+  String get meStartedProfileName;
+
+  /// First step of a new account when the name is known and only the photo is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your photo'**
+  String get meStartedProfilePhoto;
+
   /// #3545 Getting started: the step done by joining or asking to join a place.
   ///
   /// In en, this message translates to:

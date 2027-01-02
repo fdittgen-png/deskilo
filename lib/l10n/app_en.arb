@@ -54903,6 +54903,14 @@
   "@meStartedProfile": {
     "description": "#3545 Getting started: the step done by a name and a photo on the profile."
   },
+  "meStartedProfileName": "Add your name",
+  "@meStartedProfileName": {
+    "description": "First step of a new account when the photo is there and only the name is missing."
+  },
+  "meStartedProfilePhoto": "Add your photo",
+  "@meStartedProfilePhoto": {
+    "description": "First step of a new account when the name is known and only the photo is missing."
+  },
   "meStartedSpace": "Find a place",
   "@meStartedSpace": {
     "description": "#3545 Getting started: the step done by joining or asking to join a place."

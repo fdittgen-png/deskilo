@@ -14,6 +14,7 @@ import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/money/domain/finance_hosts.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
+import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -276,10 +277,27 @@ void main() {
       expect(
         find.descendant(
           of: _key('me-first-steps-row'),
-          matching: find.text('One step left · Add your name and photo'),
+          matching: find.text('One step left · Add your photo'),
         ),
         findsOneWidget,
       );
+    });
+
+    for (final (missing, profile, words) in [
+      ('a name', _profile(avatar: true, name: ''), 'Add your name'),
+      ('a name and a photo', _profile(name: ''), 'Add your name and photo'),
+    ]) {
+      testWidgets('the last step names what is missing: $missing', (tester) async {
+        await _pump(tester, workspace: twoSpaces(), hosts: _Hosts(items: [_booking()]), profile: profile);
+        expect(find.text('One step left · $words'), findsOneWidget);
+      });
+    }
+
+    testWidgets('the name of the personal details is a name as the one given at sign-up is', (tester) async {
+      final profile = _profile(avatar: true, name: '');
+      profile.profiles[0] = profile.profiles[0].copyWith(identity: const PersonalInfo(firstName: 'Ada', lastName: 'Lovelace'));
+      await _pump(tester, workspace: twoSpaces(), hosts: _Hosts(items: [_booking()]), profile: profile);
+      expect(_key('me-first-steps-row'), findsNothing);
     });
 
     testWidgets('all four done: nothing is left to say', (tester) async {

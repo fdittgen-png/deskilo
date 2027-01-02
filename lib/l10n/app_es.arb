@@ -20948,6 +20948,8 @@
   "meStartedLeft": "{count, plural, one{Queda un paso · {next}} other{Quedan {count} pasos · {next}}}",
   "meStartedNext": "Siguiente",
   "meStartedProfile": "Añada su nombre y su foto",
+  "meStartedProfileName": "Añada su nombre",
+  "meStartedProfilePhoto": "Añada su foto",
   "meStartedSpace": "Encontrar un lugar",
   "meStartedTitle": "Primeros pasos",
   "meTabData": "Mis datos",

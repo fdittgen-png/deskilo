@@ -15,5 +15,7 @@
   "meStartedProfile": "Aggiunga il suo nome e la sua foto",
   "meStartedDone": "Fatto",
   "meStartedNext": "Prossimo",
-  "meStartedLeft": "{count, plural, one{Manca un passo · {next}} other{Mancano {count} passi · {next}}}"
+  "meStartedLeft": "{count, plural, one{Manca un passo · {next}} other{Mancano {count} passi · {next}}}",
+  "meStartedProfilePhoto": "Aggiunga la sua foto",
+  "meStartedProfileName": "Aggiunga il suo nome"
 }

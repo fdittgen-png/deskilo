@@ -41441,6 +41441,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meStartedProfile => 'Añada su nombre y su foto';
 
   @override
+  String get meStartedProfileName => 'Añada su nombre';
+
+  @override
+  String get meStartedProfilePhoto => 'Añada su foto';
+
+  @override
   String get meStartedSpace => 'Encontrar un lugar';
 
   @override
