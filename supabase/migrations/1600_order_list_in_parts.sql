@@ -533,4 +533,4 @@ comment on function public.customer_quotes_page_v1(uuid, jsonb, integer, jsonb) 
 insert into public.look_readings (kind, name) values
 ('function', 'customer_orders_page_v1'), ('function', 'customer_quotes_page_v1');
 
-select public.set_deskilo_schema_version(1599);
+select public.set_deskilo_schema_version(1600);
