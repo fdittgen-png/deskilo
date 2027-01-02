@@ -30,7 +30,7 @@ A kind that stands under "done" can still have single lines without a way; the t
 | Opening | bank statement | yes | the first statement brings the opening balance; the books have no opening entry |
 | Join | invitation | yes |  |
 | Pass | customer passes | yes |  |
-| Entitlement | plan of the member | yes |  |
+| Entitlement | plan of the member | yes | the app counts the half-day that the scenario leaves out of its whole days |
 | Room | reserve | yes |  |
 | Check-in | check-in | yes |  |
 | Redeem | check-in | not yet |  |

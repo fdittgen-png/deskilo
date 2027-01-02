@@ -26,7 +26,7 @@ export const KINDS = {
   Opening: step('bank statement', 'the first statement brings the opening balance; the books have no opening entry'),
   Join: step('invitation'),
   Pass: step('customer passes'),
-  Entitlement: step('plan of the member'),
+  Entitlement: step('plan of the member', 'the app counts the half-day that the scenario leaves out of its whole days'),
 
   // places and classes
   Reservation: (line) => (/^[A-Z]{2}$/.test(line.party) ? note('the room of a partner is booked once, in the business that lets it') : step('reserve')),

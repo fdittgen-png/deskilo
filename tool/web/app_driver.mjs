@@ -128,6 +128,8 @@ export function controlOf(all, words, { beside, below, under, nth, exact, opens,
   for (const row of saying(all, beside).filter((n) => !n.typed).sort((a, b) => later(a) - later(b))) {
     // the middle of the control lies in the row: a row may be much higher than its button
     const there = found.filter((n) => n.y + n.height / 2 >= row.y && n.y + n.height / 2 <= row.y + row.height);
+    // what holds the rows of others too is no row: the button of the first of them would be taken for the one that is still out of view
+    if (later(row) && there.some((n) => rank(n) === rank(there[0]) && Math.abs(n.y - there[0].y) > there[0].height)) continue;
     if (there.length) return there;
   }
   return [];

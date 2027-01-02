@@ -6,7 +6,7 @@
 // A member cannot book a class with a price for themselves before they hold what pays for it, so the desk books every one
 // of them; the app lets it leave the place unpaid. The ticket is an invoice of its own on the day of the scenario.
 import { open } from '../walk/ways.mjs';
-import { addSingleDay, changeDate, dayWords, isHeld, letInByTeacher, placesOf, sameName, soon } from './classes.mjs';
+import { addSingleDay, buttonInView, changeDate, dayWords, isHeld, letInByTeacher, placesOf, sameName, soon } from './classes.mjs';
 import { personCalled } from './people.mjs';
 import { table } from './reader.mjs';
 import { ownerOf } from './standing.mjs';
@@ -184,8 +184,11 @@ export async function freePlace(context, the, by = {}) {
     act: () => owner.step('takes the booking of ' + who + ' for ' + one.date + ' back', async (app) => {
       await openLesson(app, t, one, the.line.date, bookedIn(book, the.plan, file, one));
       await rowInView(app, context, owner, who);
+      // a list that was just turned says its new places before it stands there: the button of another would be pressed
+      await buttonInView(app, context, owner, t('sessionBusinessCancelAction'), who);
+      await app.sleep(1500);
       await app.tap(t('sessionBusinessCancelAction'), { beside: who });
-      await app.see(t('sessionBusinessCancelTitle'));
+      await app.see(t('sessionBusinessCancelBody', { person: who })); // and not about anybody else
       await app.idle();
       await app.tap(t('sessionBusinessCancelSubmit'), { exact: true });
       await app.see(t('sessionBusinessCancelDone', { person: who }));

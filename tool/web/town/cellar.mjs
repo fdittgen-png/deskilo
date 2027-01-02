@@ -28,7 +28,7 @@ export async function orderBottles(context, { line, plan, all }, asOwner = owner
   const { book, t, file } = context, { supplier, goods } = bottlesOf(file, { line, plan }), owner = await asOwner(context, plan);
   const { rate, goods: known } = plan.outfit.week;
   await book.once(line.id, {
-    look: () => owner.step('looks whether the order is there', (app) => orderThere(app, t, book, all, supplier)),
+    look: () => owner.step('looks whether the order is there', (app) => orderThere(app, t, context, plan, supplier)),
     act: () => owner.step('orders ' + goods.map(({ item, quantity }) => quantity + ' ' + item).join(', ') + ' at "' + supplier + '"', async (app) => {
       await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
       await app.tap(t('purchaseOrderNew'));

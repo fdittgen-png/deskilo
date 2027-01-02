@@ -11,20 +11,22 @@ export const includedIn = (words) => words.map((line) => /\d of (\d+) half-days?
 /** Whether [line] says what a member may use in the month, in days. */
 export const readsPlan = (_, { line }) => line.unit === 'days';
 
+/** Whether [included] half-days are the [days] of the scenario, which writes whole days only: half of 19 open days is 9 there and 9 and a half here. */
+export const isPlan = (included, days) => Math.floor(included / 2) === Number(days);
+
 /** Compares the half-days of the month on the page of the member with the days of [line]. */
 export async function comparePlan(context, the) {
   const { line } = the, { t } = context;
-  const due = Number(line.qty) * 2;
   const member = await memberOf(context, the);
   await context.book.once(line.id, {
     look: async () => null,
-    act: () => member.step('reads that ' + due + ' half-days are in the plan', async (app) => {
+    act: () => member.step('reads that ' + line.qty + ' days are in the plan', async (app) => {
       await app.press('Escape');
       await app.tap(t('tabMoney'));
       await app.idle();
       await app.sleep(800);
       const included = includedIn(await app.words());
-      if (included !== due) throw new Difference('the plan of "' + line.party + '" has ' + included + ' half-days and not ' + due);
+      if (!isPlan(included, line.qty)) throw new Difference('the plan of "' + line.party + '" has ' + included + ' half-days and not ' + line.qty + ' days');
       return { compared: { halfDays: included } };
     }),
   });

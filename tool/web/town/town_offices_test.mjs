@@ -105,7 +105,8 @@ test('who waits for a full lesson is booked into the place that somebody gives b
   await letWait(context, { line: of('L2'), plan: school }, by('Bo Hill'));
   assert.ok(said.includes('see sessionAddClientWaiting Bo Hill 1'));
   await freePlace(context, { line: of('L3'), plan: school }, by('Ada Low'));
-  assert.ok(said.includes('tap sessionBusinessCancelSubmit'));
+  // the sheet has to name them: a list that still moved once had the button of the person above
+  assert.equal(said.indexOf('tap sessionBusinessCancelSubmit'), said.indexOf('see sessionBusinessCancelBody Ada Low') + 2); // idle between them
   shows[0] = 'Spoken Latin, 0 of 1 places'; // the place is held for them, and booked by nobody yet
   assert.equal(wayOf(context, { line: of('L4'), plan: school, all: [] }), bookForClient);
   await bookForClient(context, { line: of('L4'), plan: school }, by('Bo Hill'));

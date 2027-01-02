@@ -180,6 +180,11 @@ export async function soon(app, find) {
   return undefined;
 }
 
+/** Scrolls the roster until the button [words] of the client [who] is in view: the name of a row comes before its buttons. */
+export async function buttonInView(app, { windows }, { who: id }, words, who) {
+  for (let i = 0; i < 8 && !await app.reaches(words, { beside: who, timeout: 2000 }); i++) await windows.scroll(id, 200);
+}
+
 /** Whether [words] hold the name [who], in capitals or not, and with an accent written as one letter or as two. */
 export const sameName = (who, words) => words.normalize('NFC').toLowerCase().includes(who.normalize('NFC').toLowerCase());
 
@@ -313,14 +318,14 @@ export async function letInByTeacher(context, { line, plan }, one, turnTo, by = 
     if (!said) throw new Error('the roster has no "' + who + '" in view');
     if (said.includes(t('sessionRosterStateAttended'))) return { class: one.name, on: one.date, by: 'teacher', found: true };
     if (closed) {
-      await app.reaches(t('sessionRosterReportLate'), { beside: who });
+      await buttonInView(app, context, owner, t('sessionRosterReportLate'), who);
       await app.sleep(1500);
       await app.tap(t('sessionRosterReportLate'), { beside: who });
       await app.see(t('sessionRosterLateSent', { person: who }));
       return null;
     }
     // a list that was just turned says its new places before it stands there: a tick at once would be the tick of another
-    await app.reaches(t('sessionRosterCheckIn'), { beside: who });
+    await buttonInView(app, context, owner, t('sessionRosterCheckIn'), who);
     await app.sleep(1500);
     await app.tap(t('sessionRosterCheckIn'), { beside: who });
     await app.see(t('sessionRosterCheckedIn', { person: who }));

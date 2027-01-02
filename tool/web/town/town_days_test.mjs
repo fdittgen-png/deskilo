@@ -12,7 +12,7 @@ import { compareLeft, notEnded, sellPass, billOfMember } from './passes.mjs';
 import { Difference } from './stops.mjs';
 import { dayIsClosed, isClosed, newYear, weekdayOf } from './openings.mjs';
 import { isIn, partOf } from './places.mjs';
-import { includedIn } from './plans.mjs';
+import { includedIn, isPlan } from './plans.mjs';
 import { letMembersBook, setRules } from './rules.mjs';
 import { chargeService, takenOn } from './tabs.mjs';
 import { rateOn } from './till.mjs';
@@ -200,6 +200,8 @@ test('the half-days of a plan are read on the page of the member', () => {
   assert.equal(wayOf({}, { line: { ...line, unit: 'classes' }, plan: { id: 'BA' }, all: [line] }), null);
   assert.equal(includedIn(['January 2031', 'Desk 2 of 40 half-days']), 40);
   assert.equal(includedIn(['120 half-days left']), undefined);
+  // half of 19 open days: the scenario writes whole days
+  assert.deepEqual([18, 19, 20, 17, undefined].map((one) => isPlan(one, 9)), [true, true, false, false, false]);
 });
 
 test('a closure day is found in the words of the page, and the year begins on its first day', () => {

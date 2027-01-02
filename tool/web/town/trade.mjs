@@ -96,22 +96,25 @@ export async function openOrder(app, t, number) {
   await app.tap(number);
 }
 
-/** The order at [supplier] in the list of the orders that no line of [all] has, or null: this day's is the only new one. */
-export async function orderThere(app, t, book, all, supplier) {
+/**
+ * The order at [supplier] in the list of the orders that no line of the business of [plan] has, of whatever day, or null:
+ * the order of the day before at the same supplier is not the one of today.
+ */
+export async function orderThere(app, t, { book, file }, plan, supplier) {
   await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
   await app.idle();
-  const known = all.map((l) => book.of(l.id)?.gave?.number).filter(Boolean);
+  const known = table(file, 'Calendar').filter((row) => row.Space === plan.id).map((row) => book.of(row.ID)?.gave?.number).filter(Boolean);
   const row = (await app.words()).find((line) => line.includes(supplier) && !known.some((number) => line.includes(number)));
   return row ? { number: NUMBER.exec(row)?.[0] } : null;
 }
 
 /** Orders the goods of [line] at their supplier and marks the order as sent. */
-export async function order(context, { line, plan, all }, asOwner = ownerOf) {
+export async function order(context, { line, plan }, asOwner = ownerOf) {
   const { book, t, file } = context;
   const goods = goodsOf(file, line), supplier = listedAs(file, goods.supplier);
   const owner = await asOwner(context, plan);
   await book.once(line.id, {
-    look: () => owner.step('looks whether the order is there', (app) => orderThere(app, t, book, all, supplier)),
+    look: () => owner.step('looks whether the order is there', (app) => orderThere(app, t, context, plan, supplier)),
     act: () => owner.step('orders ' + goods.quantity + ' of "' + goods.item + '" at "' + supplier + '"', async (app) => {
       await open(app, [t('navPurchasesGroup')], t('purchaseOrdersTitle'));
       await app.tap(t('purchaseOrderNew'));

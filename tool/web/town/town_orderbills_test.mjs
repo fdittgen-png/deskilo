@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { wayOf } from './acts.mjs';
 import { needsOf } from './needs.mjs';
 import { invoiceOrder, orderBilledBy } from './orderbills.mjs';
-import { invoice, receive } from './trade.mjs';
+import { invoice, orderThere, receive } from './trade.mjs';
 
 /** A shop sells a lamp by quote and order, and an office hours up to a cap. */
 const file = {
@@ -86,4 +86,13 @@ test('goods arrive in the main store of a business that has several places', asy
   assert.deepEqual(await arrive({ kiosk: 'Kiosk' }), ['stockPutAwayWholePlace MAIN']);
   assert.deepEqual(await arrive({ kiosk: 'Kiosk' }, false), [], 'a meal in words goes to no place');
   assert.deepEqual(await arrive(undefined), [], 'the only place is chosen by the app');
+});
+
+test('the order of the day before at the same supplier is not taken for the order of today', async () => {
+  const file = { Calendar: [['ID', 'Space'], [['E1', 'BA'], ['E2', 'BA'], ['E3', 'MI']]] };
+  const book = { of: (id) => ({ E1: { gave: { number: 'PO-2031-0001' } }, E3: { gave: { number: 'PO-2031-0002' } } })[id] };
+  const there = (rows) => orderThere({ has: async () => true, tap: async () => {}, see: async () => {}, idle: async () => {}, words: async () => rows }, (key) => key, { book, file }, { id: 'BA' }, 'Mill');
+  assert.equal(await there(['group: PO-2031-0001 Mill €30.00']), null);
+  // the same number at another business of the town is another order
+  assert.deepEqual(await there(['group: PO-2031-0002 Mill €30.00', 'group: PO-2031-0001 Mill €30.00']), { number: 'PO-2031-0002' });
 });

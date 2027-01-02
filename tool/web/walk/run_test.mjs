@@ -351,6 +351,10 @@ await test('a control is found by its whole name first, by the name of a field w
   assert.deepEqual(controlOf(behind.slice(0, 1), 'Tax', { sets: true }), []);
   const tall = [node('Sales', 260, { role: 'cell', height: 105 }), node('More', 261, { height: 35 }), node('More', 370)];
   assert.deepEqual(controlOf(tall, 'More', { beside: 'Sales' }).map((n) => n.y), [261]);
+  // a block that speaks of everybody holds the buttons of all: while the own button is out of view there is none
+  const block = [node('People: Ada, Bo', 0, { role: 'cell', height: 300 }), node('Ada', 10, { role: 'cell' }), node('More', 12), node('Bo', 290, { role: 'cell' }), node('More', 90)];
+  assert.deepEqual(controlOf(block, 'More', { beside: 'Bo' }), []);
+  assert.deepEqual(controlOf(block, 'More', { beside: 'Ada' }).map((n) => n.y), [12]);
 });
 
 await test('a field is found by its whole name, then by a longer one, never by what stands in it', () => {
