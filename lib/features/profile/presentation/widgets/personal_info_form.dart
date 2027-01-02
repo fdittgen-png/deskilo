@@ -479,7 +479,8 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       fields: _fields(l10n),
       after: [
         PersonalInfoPreview(value: _value, workspaceCountry: widget.workspaceCountry),
-        ?widget.extraSection,
+        // the name of its first field stands on its border: without the gap it lies on the preview's box
+        if (widget.extraSection case final extra?) ...[const FormGap(), extra],
       ],
       save: FilledButton(
         key: const ValueKey('personal-info-save'),
