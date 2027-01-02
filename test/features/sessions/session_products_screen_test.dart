@@ -111,6 +111,8 @@ void main() {
     await _tap(tester, _key('session-product-quota-week'));
     await tester.enterText(_key('session-product-productQuota'), '2');
     await tester.enterText(_key('session-product-price'), '59');
+    await tester.pumpAndSettle();
+    expect(find.text('€59.00 a month'), findsOneWidget, reason: 'the price is read as it will be asked');
     await _tap(tester, _key('session-product-save'));
     final saved = (await repo.products('ws-1')).single;
     expect(
