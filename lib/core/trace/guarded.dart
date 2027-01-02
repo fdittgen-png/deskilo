@@ -21,6 +21,7 @@ import '../validation/pending_validation.dart';
 import 'referenced_invoice_unknown.dart';
 import 'refusal_text.dart';
 import 'server_answer_text.dart';
+import 'support_number.dart';
 import 'trace_logger.dart';
 import 'workspace_context_not_ready.dart';
 
@@ -107,13 +108,14 @@ Future<bool> runGuarded(
       // session ended", "someone already decided" each say what to do,
       // where the caller's generic text would only say "try again".
       final l10n = context.l10n;
+      // a server that stopped names itself: the details of its answer may read like a lost connection
+      final known =
+          serverAnswerText(l10n, e) ?? connectionLostText(l10n, e) ?? knownRefusalText(l10n, e, filming: _filmed(context));
+      final number = known == null ? supportNumberOf(e) : null;
       AppSnack.error(
         context,
-        // a server that stopped names itself: the details of its answer may read like a lost connection
-        serverAnswerText(l10n, e) ??
-            connectionLostText(l10n, e) ??
-            knownRefusalText(l10n, e, filming: _filmed(context)) ??
-            errorText,
+        known ?? errorText,
+        detail: number == null ? null : l10n.failureSupportNumber(number),
         // a lost connection may read like a refusal: nothing was refused, so there is no way out to offer
         wayOut: isTransientNetworkFailure(e) ? null : refusalLinkOf(l10n, e),
       );
@@ -166,7 +168,7 @@ Future<String?> guardSubmit(
     return await submit();
   } on Object catch (e, st) {
     _traceCaught('ui', 'the save of the form "$form" threw instead of refusing', e, st, otherwise: TraceLevel.error);
-    return guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.kitCommitFailed));
+    return sayingOf(e, () => guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.kitCommitFailed)));
   }
 }
 
@@ -201,7 +203,7 @@ Future<String?> guardSave({
   } on Object catch (e, st) {
     watched?.ended(error: e);
     _traceCaught(domain, message, e, st, otherwise: TraceLevel.warn);
-    return problem(e);
+    return sayingOf(e, () => problem(e));
   }
   // It is saved, whatever becomes of the reads: outside of what turns an error into "not saved".
   await saves?.readAgain();
@@ -222,7 +224,7 @@ Future<T> guardRead<T>({
     return await read();
   } on Object catch (e, st) {
     _traceCaught(domain, message, e, st, otherwise: TraceLevel.warn);
-    return fallback(e);
+    return sayingOf(e, () => fallback(e));
   }
 }
 
