@@ -435,7 +435,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountCardTitleTheirs => 'Compte du membre';
 
   @override
-  String get accountCredit => 'Avoir disponible';
+  String get accountCredit => 'Crédit disponible';
 
   @override
   String get accountCreditNoteIssued => 'Avoir émis';
@@ -445,11 +445,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountImputationHint =>
-      'Votre avoir peut solder les factures ouvertes — l\'espace l\'impute lors du rapprochement des paiements.';
+      'Votre crédit peut solder les factures ouvertes — l\'espace l\'impute lors du rapprochement des paiements.';
 
   @override
   String get accountImputationHintTheirs =>
-      'L\'avoir du membre peut solder les factures ouvertes — l\'espace l\'impute lors du rapprochement des paiements.';
+      'Le crédit du membre peut solder les factures ouvertes — l\'espace l\'impute lors du rapprochement des paiements.';
 
   @override
   String get accountInvoiceIssued => 'Facture émise';
@@ -1969,7 +1969,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String assignPaymentCreditOn(String day) {
-    return 'Avoir du $day';
+    return 'Crédit du $day';
   }
 
   @override
@@ -1990,7 +1990,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get assignPaymentNoOpen =>
-      'Aucune facture ouverte pour ce client : le paiement reste en avoir.';
+      'Aucune facture ouverte pour ce client : le paiement reste en crédit.';
 
   @override
   String get assignPaymentNoteDefault =>
@@ -2056,11 +2056,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String assignPaymentStays(String amount) {
-    return '$amount restent en avoir';
+    return '$amount restent en crédit';
   }
 
   @override
-  String get assignPaymentStaysNone => 'Rien ne reste en avoir';
+  String get assignPaymentStaysNone => 'Rien ne reste en crédit';
 
   @override
   String assignPaymentTickLabel(String number) {
@@ -4217,7 +4217,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bankAllocationsElsewhere(String amount) {
-    return '$amount ne sont plus en avoir : une facture suivante les a déduits, ou ils ont été transférés à un autre client.';
+    return '$amount ne sont plus en crédit : une facture suivante les a déduits, ou ils ont été transférés à un autre client.';
   }
 
   @override
@@ -4699,7 +4699,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count factures',
       one: '$count facture',
     );
-    return '$_temp0 · $allocated affectés · $credit en avoir';
+    return '$_temp0 · $allocated affectés · $credit en crédit';
   }
 
   @override
@@ -5127,7 +5127,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankPayerBody =>
-      'L\'argent est enregistré comme paiement de ce client, sans facture pour l\'instant. Il figure comme avoir sur la page du client. Dès que le client a une facture ouverte, Factures, À faire, vous demande de le rapprocher.';
+      'L\'argent est enregistré comme paiement de ce client, sans facture pour l\'instant. Il figure comme crédit sur la page du client. Dès que le client a une facture ouverte, Factures, À faire, vous demande de le rapprocher.';
 
   @override
   String get bankPayerConfirm => 'Enregistrer le paiement';
@@ -5518,7 +5518,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bankReviewCreditLeft(String amount) {
-    return '$amount restent en avoir';
+    return '$amount restent en crédit';
   }
 
   @override
@@ -13349,11 +13349,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get classBuyLateKept => 'gardé comme avoir';
+  String get classBuyLateKept => 'gardé en crédit';
 
   @override
   String get classBuyLateOpen =>
-      'l’établissement vous le rembourse ou le garde comme avoir';
+      'l’établissement vous le rembourse ou le garde en crédit';
 
   @override
   String get classBuyLateRefunded => 'remboursé';
@@ -74227,7 +74227,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statementDeskAccountCovered =>
-      'Votre avoir couvre les factures ouvertes';
+      'Votre crédit couvre les factures ouvertes';
 
   @override
   String get statementDeskAccountInFavour => 'Ce montant est en votre faveur';

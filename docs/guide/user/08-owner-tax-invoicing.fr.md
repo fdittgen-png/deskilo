@@ -1444,6 +1444,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 - Tant qu'un autre paiement attend sa validation, aucune relance ne part, ni partagée ni par e-mail, et **Passer le reste en perte** n'est pas proposé. La page dit pourquoi. Refusez le paiement, et les deux reviennent.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais. Si sa marchandise est partie, l'annulation demande où elle est : voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
 - Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**. Seule une personne qui peut en décider maintenant a ces boutons ; les autres lisent **Attend une seconde validation**.
+- **Quand un paiement approuvé ne règle pas sa facture.** Vous lisez aussitôt quelle facture reste ouverte et pourquoi : il ne restait rien du paiement pour elle, le paiement est dans une autre devise, ou la facture était déjà rapprochée, annulée ou reprise dans une autre. Tant que la facture attend, cela figure aussi dans [Ce qui vous attend](app:/attention), même pour un paiement en ligne, et sur sa page, où **Rapprocher le paiement** ouvre les paiements du client. Seules les personnes qui peuvent émettre des factures le voient là.
 - **Règles fiscales appliquées**, replié sous les montants, nomme les règles fiscales datées selon lesquelles la facture ou l'avoir a été établi : la règle, le jour où sa version commence et le jour auquel elle a été lue. Un avoir nomme celles de la facture qu'il corrige. Un document plus ancien n'a pas cette partie. Pour imprimer ces lignes, placez le champ `tax_rules` dans votre modèle de facture ; aucun modèle prêt à l'emploi ne les imprime.
 
 **Voir aussi:** [Partager les relances](help:user.invoicing.reminders) · [Rapprocher un paiement reçu](help:user.invoicing.payments)
@@ -1516,7 +1517,7 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 
 - Ce qui reste du paiement reste en crédit sur le compte du client, et la feuille dit combien.
 - Une facture payée en partie demande une note.
-- Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un avoir gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend cet avoir et rouvre la facture.
+- Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un crédit gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend ce crédit et rouvre la facture.
 - Une fois l'approbation donnée, une personne affecte cet avoir à une facture ; aucune facture mensuelle ne le déduit d'elle-même. Un paiement dont l'avoir paie déjà une facture ne peut pas être rejeté tant que cela n'est pas annulé.
 - Rien n'est enregistré si quelque chose a changé entre-temps : la page relit le paiement et dit pourquoi.
 - **Paiements à rapprocher** est une page avec sa propre adresse : Retour ramène d'où vous venez. Après le dernier paiement, elle reste ouverte et dit qu'il n'y a plus rien à rapprocher.
@@ -1579,7 +1580,7 @@ Vous voulez tout sur un client : ce qu'il doit, ses factures et un relevé à lu
 **Étapes**
 
 1. Dans [Facturation](app:/invoices), touchez le client.
-2. Lisez ce qu'il **Doit**, ou **Rien à payer**, et son avoir éventuel : les paiements qu'aucune facture n'a encore pris. Ce qu'il garde d'une facture annulée y figure sous **Livré, non facturé** : voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
+2. Lisez ce qu'il **Doit**, ou **Rien à payer**, et son crédit éventuel : les paiements qu'aucune facture n'a encore pris. Ce qu'il garde d'une facture annulée y figure sous **Livré, non facturé** : voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
 3. Lisez les **Factures** et l'**Historique** : émissions, paiements, relances partagées, paiements déclarés.
 4. Touchez **Relevé de compte** pour les éléments ouverts à ce jour, ou **Relevé sur une période** pour les mouvements entre deux dates avec le solde d'ouverture et de clôture.
 

@@ -204,7 +204,7 @@
       }
     }
   },
-  "bankReviewCreditLeft": "{amount} restent en avoir",
+  "bankReviewCreditLeft": "{amount} restent en crédit",
   "@bankReviewCreditLeft": {
     "description": "Said after booking, behind the invoices: the money that stays credit. Every amount arrives formatted.",
     "placeholders": {
