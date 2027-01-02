@@ -67,6 +67,12 @@
 7 test/core/demo/demo_my_reservations_test.dart
 11 test/core/demo/demo_organisation_overview_test.dart
 5 test/core/demo/demo_own_stores_test.dart
+129 test/core/demo/demo_page_orders_businesses_test.dart
+69 test/core/demo/demo_page_orders_home_test.dart
+70 test/core/demo/demo_page_orders_leipzig_zurich_test.dart
+139 test/core/demo/demo_page_orders_london_test.dart
+73 test/core/demo/demo_page_orders_milan_house_test.dart
+126 test/core/demo/demo_page_orders_new_york_test.dart
 9 test/core/demo/demo_personal_finance_test.dart
 19 test/core/demo/demo_practice_guide_words_desk_test.dart
 7 test/core/demo/demo_practice_guide_words_test.dart
