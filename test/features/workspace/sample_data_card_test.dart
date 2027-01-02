@@ -182,6 +182,8 @@ void main() {
     await tester.pump();
     expect(reads, 1);
     await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear-confirm')));
     for (var i = 0; i < 4; i++) {
       await tester.pump();
     }
