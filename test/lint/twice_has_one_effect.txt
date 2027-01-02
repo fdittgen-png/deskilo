@@ -277,7 +277,7 @@ save_standalone_invoice_draft_v1 | request | the first answer is given again fro
 save_stock_reorder_point_v1 | request | the first answer is given again from purchase_requests | -
 schedule_member_pause | request | the request id is kept on the row and answered again under a lock | supabase/tests/database/425_dated_member_terms.sql
 schedule_member_share_change | request | the request id is kept on the row and answered again under a lock | supabase/tests/database/425_dated_member_terms.sql
-scheduled_job_failed_v1 | same | keeps one failed run for each job; a repeat writes the same number again | supabase/tests/database/1598_a_number_leads_to_the_report.sql
+scheduled_job_failed_v1 | same | keeps one failed run for each job; a repeat writes the same number again | supabase/tests/database/1599_a_number_leads_to_the_report.sql
 sell_credit | none | kept for older apps, which send it without a request id; the app calls the one that takes it | -
 sell_credit_once | request | the first answer is given again from command_request | scripts/twice_is_once_check.sh
 sell_guest_pass | request | the request id is unique in guest_passes | -

@@ -27,7 +27,7 @@ end $f$;
 -- a report with the number the app showed; every report has a device id of its own
 create function pg_temp.send(n int, p_device text, p_number text) returns text language sql as $$
   select pg_temp.as_user(n, format(
-    $q$select public.submit_trace_report_v1(p_device_id => %L, p_app_version => '3.0.0', p_schema_version => 1598,
+    $q$select public.submit_trace_report_v1(p_device_id => %L, p_app_version => '3.0.0', p_schema_version => 1599,
          p_platform => 'web', p_failure_type => 'form/StateError', p_failure_code => null, p_stack => '', p_source => null,
          p_number => %L)$q$, p_device, p_number))
 $$;

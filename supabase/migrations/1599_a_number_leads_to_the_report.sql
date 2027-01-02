@@ -153,4 +153,4 @@ grant execute on function public.instance_jobs_v1() to authenticated;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1598);
+select public.set_deskilo_schema_version(1599);
