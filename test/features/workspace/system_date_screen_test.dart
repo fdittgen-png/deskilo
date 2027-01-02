@@ -5,6 +5,7 @@
 import 'package:deskilo/app/demo_workspace_clock.dart';
 import 'package:deskilo/app/shell/chosen_date_banner.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/clock_doubt.dart';
 import 'package:deskilo/features/workspace/domain/workspace_clock.dart';
 import 'package:deskilo/features/workspace/presentation/screens/system_date_screen.dart';
@@ -61,8 +62,16 @@ class _Server extends DemoWorkspaceClockRepository {
   }
 }
 
+/// A clock a test moves on.
+class _MovingClock implements Clock {
+  DateTime at = kTestNow;
+
+  @override
+  DateTime now() => at;
+}
+
 /// Shows [child] for a business whose date [server] holds, on a narrow screen with double text in German where [narrow].
-Future<void> _pump(WidgetTester tester, _Server server, Widget child, {bool narrow = false}) async {
+Future<void> _pump(WidgetTester tester, _Server server, Widget child, {bool narrow = false, Clock? clock}) async {
   if (narrow) {
     tester.view.physicalSize = const Size(360, 760);
     tester.view.devicePixelRatio = 1;
@@ -75,7 +84,7 @@ Future<void> _pump(WidgetTester tester, _Server server, Widget child, {bool narr
     child,
     locale: Locale(narrow ? 'de' : 'en'),
     overrides: [
-      ...standardTestOverrides(workspaceClocks: server),
+      ...standardTestOverrides(workspaceClocks: server, clock: clock),
       workspaceClockProvider.overrideWith((ref, id) async => (clock: await server.read(id), heard: kTestNow)),
     ],
   );
@@ -96,6 +105,19 @@ Future<void> _press(WidgetTester tester, String key) => _tap(tester, find.byKey(
 String _text(WidgetTester tester, String key) => tester.widget<Text>(find.byKey(ValueKey(key))).data!;
 
 void main() {
+  testWidgets('on real time its clock goes on with the minutes, and the switch says what its position does', (tester) async {
+    final clock = _MovingClock();
+    await _pump(tester, _Server(), const SystemDateScreen(), clock: clock);
+    final before = _text(tester, 'system-date-now');
+    clock.at = clock.at.add(const Duration(minutes: 7));
+    await tester.pump(const Duration(minutes: 1));
+    expect(_text(tester, 'system-date-now'), isNot(before));
+    expect(find.text('Off: the time stands still until you change it.'), findsOneWidget);
+    await _press(tester, 'system-date-runs');
+    expect(find.text('Off: the time stands still until you change it.'), findsNothing);
+    expect(find.text('On: the time runs on at normal speed from the date you set.'), findsOneWidget);
+  });
+
   testWidgets('it says what will happen, runs the days, and goes back to real time', (tester) async {
     final server = _Server();
     await _pump(tester, server, const SystemDateScreen());

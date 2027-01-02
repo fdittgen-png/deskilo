@@ -30,11 +30,13 @@ List<RouteBase> projectRoutes(RouteEnv env) {
   return [
     GoRoute(
       path: Routes.moneyProjects,
+      onExit: leaveRecord,
       redirect: guard,
       builder: (context, state) => ProjectsScreen(addFirst: Routes.asksNew(state.uri)),
       routes: [
         GoRoute(
           path: ':$_idParam',
+          onExit: leaveRecord,
           redirect: guard,
           pageBuilder: (context, state) => recordPage(context, state, (id) => ProjectRecordScreen(projectId: id)),
           routes: [

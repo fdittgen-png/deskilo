@@ -74,5 +74,6 @@
   "systemDateWasChangedByGone": "Geändert am {moment}, echte Zeit, von jemandem, der jetzt nicht in diesem Betrieb ist",
   "systemDateReallyMade": "Wirklich erstellt am {moment}",
   "systemDateStuck": "Testbetriebe mit einem angehaltenen Tag",
-  "systemDateResetAsk": "Diesem Betrieb wieder die echte Zeit geben? Was am gewählten Datum erstellt wurde, bleibt."
+  "systemDateResetAsk": "Diesem Betrieb wieder die echte Zeit geben? Was am gewählten Datum erstellt wurde, bleibt.",
+  "systemDateRunsOnActive": "An: Die Zeit läuft ab dem gesetzten Datum normal weiter."
 }

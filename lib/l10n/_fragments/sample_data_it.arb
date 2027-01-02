@@ -5,5 +5,8 @@
   "sampleDataCounts": "Questo spazio contiene dati di esempio: {members, plural, one{1 membro} other{{members} membri}}, {bookings, plural, one{1 prenotazione} other{{bookings} prenotazioni}}, {payments, plural, one{1 pagamento} other{{payments} pagamenti}}.",
   "sampleDataClear": "Cancella i dati di esempio",
   "sampleDataNotCleared": "Non cancellati: i dati di esempio sono ancora in questo spazio.",
-  "sampleDataFillFailed": "Non è stato possibile creare i dati di esempio."
+  "sampleDataFillFailed": "Non è stato possibile creare i dati di esempio.",
+  "sampleDataClearTitle": "Cancellare i dati di esempio?",
+  "sampleDataClearAsk": "Da questo spazio verranno cancellati: {members, plural, one{1 membro} other{{members} membri}}, {bookings, plural, one{1 prenotazione} other{{bookings} prenotazioni}}, {payments, plural, one{1 pagamento} other{{payments} pagamenti}}. I suoi membri, le sue prenotazioni e i suoi pagamenti restano.",
+  "sampleDataCleared": "I dati di esempio sono stati cancellati: {members, plural, one{1 membro} other{{members} membri}}, {bookings, plural, one{1 prenotazione} other{{bookings} prenotazioni}}, {payments, plural, one{1 pagamento} other{{payments} pagamenti}}."
 }

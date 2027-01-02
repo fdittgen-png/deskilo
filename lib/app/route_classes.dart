@@ -299,9 +299,9 @@ const List<RouteRule> routeRules = [
   RouteRule('/roles', RouteClass.workspace, namesRole: true, place: 'drawer-roles', measure: PageMeasure.work),
   RouteRule('/settings/personal-info', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/settings/payment-terms', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
-  RouteRule('/settings/sites', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #3948; #4795 a records page
-  RouteRule('/settings/retention-policies', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4534; #4795 a records page
-  RouteRule('/settings/data-stores', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4534; #4795 a records page
+  RouteRule('/settings/sites', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #3948; #4795 a records page
+  RouteRule('/settings/retention-policies', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4534; #4795 a records page
+  RouteRule('/settings/data-stores', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4534; #4795 a records page
   RouteRule('/money/status', RouteClass.workspace, namesRole: true, place: 'drawer-cash-in-out', measure: PageMeasure.work), // #5829 the entry that opens it
   RouteRule('/money/purchases', RouteClass.workspace, namesRole: true, place: 'drawer-purchases', measure: PageMeasure.work), // #3615
   RouteRule('/money/purchases/doc/:id', RouteClass.workspace, namesRole: true, place: 'drawer-purchases', measure: PageMeasure.work), // #3615
@@ -367,12 +367,12 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/cash', RouteClass.workspace, namesRole: true, place: 'drawer-cash', measure: PageMeasure.work),
   RouteRule('/money/bank-accounts', RouteClass.workspace, namesRole: true, place: 'drawer-cash', measure: PageMeasure.work), // #4496; #4795 a records page
   RouteRule('/money/bank', RouteClass.workspace, namesRole: true, place: 'drawer-bank-statements', measure: PageMeasure.work), // #5136 load a file, map its movements
-  RouteRule('/money/expense-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4512; #4795 a records page
-  RouteRule('/money/customer-groups', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // a master-data list
-  RouteRule('/money/delivery-charges', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // a master-data list
-  RouteRule('/money/service-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4529; #4795 a records page
-  RouteRule('/money/accounting-export-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4532; #4795 a records page
-  RouteRule('/money/vat-filing-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4533; #4795 a records page
+  RouteRule('/money/expense-categories', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4512; #4795 a records page
+  RouteRule('/money/customer-groups', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // a master-data list
+  RouteRule('/money/delivery-charges', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // a master-data list
+  RouteRule('/money/service-categories', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4529; #4795 a records page
+  RouteRule('/money/accounting-export-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4532; #4795 a records page
+  RouteRule('/money/vat-filing-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4533; #4795 a records page
   RouteRule('/sessions/rooms', RouteClass.workspace, namesRole: true, place: 'drawer-session-rooms', measure: PageMeasure.work), // #3630
   RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-session-practitioners', measure: PageMeasure.work), // #3630
   RouteRule('/sessions/timetable', RouteClass.workspace, namesRole: true, place: 'drawer-session-timetable', measure: PageMeasure.work), // #3631; #4709 the week board at the desk
@@ -389,8 +389,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.work), // #3633; #4836 opened from Classes; #4794 its cards side by side
   RouteRule('/sessions/appointment', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3637 opened from Classes
   RouteRule('/sessions/appointment/client', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.work), // #4356 opened from Roster; at the desk a board with a panel beside it
-  RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4522; #4795 a records page
-  RouteRule('/money/catalogue', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4718
+  RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4522; #4795 a records page
+  RouteRule('/money/catalogue', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.form), // #4718
   RouteRule('/money/supplier-contact-roles', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.work), // #4518; #4795 a records page
   RouteRule('/money/accounting', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.work), // #3616: a dashboard
   RouteRule('/money/accounting/exports', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.work), // #3616
@@ -403,8 +403,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/settings/what-you-can-do', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.reading),
   RouteRule('/settings/questions', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4795 a records page
   RouteRule('/settings/values', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work),
-  RouteRule('/settings/units', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4442; #4795 a records page
-  RouteRule('/settings/devices', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4466
+  RouteRule('/settings/units', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4442; #4795 a records page
+  RouteRule('/settings/devices', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.form), // #4466
   RouteRule('/settings/customer-links', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4168; #4795 a records page
   RouteRule('/settings/master-data', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4485
   RouteRule('/settings/master-data/files', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work),
@@ -421,7 +421,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/setup/levels', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
   RouteRule('/setup/launch', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
   RouteRule('/setup/step/:id', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
-  RouteRule('/settings/number-sequences', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
+  RouteRule('/settings/number-sequences', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.form),
   RouteRule('/members/managed', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work),
   RouteRule('/members/privacy', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work),
   RouteRule('/members/privacy/:id', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3628
