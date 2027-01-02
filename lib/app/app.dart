@@ -12,6 +12,8 @@ import '../core/demo/presentation/demo_environment.dart';
 import '../core/files/pdf_glyph_gap_notice.dart';
 import '../core/l10n/app_language.dart';
 import '../core/l10n/context_l10n.dart';
+import '../core/looking_around/look_environment.dart';
+import '../core/looking_around/look_providers.dart';
 import '../core/motion/motion.dart';
 import '../core/privacy/recording_banner.dart';
 import '../core/shortcuts/bare_keys_switch.dart';
@@ -60,10 +62,11 @@ class DeskiloRoot extends ConsumerWidget {
   const DeskiloRoot({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      ref.watch(demoEntryProvider)
-          ? const DemoGate(child: DeskiloApp())
-          : const DeskiloApp();
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(demoEntryProvider)) return const DemoGate(child: DeskiloApp());
+    // a visitor to the made-up businesses of the server: the same app on a visitor's client
+    return ref.watch(lookVisitProvider.select((visit) => visit != null)) ? const LookGate(child: DeskiloApp()) : const DeskiloApp();
+  }
 }
 
 /// Composition root of DesKilo.
@@ -140,8 +143,8 @@ class DeskiloApp extends ConsumerWidget {
         // they were real.
         // #1823 — the layer on top decides the chrome: Me wears DesKilo's
         // ink-blue and no strip; a space wears its brand and, when it is
-        // one, the #917 development strip.
-        child: DemoControls(
+        // one, the #917 development strip. A visit to a made-up business has its slim line.
+        child: DemoControls(child: LookControls(
           // #1865 — where the recorder's live layer comes over the app.
           // Out of the start-up path: it renders its child alone until the
           // recorder is opened or a guide starts in this run, and keeps
@@ -213,7 +216,7 @@ class DeskiloApp extends ConsumerWidget {
             ),
           ),
           ),
-        ),
+        )),
       ),
       routerConfig: ref.watch(appRouterConfigProvider),
       ),

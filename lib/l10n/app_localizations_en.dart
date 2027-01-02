@@ -11968,6 +11968,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessRestShow => 'Show what is at rest';
 
   @override
+  String get businessRestShown => 'Visitors look at it as an example';
+
+  @override
+  String get businessRestShownWhy =>
+      'Waking it takes it away from the visitors.';
+
+  @override
   String businessRestSince(String date) {
     return 'At rest since $date';
   }
@@ -38268,6 +38275,80 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get lookAgain => 'Start again';
+
+  @override
+  String get lookAsMember => 'Look as member';
+
+  @override
+  String get lookAsOwner => 'Look as owner';
+
+  @override
+  String get lookBar => 'Example, look only';
+
+  @override
+  String get lookBarHint =>
+      'You are looking at a made-up business. Nothing can be changed here.';
+
+  @override
+  String lookBarOn(String date) {
+    return 'Example, look only · $date';
+  }
+
+  @override
+  String get lookEndedClosed => 'This example is no longer shown.';
+
+  @override
+  String get lookEndedOver => 'The time of your visit is over.';
+
+  @override
+  String get lookEnterFailed => 'The example could not be opened. Try again.';
+
+  @override
+  String get lookIntro =>
+      'Every person and every amount here is made up. Look at everything as long as you like: nothing can be changed, and no account is needed.';
+
+  @override
+  String get lookLeave => 'Leave the example';
+
+  @override
+  String get lookNothing => 'This server shows no examples at the moment.';
+
+  @override
+  String get lookNothingKept =>
+      'This is an example to look at: nothing entered here is saved.';
+
+  @override
+  String lookPeriod(String first, String last) {
+    return '$first to $last';
+  }
+
+  @override
+  String get lookRefusedBusy =>
+      'Many people are looking right now. Try again in a moment.';
+
+  @override
+  String get lookRefusedOnly =>
+      'This is an example to look at: nothing can be changed here, and this part is not shown.';
+
+  @override
+  String get lookRefusedTomorrow => 'No more visits today. Come back tomorrow.';
+
+  @override
+  String get lookSightMember => 'as member';
+
+  @override
+  String get lookSightOwner => 'as owner';
+
+  @override
+  String get lookTitle => 'Look around in example businesses';
+
+  @override
+  String lookWhere(String business, String sight) {
+    return '$business, $sight';
+  }
+
+  @override
   String get looseChargeCheck =>
       'To be checked: look at the bill of that month first.';
 
@@ -40067,6 +40148,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String meEndBillingTitle(String name) {
     return 'End your invoice access at $name?';
   }
+
+  @override
+  String get meExamplesTitle => 'Example businesses';
 
   @override
   String get meFinanceGlanceOwed => 'To pay:';
@@ -56825,6 +56909,84 @@ class AppLocalizationsEn extends AppLocalizations {
       'These are more servers than the list holds. Take out those you no longer need.';
 
   @override
+  String get refusalLookFileBusinesses =>
+      'The list “businesses” needs 1 to 200 businesses.';
+
+  @override
+  String get refusalLookFileCountry =>
+      'The server does not know the country under “country”. It takes two letters, such as FR.';
+
+  @override
+  String get refusalLookFileCurrency =>
+      'The server does not know the currency under “currency”. It takes three letters, such as EUR.';
+
+  @override
+  String get refusalLookFileDays =>
+      'The days under “first_day” and “last_day” are missing, unreadable or the wrong way round. A day is written like 2027-01-31.';
+
+  @override
+  String get refusalLookFileFormat => 'This file is not a scenario.';
+
+  @override
+  String get refusalLookFileKey =>
+      'The scenario needs a short name under “key”: small letters, digits and hyphens, at most 40.';
+
+  @override
+  String get refusalLookFileLanguage =>
+      'The language under “language” takes two small letters, such as fr.';
+
+  @override
+  String get refusalLookFileNames =>
+      'Every business in the list needs a name, and no two may have the same.';
+
+  @override
+  String get refusalLookFileShownMissing =>
+      'A business that visitors see now is not in this file. Take it away first, or add it to the file.';
+
+  @override
+  String get refusalLookFileWords =>
+      'The texts under “name” and “about” need English, only the five languages of the app, and at most 600 characters each.';
+
+  @override
+  String get refusalLookFileZone =>
+      'The server does not know the time zone under “time_zone”. It is written like Europe/Paris.';
+
+  @override
+  String get refusalLookNobodyLends =>
+      'This business has no active owner with an account. Visitors look through the eyes of an owner.';
+
+  @override
+  String get refusalLookNotATest =>
+      'Only a test business can be shown, and only one that belongs to no real business.';
+
+  @override
+  String get refusalLookNotAtRest =>
+      'This business is not at rest. Put it to rest first, then show it.';
+
+  @override
+  String get refusalLookNotInScenario =>
+      'The scenario names no business with this name, country and currency.';
+
+  @override
+  String get refusalLookOtherServer =>
+      'This business is connected with a business on another server, which visitors cannot be shown.';
+
+  @override
+  String refusalLookRealPerson(int count, String places) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries hold e-mail addresses',
+      one: '$count entry holds an e-mail address',
+    );
+    return '$_temp0 that may belong to a real person. Every address has to end in .example, .test or .invalid, or in example.com, example.net or example.org. Found in: $places';
+  }
+
+  @override
+  String get refusalLookRunsTheServer =>
+      'Somebody who runs this server is the owner or a member of this business. Visitors never look through their eyes.';
+
+  @override
   String refusalMainStoreExpired(String held, String asked) {
     return 'The main store holds only $held of the $asked this sale asks for that is fit to sell: the rest is past its date. Nothing was taken and the sale was not confirmed.';
   }
@@ -62416,6 +62578,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'other server, server address, connect, invitation, message';
 
   @override
+  String get searchWordsSettingInstanceLook =>
+      'examples, visitors, look around, demo, search engines';
+
+  @override
   String get searchWordsSettingInstanceMoveRest =>
       'move, other server, last copy, rest';
 
@@ -66825,6 +66991,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Businesses here can connect only with businesses on these servers. The server\'s operator changes the list.';
 
   @override
+  String get settingHintInstanceLookCallsAtOnce =>
+      'A low number keeps the server quick for the businesses on it. Visitors wait a little longer then.';
+
+  @override
+  String get settingHintInstanceLookInSearchEngines =>
+      'When off, search engines are asked to leave the pages of the examples out.';
+
+  @override
+  String get settingHintInstanceLookVisitMinutes =>
+      'After that the visitor has to begin a new visit.';
+
+  @override
+  String get settingHintInstanceLookVisitsPerDay =>
+      'All visitors together. With 0 nobody gets in, and everything stays as it is set up.';
+
+  @override
+  String get settingHintInstanceLookVisitsPerVisitor =>
+      'How often one internet address may begin a visit in a day. Everybody in one office may share one address.';
+
+  @override
   String get settingHintInstanceMaxBusinesses =>
       'How many businesses this server takes. The server\'s operator changes it under Diagnostics.';
 
@@ -67693,6 +67879,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Other servers this server works with';
 
   @override
+  String get settingLabelInstanceLookCallsAtOnce =>
+      'Calls of visitors answered at the same time';
+
+  @override
+  String get settingLabelInstanceLookInSearchEngines =>
+      'Search engines may list the examples';
+
+  @override
+  String get settingLabelInstanceLookVisitMinutes =>
+      'Minutes a visit of the examples lasts';
+
+  @override
+  String get settingLabelInstanceLookVisitsPerDay =>
+      'Visits of the examples per day';
+
+  @override
+  String get settingLabelInstanceLookVisitsPerVisitor =>
+      'Visits of the examples per visitor and day';
+
+  @override
   String get settingLabelInstanceMaxBusinesses => 'Businesses on this server';
 
   @override
@@ -68553,6 +68759,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingUnitUrlTemplate => 'address template';
+
+  @override
+  String settingUnitVisits(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'visits',
+      one: 'visit',
+    );
+    return '$_temp0';
+  }
 
   @override
   String settingUnitYears(num count) {
@@ -71366,6 +71583,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shortcutViewWeek => 'Show a week';
+
+  @override
+  String shownBusinessAsk(String business) {
+    return 'Anybody can then read everything in $business, without an account: its people, bookings, invoices and accounts. Show only made-up data.';
+  }
+
+  @override
+  String get shownBusinessCame => 'Visitors';
+
+  @override
+  String shownBusinessCameDay(String date, int visitors, int visits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      visitors,
+      locale: localeName,
+      other: '$visitors visitors',
+      one: '$visitors visitor',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      visits,
+      locale: localeName,
+      other: '$visits visits',
+      one: '$visits visit',
+    );
+    return '$date: $_temp0, $_temp1';
+  }
+
+  @override
+  String get shownBusinessCameNobody => 'Nobody has looked around yet.';
+
+  @override
+  String get shownBusinessClosed =>
+      'Still closed: a business it deals with is still closed, or somebody visitors look through runs this server.';
+
+  @override
+  String get shownBusinessCouldBe => 'Could be shown';
+
+  @override
+  String get shownBusinessCouldBeNone =>
+      'No other test business is at rest. Put a test business to rest first, then show it here.';
+
+  @override
+  String shownBusinessDays(String first, String last, int shown, int all) {
+    return '$first to $last · $shown of $all shown';
+  }
+
+  @override
+  String shownBusinessEyesBoth(String owner, String member) {
+    return 'Visitors see what $owner sees as the owner, or $member as a member.';
+  }
+
+  @override
+  String shownBusinessEyesOwner(String owner) {
+    return 'Visitors see what $owner sees as the owner.';
+  }
+
+  @override
+  String get shownBusinessFileType => 'Scenario';
+
+  @override
+  String shownBusinessHidden(String business) {
+    return 'Visitors no longer see $business. It stays at rest.';
+  }
+
+  @override
+  String get shownBusinessHide => 'Take away';
+
+  @override
+  String get shownBusinessLoad => 'Load a scenario';
+
+  @override
+  String get shownBusinessLoaded => 'The scenario is loaded.';
+
+  @override
+  String get shownBusinessNoScenario =>
+      'There is no scenario yet. A scenario is a file that names the made-up businesses and says what they do.';
+
+  @override
+  String get shownBusinessNotNamed => 'No scenario names it.';
+
+  @override
+  String shownBusinessOpen(String date) {
+    return 'Open to visitors since $date';
+  }
+
+  @override
+  String get shownBusinessOpenList => 'Show the examples';
+
+  @override
+  String get shownBusinessShow => 'Show to visitors';
+
+  @override
+  String shownBusinessShownNow(String business) {
+    return '$business is now an example for visitors.';
+  }
+
+  @override
+  String get shownBusinessText =>
+      'Made-up businesses that anybody may look at on the public page, without an account. Visitors can change nothing.';
+
+  @override
+  String get shownBusinessTitle => 'Examples for visitors';
+
+  @override
+  String shownBusinessWaits(String names) {
+    return 'Still closed: it deals with businesses that are not shown. Show these too: $names';
+  }
+
+  @override
+  String get shownBusinessWhich => 'In which scenario?';
 
   @override
   String get siteDelete => 'Delete this site';

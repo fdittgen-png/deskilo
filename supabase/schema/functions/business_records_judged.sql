@@ -48,7 +48,7 @@ AS $function$
     'event_type_entries', 'exchange_rate_sources', 'export_tables', 'feature_registry_entries', 'federation_inbox_receipts',
     'federation_keys', 'identity_authority', 'identity_bindings', 'identity_federation_clients', 'identity_status_assertions',
     'identity_status_outbox', 'installation_features', 'installation_identity', 'instance_delegates', 'instance_notices',
-    'instance_owner_claims', 'label_formats', 'licence_plans', 'maintenance_runs', 'maintenance_state', 'mcp_clients',
+    'instance_owner_claims', 'label_formats', 'licence_plans', 'look_days', 'look_readings', 'look_scenarios', 'look_visits', 'maintenance_runs', 'maintenance_state', 'mcp_clients',
     'mcp_connection_preparations', 'mcp_connections', 'mcp_disclosure_maximum', 'mcp_eligibility_grants',
     'mcp_eligibility_requests', 'mcp_endpoint_probes', 'mcp_installation_settings', 'mcp_limits', 'mcp_runtime',
     'me_calendar_feeds', 'me_function_preferences', 'me_meeting_guests', 'me_meetings', 'member_column_decisions',

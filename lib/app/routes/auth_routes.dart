@@ -8,8 +8,10 @@ import 'package:go_router/go_router.dart';
 import '../../core/demo/demo_link.dart';
 import '../../core/demo/presentation/demo_entry_screen.dart';
 import '../../core/demo/presentation/demo_entry_sheet.dart';
+import '../../core/navigation/routes.dart';
 import '../../features/auth/presentation/screens/auth_screen.dart';
 import '../../features/auth/presentation/screens/linked_accounts_screen.dart';
+import '../looking_around/look_page.dart';
 import '../route_env.dart';
 import 'me_adapters.dart';
 
@@ -25,6 +27,8 @@ List<RouteBase> authRoutes(RouteEnv env) {
       builder: (_, s) =>
           DemoEntryScreen(link: DemoLink.parse(s.uri.queryParameters)),
     ),
+    // The made-up businesses of this server, for anybody and without an account.
+    GoRoute(path: Routes.look, builder: (_, _) => const LookPage()),
     GoRoute(
       // Linked accounts (0051): the signed-in user's own identities.
       path: '/linked-accounts',
