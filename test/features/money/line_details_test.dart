@@ -122,13 +122,16 @@ void main() {
 
   testWidgets('an opened line stays open when it moves', (tester) async {
     await openFourLineQuote(tester, const Size(1440, 1400));
+    // the day a line is wanted by stands in its opened part only, as long as no line has one
+    Finder day(int i) => find.byKey(ValueKey('quote-line-$i-wanted-by-field'));
+    expect(day(0), findsNothing);
     await tester.tap(lineAt(0, 'more'));
     await settleLines(tester);
-    expect(gross, findsOneWidget);
+    expect(day(0), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('quote-line-0-down')));
     await settleLines(tester);
-    expect(gross, findsNothing);
-    expect(lineAt(1, 'gross'), findsOneWidget);
+    expect(day(0), findsNothing);
+    expect(day(1), findsOneWidget);
     expect(find.descendant(of: lineAt(1, 'description'), matching: find.text('Consulting 1')), findsOneWidget);
   });
 
