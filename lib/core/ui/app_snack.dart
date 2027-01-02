@@ -16,7 +16,7 @@ import 'kit/kit_metrics.dart';
 import 'me_kit/me_tokens.dart';
 
 /// The colours of a notice, the mark before its message, and its width where
-/// it does not take the window's, and a line under the message; without one, a notice has the theme's
+/// it does not take the window's, and a small line under the message; without one, a notice has the theme's
 /// default look.
 typedef _Look = ({
   Color background,
@@ -52,6 +52,10 @@ abstract final class AppSnack {
   /// one replaces it instead of queuing behind it for ever.
   static final _waiting = Expando<Object>();
 
+  /// The space around a message with a small line under it. The line takes what a notice otherwise leaves free above and
+  /// below its message, so the notice is no taller with it and covers no button it would not cover without.
+  static const _aroundDetail = EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: 6);
+
   /// The notices that have not closed yet, in the order they were raised. A messenger keeps its own notices; here they are
   /// only looked up, because a screen that is taken away with its notice never closes it, and would stay in memory with it.
   static final _open = <WeakReference<_Notice>>[];
@@ -75,7 +79,7 @@ abstract final class AppSnack {
   static BuildContext pageOf(BuildContext context) =>
       Navigator.maybeOf(context, rootNavigator: true)?.context ?? context;
 
-  /// A failure or refusal; [wayOut] is what the person can do about it, [detail] a line under the sentence.
+  /// A failure or refusal; [wayOut] is what the person can do about it, [detail] a small line under the sentence.
   static void error(
     BuildContext context,
     String text, {
@@ -180,7 +184,7 @@ abstract final class AppSnack {
     // refusal with its way out persists: there is something left to do.
     final assisted = actions.isNotEmpty && MediaQuery.accessibleNavigationOf(context);
     final waits = wayOut != null;
-    final said = _content(text, look);
+    final said = _content(text, look, small: Theme.of(context).textTheme.labelSmall);
     // what the bar's one slot cannot hold, or cannot wrap, stands with the sentence
     final buttons = waits ? [_button(context, wayOut, look?.foreground)] : [if (actions.length > 1) ...actions];
     final width = look?.width ?? (Theme.of(context).extension<MeTokens>() == null ? null : _narrowOn(context));
@@ -200,6 +204,7 @@ abstract final class AppSnack {
         // #4646 -- above a page's action bar, never over the buttons it reports on
         margin: bar > 0 ? EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md + bar) : null,
         width: bar > 0 ? null : width,
+        padding: look?.detail == null ? null : _aroundDetail,
         backgroundColor: look?.background,
         action: buttons.isEmpty ? actions.firstOrNull : null,
         content: buttons.isEmpty ? said : _WithButtons(said, buttons),
@@ -259,16 +264,16 @@ abstract final class AppSnack {
     }
   }
 
-  /// The message with what [look] puts before it. The message stays a plain
+  /// The message with what [look] puts before it, or under it in the [small] type. The message stays a plain
   /// [Text] — tests assert on the exact text.
-  static Widget _content(String text, _Look? look) {
+  static Widget _content(String text, _Look? look, {TextStyle? small}) {
     if (look == null) return Text(text);
     final message = Text(text, style: TextStyle(color: look.foreground));
     if (look.detail case final detail?) {
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [message, Text(detail, style: TextStyle(color: look.foreground))],
+        children: [message, Text(detail, style: (small ?? const TextStyle()).copyWith(color: look.foreground))],
       );
     }
     final leading = look.leading;
