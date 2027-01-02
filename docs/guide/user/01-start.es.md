@@ -181,7 +181,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 **Público:** Todos
 
-Le han dado un identificador de espacio, un código QR o un mensaje de invitación, y quiere entrar. Usted solicita unirse como miembro y un administrador le da acceso.
+Le han dado un identificador de espacio, un código QR o un mensaje de invitación, y quiere entrar. Usted solicita unirse como miembro y un administrador le da acceso. Antes de unirse, la aplicación muestra el plan con el que empieza y su precio mensual, si el negocio cobra uno. Quien le acepta lee lo mismo, y si pasa a ser administrador.
 
 <p><img src="images/user-start-join.es.jpg" width="280"></p>
 

@@ -622,6 +622,7 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 - Annulla le sue prenotazioni aperte ed elimina i messaggi che ha inviato in questa attività. I messaggi da persona a persona, fuori da ogni attività, restano finché lei non li elimina. Le prenotazioni passate restano come registro di occupazione dell'attività.
 - Il suo profilo viene cancellato quando nient'altro ne ha bisogno. Resta finché lei è membro di un'altra attività, anche in pausa, finché una richiesta di adesione attende la risposta o finché ha accesso a delle fatture. Prima di cancellare, la domanda indica per che cosa resta.
 - Per sparire ovunque, cancelli i suoi dati in ogni attività, anche dove la sua iscrizione è in pausa. L'ultima cancella il profilo.
+- Chi è andato via vede ciò che è conservato e può cancellarlo: **Privacy e dati** in Io elenca le attività che ha lasciato, fino alla cancellazione.
 - Se appartiene a più attività e ne lascia una che non è aperta, resta collegato e nell'attività che ha aperto. Se lascia quella aperta, o l'unica che ha, viene scollegato.
 - Ciò che questo dispositivo conservava dell'attività lasciata se ne va con essa, anche un cronometro in corso e i tempi non ancora salvati. Li salvi prima, se l'attività deve averli.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.

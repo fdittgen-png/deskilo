@@ -230,7 +230,7 @@ Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener
 
 **Zielgruppe:** Alle
 
-Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalten und möchten hinein. Sie beantragen den Beitritt als Mitglied, und ein Administrator lässt Sie ein.
+Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalten und möchten hinein. Sie beantragen den Beitritt als Mitglied, und ein Administrator lässt Sie ein. Bevor Sie beitreten, zeigt die App den Tarif, mit dem Sie beginnen, und seinen Monatspreis, sofern der Betrieb einen berechnet. Wer Sie aufnimmt, liest dasselbe und auch, ob Sie Administrator werden.
 
 ![](assets/help/images/user-start-join.de.b8fa17aa9.jpg)
 
@@ -2448,6 +2448,7 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 - Es storniert Ihre offenen Buchungen und löscht die Nachrichten, die Sie in diesem Betrieb gesendet haben. Nachrichten von Person zu Person außerhalb eines Betriebs bleiben, bis Sie sie löschen. Vergangene Buchungen bleiben als Belegungsnachweis des Betriebs.
 - Ihr Profil wird geleert, wenn nichts anderes von Ihnen es braucht. Es bleibt, solange Sie Mitglied in einem anderen Betrieb sind, auch wenn die Mitgliedschaft pausiert, solange eine Beitrittsanfrage auf die Antwort wartet oder solange Sie Zugang zu Rechnungen haben. Vor dem Löschen nennt die Frage, wofür es bleibt.
 - Um überall zu verschwinden, löschen Sie Ihre Daten in jedem Betrieb, auch wo Ihre Mitgliedschaft pausiert. Der letzte leert das Profil.
+- Wer gegangen ist, sieht, was aufbewahrt wird, und kann es löschen: **Datenschutz & Daten** unter Ich führt die Betriebe auf, die Sie verlassen haben, bis zur Löschung.
 - Gehören Sie zu mehreren Betrieben und verlassen einen, der nicht geöffnet ist, bleiben Sie angemeldet und in dem Betrieb, den Sie geöffnet haben. Verlassen Sie den geöffneten oder Ihren einzigen, werden Sie abgemeldet.
 - Was dieses Gerät von dem verlassenen Betrieb behalten hat, geht mit, auch eine laufende Zeitmessung und noch nicht gespeicherte Zeiten. Speichern Sie sie vorher, wenn der Betrieb sie haben soll.
 - Buchhaltungsunterlagen bleiben für die gesetzliche Aufbewahrungsfrist erhalten, mit Kennung und nicht mit Namen.
@@ -8309,6 +8310,7 @@ Ein Neuzugang wartet auf Ihre Entscheidung oder ein Mitglied macht eine Pause, u
 - Das Pausieren ist Inhabern vorbehalten und behält den gesamten Verlauf.
 - Ein Mitglied, das gegangen ist, zeigt **Ausgetreten** und kann nicht pausiert werden.
 - Eine Pause und eine Änderung des Anteils zählen in ganzen Monaten, ab dem ersten Monat, dessen erster Tag auf ihr Datum oder danach fällt; nichts wird anteilig berechnet. Ein bereits abgerechneter Monat behält, was seine Rechnung sagt; eine Änderung zählt ab dem ersten noch nicht abgerechneten Monat. Ein ab dem Monatsersten pausierter Monat schuldet keine Abonnementgebühr und enthält keine Halbtage; eine Pause ab dem 15. lässt diesen Monat voll berechnet und macht den nächsten frei. Der Reiter **Tarif** eines Mitglieds listet die geplanten Änderungen mit den berechneten und freien Monaten und der ersten Abrechnung, auf der eine Änderung des Anteils erscheint. Beim Ändern eines Tarifs wählen Sie **So bald wie möglich** oder **Ab dem Ersten eines Monats**; eine Pause nimmt den Tag, an dem sie beginnt, und, falls bekannt, den Tag **Wieder aktiv am**. Vor dem Anwenden sagt die Aufgabe, was die Änderung an Geld bedeutet und wie viele Buchungen in die freien Monate fallen; ein nicht mögliches Datum wird mit dem frühesten möglichen abgelehnt.
+- Eine Pause wird dem Mitglied mit erstem und letztem Tag mitgeteilt und steht in seinen eigenen Finanzen. Der Tarifwechsel einer Person zeigt den Namen, den jetzigen und den neuen Tarif, jeweils mit Preis.
 
 **Siehe auch:** [Ein Mitglied einladen](help:user.members.invite)
 

@@ -181,7 +181,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 **Public:** Tout le monde
 
-On vous a donné un identifiant d'espace, un QR code ou un message d'invitation, et vous voulez entrer. Vous demandez à rejoindre l'espace comme membre, et un administrateur vous accepte.
+On vous a donné un identifiant d'espace, un QR code ou un message d'invitation, et vous voulez entrer. Vous demandez à rejoindre l'espace comme membre, et un administrateur vous accepte. Avant votre adhésion, l'application montre la formule avec laquelle vous commencez et son prix mensuel, si l'entreprise en facture une. La personne qui vous accepte lit la même chose, et si vous devenez administrateur.
 
 <p><img src="images/user-start-join.fr.jpg" width="280"></p>
 

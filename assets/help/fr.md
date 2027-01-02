@@ -230,7 +230,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 **Public:** Tout le monde
 
-On vous a donné un identifiant d'espace, un QR code ou un message d'invitation, et vous voulez entrer. Vous demandez à rejoindre l'espace comme membre, et un administrateur vous accepte.
+On vous a donné un identifiant d'espace, un QR code ou un message d'invitation, et vous voulez entrer. Vous demandez à rejoindre l'espace comme membre, et un administrateur vous accepte. Avant votre adhésion, l'application montre la formule avec laquelle vous commencez et son prix mensuel, si l'entreprise en facture une. La personne qui vous accepte lit la même chose, et si vous devenez administrateur.
 
 ![](assets/help/images/user-start-join.fr.b8fa17aa9.jpg)
 
@@ -2448,6 +2448,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 - Cela annule vos réservations en cours et supprime les messages que vous avez envoyés dans cette entreprise. Les messages de personne à personne, hors de toute entreprise, restent jusqu'à ce que vous les supprimiez. Les réservations passées restent comme registre d'occupation de l'entreprise.
 - Votre profil est effacé quand rien d'autre n'en a besoin. Il reste tant que vous êtes membre d'une autre entreprise, même en pause, tant qu'une demande d'adhésion attend sa réponse ou tant que vous avez accès à des factures. Avant d'effacer, la question indique pourquoi il reste.
 - Pour disparaître partout, effacez vos données dans chaque entreprise, même là où votre adhésion est en pause. La dernière efface le profil.
+- Qui est parti voit ce qui est conservé et peut l'effacer : **Confidentialité et données** dans Moi liste les entreprises que vous avez quittées, jusqu'à l'effacement.
 - Si vous appartenez à plusieurs entreprises et en quittez une qui n'est pas ouverte, vous restez connecté et dans l'entreprise que vous avez ouverte. Si vous quittez celle qui est ouverte, ou la seule que vous ayez, vous êtes déconnecté.
 - Ce que cet appareil gardait de l'entreprise quittée disparaît avec elle, y compris un chronomètre en marche et des temps pas encore enregistrés. Enregistrez-les d'abord si l'entreprise doit les avoir.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
@@ -8309,6 +8310,7 @@ Un nouvel arrivant attend votre décision, ou un membre fait une pause, et vous 
 - La mise en pause est réservée aux propriétaires et conserve tout l'historique.
 - Un membre parti affiche **Parti** et ne peut pas être mis en pause.
 - Une suspension et un changement de part comptent par mois entiers, à partir du premier mois dont le premier jour tombe à leur date ou après ; rien n'est calculé au prorata. Un mois déjà facturé garde ce que dit sa facture ; un changement compte à partir du premier mois pas encore facturé. Un mois suspendu dès son premier jour ne doit aucun abonnement et n'inclut aucune demi-journée ; une suspension qui commence le 15 laisse ce mois facturé en entier et libère le suivant. L'onglet **Formule** d'un membre liste les changements programmés, avec les mois facturés et libérés, et le premier relevé où figure un changement de part. Pour changer une formule, choisissez **Dès que possible** ou **À partir du premier d'un mois** ; une suspension prend le jour où elle commence et, s'il est connu, le jour **De nouveau actif le**. Avant d'appliquer, la tâche dit ce que le changement signifie en argent et combien de réservations tombent dans les mois libérés ; une date impossible est refusée avec la plus proche possible.
+- Une pause est annoncée au membre avec son premier et son dernier jour, et figure dans ses propres finances. Changer la formule d'une personne montre son nom, la formule actuelle et la nouvelle, chacune avec son prix.
 
 **Voir aussi:** [Inviter un membre](help:user.members.invite)
 

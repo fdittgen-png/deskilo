@@ -181,7 +181,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 **Audience:** Everyone
 
-You were given a workspace ID, a QR code or an invitation message, and you want in. You ask to join as a member, and an administrator lets you in.
+You were given a workspace ID, a QR code or an invitation message, and you want in. You ask to join as a member, and an administrator lets you in. Before you join, the app shows the plan you begin with and its price for a month, where the business charges one. Whoever accepts you reads the same, and whether you become an administrator.
 
 <p><img src="images/user-start-join.en.jpg" width="280"></p>
 

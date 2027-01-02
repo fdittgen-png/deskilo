@@ -242,7 +242,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 **Público:** Todos
 
-Le han dado un identificador de espacio, un código QR o un mensaje de invitación, y quiere entrar. Usted solicita unirse como miembro y un administrador le da acceso.
+Le han dado un identificador de espacio, un código QR o un mensaje de invitación, y quiere entrar. Usted solicita unirse como miembro y un administrador le da acceso. Antes de unirse, la aplicación muestra el plan con el que empieza y su precio mensual, si el negocio cobra uno. Quien le acepta lee lo mismo, y si pasa a ser administrador.
 
 <p><img src="images/user-start-join.es.b8fa17aa9.jpg" width="280"></p>
 
@@ -2554,6 +2554,7 @@ Usted quiere dejar un espacio y que se borren sus datos.
 - Cancela sus reservas abiertas y borra los mensajes que envió en este negocio. Los mensajes de persona a persona, fuera de cualquier negocio, se conservan hasta que usted los borre. Las reservas pasadas se conservan como registro de ocupación del negocio.
 - Su perfil se borra cuando nada más lo necesita. Se conserva mientras usted sea miembro de otro negocio, también si la membresía está en pausa, mientras una solicitud para unirse espere respuesta o mientras tenga acceso a facturas. Antes de borrar, la pregunta indica para qué se conserva.
 - Para desaparecer de todas partes, borre sus datos en cada negocio, también donde su membresía esté en pausa. El último borra el perfil.
+- Quien se ha ido ve lo que se conserva y puede borrarlo: **Privacidad y datos** en Yo muestra los negocios que ha dejado, hasta el borrado.
 - Si pertenece a varios negocios y abandona uno que no está abierto, su sesión sigue iniciada y usted sigue en el negocio que tiene abierto. Si abandona el que está abierto, o el único que tiene, se cierra su sesión.
 - Lo que este dispositivo guardaba del negocio que abandona desaparece con él, también un cronómetro en marcha y los tiempos aún sin guardar. Guárdelos antes si el negocio debe tenerlos.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
@@ -8691,6 +8692,7 @@ Un recién llegado espera su decisión, o un miembro se toma un descanso, y quie
 - La pausa es cosa de los propietarios y conserva todo el historial.
 - Un miembro que se fue aparece como **Salido** y no se puede pausar.
 - Una pausa y un cambio de cuota cuentan por meses enteros, desde el primer mes cuyo primer día cae en su fecha o después; nada se prorratea. Un mes ya facturado conserva lo que dice su factura; un cambio cuenta desde el primer mes aún no facturado. Un mes en pausa desde su primer día no debe cuota de suscripción ni incluye medias jornadas; una pausa que empieza el 15 deja ese mes cobrado completo y libera el siguiente. La pestaña **Plan** de un miembro lista los cambios programados, con los meses cobrados y libres, y el primer extracto en que aparece un cambio de cuota. Al cambiar un plan, elija **Lo antes posible** o **Desde el primero de un mes**; una pausa toma el día en que empieza y, si se conoce, el día **De nuevo activo el**. Antes de aplicar, la tarea dice lo que el cambio supone en dinero y cuántas reservas caen en los meses liberados; una fecha imposible se rechaza con la más temprana posible.
+- Una pausa se comunica al miembro con su primer y su último día, y figura en sus propias finanzas. Al cambiar el plan de una persona se ven su nombre, el plan actual y el nuevo, cada uno con su precio.
 
 **Véase también:** [Invite a un miembro](#invite-a-un-miembro)
 

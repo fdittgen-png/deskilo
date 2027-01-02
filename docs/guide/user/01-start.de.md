@@ -181,7 +181,7 @@ Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener
 
 **Zielgruppe:** Alle
 
-Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalten und möchten hinein. Sie beantragen den Beitritt als Mitglied, und ein Administrator lässt Sie ein.
+Sie haben eine Workspace-ID, einen QR-Code oder eine Einladungsnachricht erhalten und möchten hinein. Sie beantragen den Beitritt als Mitglied, und ein Administrator lässt Sie ein. Bevor Sie beitreten, zeigt die App den Tarif, mit dem Sie beginnen, und seinen Monatspreis, sofern der Betrieb einen berechnet. Wer Sie aufnimmt, liest dasselbe und auch, ob Sie Administrator werden.
 
 <p><img src="images/user-start-join.de.jpg" width="280"></p>
 

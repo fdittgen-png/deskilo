@@ -181,7 +181,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 **Destinatari:** Tutti
 
-Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole entrare. Chiede di aderire come membro e un amministratore la accoglie.
+Ha ricevuto un ID dello spazio, un codice QR o un messaggio di invito e vuole entrare. Chiede di aderire come membro e un amministratore la accoglie. Prima dell'adesione, l'app mostra il piano con cui inizia e il suo prezzo mensile, se l'attività ne addebita uno. Chi la accetta legge lo stesso, e se diventa amministratore.
 
 <p><img src="images/user-start-join.it.jpg" width="280"></p>
 
