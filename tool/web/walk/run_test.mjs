@@ -23,6 +23,7 @@ import { bringItems } from './journeys/trade.mjs';
 import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
+import { timeUp, within } from './time_up.mjs';
 import { ALLOWED, sumOf, taskLines, turnsVerdict } from './turns.mjs';
 import {
   arrive, chooseDay, clock, costOf, createBusiness, describeBusiness, enterBusiness, invoiceNumber, money, nameColumns, own, payBack, registerForVat,
@@ -1055,12 +1056,26 @@ await test('the French month is refused once its first day is over', () => {
   assert.throws(() => refuseOnceBegun('2027-02-02'), /can be walked until 2027-02-01/);
 });
 
+await test('a run that is told to stop ends the journey under way, and waits only so long for what it keeps', async () => {
+  let stop;
+  const time = timeUp({ once: (signal, act) => { assert.equal(signal, 'SIGTERM'); stop = act; } });
+  const never = new Promise(() => {});
+  const raced = Promise.race([never, time.came]).catch((e) => e.message);
+  assert.equal(time.is, false);
+  stop();
+  assert.deepEqual([time.is, await raced], [true, 'the time of this run is over']);
+  const from = Date.now();
+  await within(20, never);
+  await within(5000, Promise.reject(new Error('no trace')));
+  assert.ok(Date.now() - from < 2000);
+});
+
 await test('the VAT return and the books of the French month follow from its papers', () => {
   assert.deepEqual(outputOf(), { net: 105916, vat: { 20: 17984, 5.5: 880 } });
   assert.equal(outputOf().vat[20] + outputOf().vat[5.5] - RESULTS.vat.deducted, RESULTS.vat.toPay);
-  // the statement, less the own money and the unknown 45.00, with the fees of payout 2 that no movement carries; the 5.00
-  // given up are 4.17 and 0.83 of VAT that was never due
-  assert.deepEqual(BOOKS, { sales: 113000, vatOnSales: 20197, purchases: 86000, vatDeducted: 12850, givenUp: 417, fees: 1459, bank: 525671 });
+  // the statement less the unknown 45.00; the fees are the 5.16 of the provider and the 12.00 of the bank; the 5.00 given
+  // up are 4.17 and 0.83 of VAT that was never due
+  assert.deepEqual(BOOKS, { sales: 113000, vatOnSales: 20197, purchases: 86000, vatDeducted: 12850, givenUp: 417, fees: 1716, bank: 525414 });
 });
 
 await test('an accounting file is added up by account, and an entry that does not balance is named', () => {
