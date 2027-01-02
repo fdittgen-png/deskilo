@@ -71,6 +71,9 @@ class DemoDepositOutcomes {
   final List<DemoDeposit> _paid = [];
   final Map<String, DemoDepositOutcome> _outcomes = {};
 
+  /// What the deposit of [bookingId] came to; null when none is paid, or its outcome is known already.
+  int? paidAmountOf(String bookingId) => _paid.where((d) => d.bookingId == bookingId).firstOrNull?.amount;
+
   /// Whether the deposit of [bookingId] collects its price on its own way: paid and not decided, applied or kept. One that
   /// was given back collects nothing.
   bool collects(String bookingId) => switch (outcomeOf(bookingId)) {

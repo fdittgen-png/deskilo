@@ -8,6 +8,7 @@ import '../../../core/backend/connection_outcome.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/appointment_terms.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_clients.dart';
@@ -47,6 +48,19 @@ class SessionBookingCommands {
   }) : _isLost = isLost ?? leftOutcomeUnknown;
 
   final SessionBookingPort _port;
+
+  /// What cancelling [bookingId] now does to the money; null when it could not be read, which the question then says.
+  Future<CancelTerms?> cancelTerms(String workspaceId, {required String bookingId}) async {
+    try {
+      return switch (_port) {
+        final CancelTermsPort port => await port.cancelTerms(workspaceId, bookingId: bookingId),
+        _ => null,
+      };
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('sessions', 'the terms of a cancellation were not read', error: e, stackTrace: st);
+      return null;
+    }
+  }
 
   /// #3637 -- where appointments are booked, read when one is (a page of classes alone never builds it); null where
   /// nothing books them.

@@ -9,16 +9,28 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/retry.dart';
 import '../../../core/text/collation.dart';
+import '../domain/appointment_terms.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
 
 /// The most services or practitioner links one read answers: far above a business's catalogue.
 const _rowCap = 1000;
 
-class SupabaseAppointments implements AppointmentPort {
+class SupabaseAppointments implements AppointmentPort, AppointmentTermsPort {
   SupabaseAppointments(this._client, this._booking);
 
   final SupabaseClient _client;
+
+  @override
+  Future<AppointmentTerms> terms(String workspaceId, {required String serviceId}) async => AppointmentTerms.fromJson(
+    await retryTransient(
+      'appointment_terms_v1',
+      () => _client.rpc<Object?>('appointment_terms_v1', params: {
+        'p_workspace_id': workspaceId,
+        'p_service_id': serviceId,
+      }),
+    ),
+  );
 
   /// The booking port: who among the practitioners may be named.
   final SessionBookingPort _booking;

@@ -860,6 +860,7 @@
       }
     }
   },
+  "appointmentHeldForArrhes": "Bis {time} reserviert: zahlen Sie die Anzahlung (Arrhes) von {amount} (Rechnung {number}), um den Termin zu bestätigen.",
   "appointmentHeldForDeposit": "Reserviert bis {time}: Bezahlen Sie die Anzahlung von {amount} (Rechnung {number}), um ihn zu bestätigen.",
   "appointmentMove": "Verschieben",
   "appointmentMoveTitle": "Einen Termin verschieben",
@@ -981,6 +982,12 @@
     "description": "the desk's reassignment form: no practitioner chosen yet"
   },
   "appointmentService": "Was",
+  "appointmentTermsDeposit": "Anzahlung: {amount}, zu zahlen bis {until}. So lange ist die Zeit reserviert.",
+  "appointmentTermsDepositArrhes": "Anzahlung (Arrhes): {amount}, zu zahlen bis {until}. So lange ist die Zeit reserviert.",
+  "appointmentTermsLength": "Dauer: {minutes} Min.",
+  "appointmentTermsNoPrice": "Für diese Leistung ist kein Preis angegeben.",
+  "appointmentTermsPrice": "Preis: {price}",
+  "appointmentTermsWith": "Bei {name}",
   "appointmentTime": "Freie Zeiten",
   "appointmentTitle": "Termin buchen",
   "archiveSwissNeedsExportLog": "Die Verfahrensdokumentation dieses Schweizer Archivs hält fest, dass jeder Download im Exportprotokoll steht, und dieser Space führt keines: schalten Sie zuerst die Buchungsperioden oder die Buchhaltungssysteme ein.",
@@ -1252,7 +1259,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Platz in Kurs oder Kursreihe, {amount}} other{{count} offene Plätze in Kursen oder Kursreihen, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Kurs, Reihe oder Termin, {amount}} other{{count} offene Kurse, Reihen oder Termine, {amount}}}",
   "attentionShareReminders": "{count, plural, one{1 Mahnung von Hand versenden} other{{count} Mahnungen von Hand versenden}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -5994,6 +6001,14 @@
   "@calendarWhoCanSee": {
     "description": "#718/#719 - calendar hub"
   },
+  "cancelTermsDepositKept": "Die kostenlose Absage ist vorbei, daher behält der Betrieb die gezahlte Anzahlung von {amount}.",
+  "cancelTermsDepositKeptArrhes": "Die kostenlose Absage ist vorbei, daher behält der Betrieb die gezahlte Anzahlung (Arrhes) von {amount}.",
+  "cancelTermsDepositReturned": "Die gezahlte Anzahlung von {amount} wird zurückgegeben: die kostenlose Absage ist noch möglich.",
+  "cancelTermsDepositReturnedArrhes": "Die gezahlte Anzahlung (Arrhes) von {amount} wird zurückgegeben: die kostenlose Absage ist noch möglich.",
+  "cancelTermsDepositReturnedLate": "Die kostenlose Absage ist vorbei. Der Betrieb gibt die Anzahlung von {amount} trotzdem zurück.",
+  "cancelTermsDepositReturnedLateArrhes": "Die kostenlose Absage ist vorbei. Der Betrieb gibt die Anzahlung (Arrhes) von {amount} trotzdem zurück.",
+  "cancelTermsPriceCharged": "Die kostenlose Absage ist vorbei: der Betrieb kann Ihnen den Preis von {amount} berechnen.",
+  "cancelTermsUnread": "Was diese Absage kostet und was mit einer Anzahlung geschieht, konnte nicht gelesen werden.",
   "capabilityBrowserPrefer": "Bevorzugen",
   "capabilityBrowserRequire": "Voraussetzen",
   "capabilityBrowserTitle": "Funktionen durchsuchen",
@@ -31259,6 +31274,7 @@
   "servicesAppointmentStep": "Minuten zwischen freien Zeiten (leer: die des Betriebs)",
   "servicesAppointmentTimes": "Terminzeiten",
   "servicesAppointmentTimesRange": "Freigehaltene Minuten: 0 bis {max}. Zwischen freien Zeiten: {minStep} bis {maxStep}.",
+  "servicesArrhesPercent": "Anzahlung (Arrhes, % des Preises)",
   "servicesBufferAfter": "Danach freigehaltene Minuten (leer: die des Betriebs)",
   "servicesBufferBefore": "Davor freigehaltene Minuten (leer: die des Betriebs)",
   "servicesCategory": "Kategorie",

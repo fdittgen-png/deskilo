@@ -35,6 +35,7 @@ import '../providers/class_offer_providers.dart';
 import '../providers/session_booking_providers.dart';
 import '../providers/session_providers.dart' show sessionWeeksAheadProvider;
 import 'appointment_booking_screen.dart' show AppointmentBookingScreen;
+import 'appointment_terms_lines.dart' show cancelTermsLines;
 import 'class_desk.dart';
 import 'class_price_words.dart';
 import 'class_unpaid_booking.dart';
@@ -191,7 +192,12 @@ class BusinessClassActs implements ClassActs {
     final l10n = context.l10n, booking = offer.mine!, spoken = _spoken(offer);
     final waiting = booking.state == SessionBookingState.waiting;
     final inCourse = !waiting && (offer.course?.joined ?? false);
-    final late = !waiting && !inCourse && booking.lateAt(_now);
+    // what an appointment's cancellation does to the money is read from the server, which decides it
+    final told = offer.session.appointment && !waiting;
+    final terms = told ? await _commands.cancelTerms(_workspaceId, bookingId: booking.id) : null;
+    if (!context.mounted) return;
+    final late = !waiting && !inCourse && (terms?.late ?? booking.lateAt(_now));
+    final money = told ? cancelTermsLines(l10n, businessClockFormatOf(context), terms) : const <String>[];
     final go = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
@@ -202,8 +208,11 @@ class BusinessClassActs implements ClassActs {
               ? l10n.sessionBookingLeaveTitle
               : l10n.sessionBookingCancelTitle,
         ),
+        scrollable: true,
         content: Text(
-          late
+          told
+              ? [l10n.sessionBookingCancelBody(spoken), ...money].join('\n\n')
+              : late
               ? '$spoken\n\n${l10n.sessionBookingLateBody}'
               : waiting
               ? l10n.sessionBookingLeaveBody(spoken)

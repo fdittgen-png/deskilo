@@ -14,6 +14,7 @@ import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../../../core/data/retry.dart';
 import '../../../core/data/server_error.dart' show serverErrorCode;
 import '../../../core/trace/trace_logger.dart';
+import '../domain/appointment_terms.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_join_requests.dart' show SessionJoinMode;
 import '../domain/session_leaders.dart';
@@ -49,10 +50,21 @@ List<SessionLeader> _leadersIn(Map<String, Object?> row) {
   return [for (final l in read) SessionLeader(l.string('practitioner_id'), role: LeaderRole.of(l.stringOrNull('role')))];
 }
 
-class SupabaseSessionBooking implements SessionBookingPort {
+class SupabaseSessionBooking implements SessionBookingPort, CancelTermsPort {
   SupabaseSessionBooking(this._client);
 
   final SupabaseClient _client;
+
+  @override
+  Future<CancelTerms> cancelTerms(String workspaceId, {required String bookingId}) async => CancelTerms.fromJson(
+    await retryTransient(
+      'session_cancel_terms_v1',
+      () => _client.rpc<Object?>('session_cancel_terms_v1', params: {
+        'p_workspace_id': workspaceId,
+        'p_booking_id': bookingId,
+      }),
+    ),
+  );
 
   @override
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) async {

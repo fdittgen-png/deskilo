@@ -33,6 +33,7 @@ import '../domain/my_sessions.dart';
 import '../domain/my_sessions_list.dart';
 import '../domain/session_booking.dart' show SessionBookingState;
 import '../providers/my_sessions_providers.dart';
+import 'appointment_terms_lines.dart' show cancelTermsLines;
 import 'roster_refusal_text.dart';
 import 'session_leader_words.dart';
 
@@ -126,10 +127,17 @@ mixin _Acting<W extends ConsumerStatefulWidget> on ConsumerState<W> {
     if (act == MySessionAct.take) return true;
     final l10n = context.l10n;
     final facts = _Facts(l10n, ref.read(appFormatProvider), ref.read(nowOfProvider)(entry.item.workspaceId), entry), item = facts.item;
-    final late = act == MySessionAct.cancel && !inCourse && facts.late;
+    // what an appointment's cancellation does to the money is read from its own host, which decides it
+    final told = act == MySessionAct.cancel && item.appointment;
+    final terms = told
+        ? await ref.read(mySessionCommandsProvider(host)).cancelTerms(item.workspaceId, bookingId: item.id)
+        : null;
+    if (!mounted) return false;
+    final late = act == MySessionAct.cancel && !inCourse && (terms?.late ?? facts.late);
     final question = act == MySessionAct.giveUp
         ? l10n.meWaitingGiveUpConfirm(item.serviceName, item.workspaceName, facts.when)
-        : [if (late) l10n.sessionBookingLateBody, '${item.serviceName} · ${item.workspaceName}', facts.when,
+        : [if (late && !told) l10n.sessionBookingLateBody, '${item.serviceName} · ${item.workspaceName}', facts.when,
+            if (told) ...cancelTermsLines(l10n, ref.read(appFormatProvider), terms),
             if (inCourse) l10n.courseEvening].join('\n');
     final agreed = await showAppDialog<bool>(
       context: context,

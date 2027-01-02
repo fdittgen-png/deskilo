@@ -14,6 +14,7 @@ import '../data/supabase_appointments.dart';
 import '../data/supabase_session_booking.dart';
 import '../data/supabase_session_clients.dart';
 import '../domain/appointment_reassign.dart';
+import '../domain/appointment_terms.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_clients.dart';
@@ -60,6 +61,16 @@ final appointmentServicesProvider = FutureProvider.autoDispose.family<List<Appoi
   ),
   name: 'appointmentServicesProvider',
 );
+
+/// What the appointment of a service costs if it is booked now; null where the port does not say.
+final appointmentTermsProvider = FutureProvider.autoDispose
+    .family<AppointmentTerms?, ({String workspaceId, String serviceId})>(
+      (ref, key) async => switch (ref.watch(appointmentPortProvider)) {
+        final AppointmentTermsPort port => await port.terms(key.workspaceId, serviceId: key.serviceId),
+        _ => null,
+      },
+      name: 'appointmentTermsProvider',
+    );
 
 /// What free times are read by: the business, the service, the practitioner or anyone (null) and the business day.
 typedef FreeTimesKey = ({String workspaceId, String serviceId, String? practitionerId, DateTime day});

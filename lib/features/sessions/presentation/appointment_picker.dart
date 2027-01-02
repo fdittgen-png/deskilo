@@ -29,6 +29,7 @@ import '../domain/session_booking.dart' show SessionBookingAnswer;
 import '../providers/session_booking_providers.dart';
 import '../providers/session_desk_customer_providers.dart' show deskCustomersProvider;
 import '../providers/session_roster_providers.dart' show rosterDayProvider;
+import 'appointment_terms_lines.dart';
 import 'session_client_picker.dart';
 
 /// Where the desk opens the picker: the practitioner and the day of the free time tapped on the grid, and the instant
@@ -224,6 +225,15 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
             ],
           ),
         ],
+        // moved, an appointment keeps its price and its deposit
+        if (widget.moving == null) ...[
+          const FormGap(),
+          AppointmentTermsLines(
+            workspaceId: widget.workspaceId,
+            service: _service,
+            practitionerId: time?.practitionerId ?? _practitionerId,
+          ),
+        ],
         const FormGap.large(),
         FilledButton(
           key: const ValueKey('appointment-confirm'),
@@ -289,13 +299,16 @@ class _PickerState extends ConsumerState<AppointmentPicker> {
     }
     final format = businessClockFormatOf(context);
     final router = GoRouter.of(context);
+    // in the word of the invoice, as the terms above the button said it
+    final arrhes =
+        ref.read(appointmentTermsProvider((workspaceId: widget.workspaceId, serviceId: _service.id))).value?.arrhes ??
+        false;
+    final amount = format.moneyIn(deposit.currency).formatMinor(deposit.amountMinor);
     AppSnack.success(
       context,
-      l10n.appointmentHeldForDeposit(
-        format.moneyIn(deposit.currency).formatMinor(deposit.amountMinor),
-        format.time(until),
-        deposit.number,
-      ),
+      arrhes
+          ? l10n.appointmentHeldForArrhes(format.time(until), amount, deposit.number)
+          : l10n.appointmentHeldForDeposit(amount, format.time(until), deposit.number),
       action: SnackBarAction(
         key: const ValueKey('appointment-pay-deposit'),
         label: l10n.appointmentPayDeposit,

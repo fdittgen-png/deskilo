@@ -27,6 +27,7 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../features/sessions/domain/appointment_terms.dart';
 import '../../calendar/calendar_item.dart';
 import '../../calendar/class_role.dart';
 import '../../codes/dk_code.dart';
@@ -1107,7 +1108,7 @@ InMemorySessionClients _demoClientsOf(Ref ref) => switch (ref.watch(sessionClien
   _ => throw StateError('the Demo keeps its clients in memory'),
 };
 
-class DemoSessionBooking implements SessionBookingPort {
+class DemoSessionBooking implements SessionBookingPort, CancelTermsPort {
   /// A book on the clock [now] that holds the classes put into it; [priceOf] is what a service offered as a class costs
   /// now, in minor units (0 for any other service, and without it).
   DemoSessionBooking(DateTime Function() now, {int Function(String serviceId)? priceOf})
@@ -1566,6 +1567,21 @@ class DemoSessionBooking implements SessionBookingPort {
     final week? => week.money.services.where((v) => v.id == s.serviceId).firstOrNull?.priceCents ?? 0,
     null => _priceOf(s.serviceId),
   };
+
+  /// What cancelling an appointment does to the money. The Demo sets it where deposits are taken.
+  Future<CancelTerms> Function(String workspaceId, String bookingId, {required bool late, required int price})
+  cancelTermsNow = (_, _, {required late, required price}) async => CancelTerms(late: late);
+
+  @override
+  Future<CancelTerms> cancelTerms(String workspaceId, {required String bookingId}) async {
+    final i = _bookings.indexOfId(bookingId);
+    if (i < 0) throw _refused(DkCode.dko09, 'unknown');
+    final booking = _bookings[i].booking;
+    final session = _of(booking.sessionId);
+    final late = booking.lateAt(_now());
+    if (!session.appointment) return CancelTerms(late: late);
+    return cancelTermsNow(workspaceId, bookingId, late: late, price: _agreedPriceOf(session));
+  }
 
   /// What [place] of the appointment [s] owes, as the server decides it: its price once it was attended or missed, unless
   /// a deposit collects it or it is settled.

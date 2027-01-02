@@ -133,6 +133,7 @@ class ServiceSessionFields extends StatelessWidget {
     this.appointmentTimes = false,
     this.timesProblem = false,
     this.depositUnavailableIn,
+    this.depositArrhes = false,
     this.joinModes = false,
   });
 
@@ -152,6 +153,9 @@ class ServiceSessionFields extends StatelessWidget {
 
   /// The name of the business's country when no deposit is invoiced there: the deposit field says so and takes none.
   final String? depositUnavailableIn;
+
+  /// Whether the business's invoices call the deposit arrhes.
+  final bool depositArrhes;
 
   @override
   Widget build(BuildContext context) {
@@ -220,7 +224,7 @@ class ServiceSessionFields extends StatelessWidget {
                 const FormGap(),
                 _JoinModeField(draft),
               ],
-              if (appointmentTimes && offer == ServiceOffer.appointment) _AppointmentTimesFields(draft, problem: timesProblem, depositUnavailableIn: depositUnavailableIn),
+              if (appointmentTimes && offer == ServiceOffer.appointment) _AppointmentTimesFields(draft, problem: timesProblem, depositArrhes: depositArrhes, depositUnavailableIn: depositUnavailableIn),
             ],
           ],
         );
@@ -260,11 +264,12 @@ class _JoinModeField extends StatelessWidget {
 /// #3637 -- an appointment's buffers before and after and the step of its free times; an empty field follows the
 /// business's setting.
 class _AppointmentTimesFields extends StatelessWidget {
-  const _AppointmentTimesFields(this.draft, {required this.problem, this.depositUnavailableIn});
+  const _AppointmentTimesFields(this.draft, {required this.problem, required this.depositArrhes, this.depositUnavailableIn});
 
   final ServiceSessionDraft draft;
   final bool problem;
   final String? depositUnavailableIn;
+  final bool depositArrhes;
 
   @override
   Widget build(BuildContext context) {
@@ -313,7 +318,7 @@ class _AppointmentTimesFields extends StatelessWidget {
           builder: (context, value, _) => AppTextField(
             key: const ValueKey('services-deposit-percent'),
             controller: draft.deposit,
-            label: l10n.servicesDepositPercent,
+            label: depositArrhes ? l10n.servicesArrhesPercent : l10n.servicesDepositPercent,
             keyboardType: TextInputType.number,
             inputFormatters: digits,
             enabled: depositUnavailableIn == null,

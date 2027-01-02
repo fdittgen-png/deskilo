@@ -860,6 +860,7 @@
       }
     }
   },
+  "appointmentHeldForArrhes": "Réservé jusqu’à {time} : payez les arrhes de {amount} (facture {number}) pour le confirmer.",
   "appointmentHeldForDeposit": "Réservé jusqu’à {time} : payez l’acompte de {amount} (facture {number}) pour le confirmer.",
   "appointmentMove": "Déplacer",
   "appointmentMoveTitle": "Déplacer un rendez-vous",
@@ -981,6 +982,12 @@
     "description": "the desk's reassignment form: no practitioner chosen yet"
   },
   "appointmentService": "Quoi",
+  "appointmentTermsDeposit": "Acompte : {amount}, à payer avant le {until}. Le créneau est réservé jusque-là.",
+  "appointmentTermsDepositArrhes": "Arrhes : {amount}, à payer avant le {until}. Le créneau est réservé jusque-là.",
+  "appointmentTermsLength": "Durée : {minutes} min",
+  "appointmentTermsNoPrice": "Aucun prix n’est indiqué pour cette prestation.",
+  "appointmentTermsPrice": "Prix : {price}",
+  "appointmentTermsWith": "Avec {name}",
   "appointmentTime": "Créneaux libres",
   "appointmentTitle": "Prendre rendez-vous",
   "archiveSwissNeedsExportLog": "La documentation des procédures de cette archive suisse indique que chaque téléchargement est inscrit au journal des exports, et cet espace n'en tient pas : activez d'abord les périodes comptables ou les systèmes comptables.",
@@ -1252,7 +1259,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} place de cours ou de cycle à régler, {amount}} other{{count} places de cours ou de cycle à régler, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} cours, cycle ou rendez-vous à régler, {amount}} other{{count} cours, cycles ou rendez-vous à régler, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Envoyer {count} relance à la main} other{Envoyer {count} relances à la main}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -5994,6 +6001,14 @@
   "@calendarWhoCanSee": {
     "description": "#718/#719 - calendar hub"
   },
+  "cancelTermsDepositKept": "L’annulation gratuite est terminée : l’établissement garde l’acompte de {amount} que vous avez payé.",
+  "cancelTermsDepositKeptArrhes": "L’annulation gratuite est terminée : l’établissement garde les arrhes de {amount} que vous avez payées.",
+  "cancelTermsDepositReturned": "L’acompte de {amount} que vous avez payé est rendu : l’annulation est encore gratuite.",
+  "cancelTermsDepositReturnedArrhes": "Les arrhes de {amount} que vous avez payées sont rendues : l’annulation est encore gratuite.",
+  "cancelTermsDepositReturnedLate": "L’annulation gratuite est terminée. L’établissement rend quand même l’acompte de {amount}.",
+  "cancelTermsDepositReturnedLateArrhes": "L’annulation gratuite est terminée. L’établissement rend quand même les arrhes de {amount}.",
+  "cancelTermsPriceCharged": "L’annulation gratuite est terminée : l’établissement peut vous facturer le prix de {amount}.",
+  "cancelTermsUnread": "Ce que coûte cette annulation, et ce que devient une somme versée d’avance, n’a pas pu être lu.",
   "capabilityBrowserPrefer": "Préférer",
   "capabilityBrowserRequire": "Exiger",
   "capabilityBrowserTitle": "Parcourir les fonctionnalités",
@@ -31259,6 +31274,7 @@
   "servicesAppointmentStep": "Minutes entre les créneaux (vide : celles de l’entreprise)",
   "servicesAppointmentTimes": "Temps du rendez-vous",
   "servicesAppointmentTimesRange": "Minutes gardées libres : 0 à {max}. Entre les créneaux : {minStep} à {maxStep}.",
+  "servicesArrhesPercent": "Arrhes (% du prix)",
   "servicesBufferAfter": "Minutes gardées libres après (vide : celles de l’entreprise)",
   "servicesBufferBefore": "Minutes gardées libres avant (vide : celles de l’entreprise)",
   "servicesCategory": "Catégorie",

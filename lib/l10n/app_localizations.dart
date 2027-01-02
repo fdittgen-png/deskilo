@@ -3013,6 +3013,12 @@ abstract class AppLocalizations {
     String number,
   );
 
+  /// After an appointment is booked, where the invoice calls the deposit arrhes: until when it is held and what to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Held until {time}: pay the arrhes (deposit) of {amount} (invoice {number}) to confirm it.'**
+  String appointmentHeldForArrhes(String time, String amount, String number);
+
   /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
   ///
   /// In en, this message translates to:
@@ -3160,6 +3166,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What'**
   String get appointmentService;
+
+  /// Before an appointment is booked: the deposit, and until when it has to be paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit: {amount}, to be paid by {until}. The time is held until then.'**
+  String appointmentTermsDeposit(String amount, String until);
+
+  /// Before an appointment is booked: the deposit, and until when it has to be paid. In a country whose invoice calls the deposit arrhes.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrhes (deposit): {amount}, to be paid by {until}. The time is held until then.'**
+  String appointmentTermsDepositArrhes(String amount, String until);
+
+  /// Before an appointment is booked: how many minutes it takes.
+  ///
+  /// In en, this message translates to:
+  /// **'Length: {minutes} min'**
+  String appointmentTermsLength(String minutes);
+
+  /// Before an appointment is booked: the business has given no price for the service.
+  ///
+  /// In en, this message translates to:
+  /// **'No price is given for this service.'**
+  String get appointmentTermsNoPrice;
+
+  /// Before an appointment is booked: its price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: {price}'**
+  String appointmentTermsPrice(String price);
+
+  /// Before an appointment is booked: who gives it.
+  ///
+  /// In en, this message translates to:
+  /// **'With {name}'**
+  String appointmentTermsWith(String name);
 
   /// #3637 the free times of the day
   ///
@@ -4284,7 +4326,7 @@ abstract class AppLocalizations {
   /// What needs you, for whoever bills: how many class places nobody paid yet, and their sum; a tap opens the class that waits longest. {amount} arrives formatted with its currency.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} class or course place open, {amount}} other{{count} class or course places open, {amount}}}'**
+  /// **'{count, plural, one{{count} class, course or appointment open, {amount}} other{{count} classes, courses or appointments open, {amount}}}'**
   String attentionSettleClassPlaces(int count, String amount);
 
   /// What needs you: the line for reminders to share by hand
@@ -18003,6 +18045,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who can see this'**
   String get calendarWhoCanSee;
+
+  /// In the question before a person cancels late: the business keeps the paid deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'The free cancellation is over, so the business keeps the deposit of {amount} you paid.'**
+  String cancelTermsDepositKept(String amount);
+
+  /// In the question before a person cancels late: the business keeps the paid deposit. In a country whose invoice calls the deposit arrhes.
+  ///
+  /// In en, this message translates to:
+  /// **'The free cancellation is over, so the business keeps the arrhes (deposit) of {amount} you paid.'**
+  String cancelTermsDepositKeptArrhes(String amount);
+
+  /// In the question before a person cancels: their paid deposit comes back, in time.
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit of {amount} you paid is given back: the free cancellation is not over yet.'**
+  String cancelTermsDepositReturned(String amount);
+
+  /// In the question before a person cancels: their paid deposit comes back, in time. In a country whose invoice calls the deposit arrhes.
+  ///
+  /// In en, this message translates to:
+  /// **'The arrhes (deposit) of {amount} you paid are given back: the free cancellation is not over yet.'**
+  String cancelTermsDepositReturnedArrhes(String amount);
+
+  /// In the question before a person cancels late: the business gives the paid deposit back all the same.
+  ///
+  /// In en, this message translates to:
+  /// **'The free cancellation is over. The business gives the deposit of {amount} back all the same.'**
+  String cancelTermsDepositReturnedLate(String amount);
+
+  /// In the question before a person cancels late: the business gives the paid deposit back all the same. In a country whose invoice calls the deposit arrhes.
+  ///
+  /// In en, this message translates to:
+  /// **'The free cancellation is over. The business gives the arrhes (deposit) of {amount} back all the same.'**
+  String cancelTermsDepositReturnedLateArrhes(String amount);
+
+  /// In the question before a person cancels an appointment late: its price may be charged.
+  ///
+  /// In en, this message translates to:
+  /// **'The free cancellation is over: the business may charge you the price of {amount}.'**
+  String cancelTermsPriceCharged(String amount);
+
+  /// In the question before a person cancels an appointment, when what it costs could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'What this cancellation costs, and what happens to a deposit, could not be read.'**
+  String get cancelTermsUnread;
 
   /// #1660 template_why_match
   ///
@@ -95195,6 +95285,12 @@ abstract class AppLocalizations {
     String minStep,
     String maxStep,
   );
+
+  /// The field of a service for its deposit, as a share of the price, where the invoice calls it arrhes.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrhes (deposit, % of the price)'**
+  String get servicesArrhesPercent;
 
   /// #3637 the service's own buffer after
   ///

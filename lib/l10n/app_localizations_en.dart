@@ -1811,6 +1811,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String appointmentHeldForArrhes(String time, String amount, String number) {
+    return 'Held until $time: pay the arrhes (deposit) of $amount (invoice $number) to confirm it.';
+  }
+
+  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Held until $time: pay the deposit of $amount (invoice $number) to confirm it.';
   }
@@ -1911,6 +1916,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appointmentService => 'What';
+
+  @override
+  String appointmentTermsDeposit(String amount, String until) {
+    return 'Deposit: $amount, to be paid by $until. The time is held until then.';
+  }
+
+  @override
+  String appointmentTermsDepositArrhes(String amount, String until) {
+    return 'Arrhes (deposit): $amount, to be paid by $until. The time is held until then.';
+  }
+
+  @override
+  String appointmentTermsLength(String minutes) {
+    return 'Length: $minutes min';
+  }
+
+  @override
+  String get appointmentTermsNoPrice => 'No price is given for this service.';
+
+  @override
+  String appointmentTermsPrice(String price) {
+    return 'Price: $price';
+  }
+
+  @override
+  String appointmentTermsWith(String name) {
+    return 'With $name';
+  }
 
   @override
   String get appointmentTime => 'Free times';
@@ -2966,8 +2999,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count class or course places open, $amount',
-      one: '$count class or course place open, $amount',
+      other: '$count classes, courses or appointments open, $amount',
+      one: '$count class, course or appointment open, $amount',
     );
     return '$_temp0';
   }
@@ -12502,6 +12535,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarWhoCanSee => 'Who can see this';
+
+  @override
+  String cancelTermsDepositKept(String amount) {
+    return 'The free cancellation is over, so the business keeps the deposit of $amount you paid.';
+  }
+
+  @override
+  String cancelTermsDepositKeptArrhes(String amount) {
+    return 'The free cancellation is over, so the business keeps the arrhes (deposit) of $amount you paid.';
+  }
+
+  @override
+  String cancelTermsDepositReturned(String amount) {
+    return 'The deposit of $amount you paid is given back: the free cancellation is not over yet.';
+  }
+
+  @override
+  String cancelTermsDepositReturnedArrhes(String amount) {
+    return 'The arrhes (deposit) of $amount you paid are given back: the free cancellation is not over yet.';
+  }
+
+  @override
+  String cancelTermsDepositReturnedLate(String amount) {
+    return 'The free cancellation is over. The business gives the deposit of $amount back all the same.';
+  }
+
+  @override
+  String cancelTermsDepositReturnedLateArrhes(String amount) {
+    return 'The free cancellation is over. The business gives the arrhes (deposit) of $amount back all the same.';
+  }
+
+  @override
+  String cancelTermsPriceCharged(String amount) {
+    return 'The free cancellation is over: the business may charge you the price of $amount.';
+  }
+
+  @override
+  String get cancelTermsUnread =>
+      'What this cancellation costs, and what happens to a deposit, could not be read.';
 
   @override
   String get capabilityBrowserPrefer => 'Prefer';
@@ -63275,6 +63347,9 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return 'Minutes kept free: 0 to $max. Between free times: $minStep to $maxStep.';
   }
+
+  @override
+  String get servicesArrhesPercent => 'Arrhes (deposit, % of the price)';
 
   @override
   String get servicesBufferAfter =>

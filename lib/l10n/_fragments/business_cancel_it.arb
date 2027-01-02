@@ -12,5 +12,21 @@
   "sessionBusinessCancelDone": "La prenotazione di {person} è annullata.",
   "sessionBusinessCancelDoneCompensated": "La prenotazione di {person} è annullata e l'indennizzo accreditato.",
   "sessionBusinessCancelUnreadable": "Non è stato possibile leggere cosa restituisce questo annullamento. Riprovi.",
-  "refusalSessionCompensation": "Un indennizzo è concesso solo su una caparra pagata, al massimo il suo importo, da chi emette le fatture."
+  "refusalSessionCompensation": "Un indennizzo è concesso solo su una caparra pagata, al massimo il suo importo, da chi emette le fatture.",
+  "cancelTermsDepositReturned": "L’acconto di {amount} che ha pagato viene restituito: la cancellazione è ancora gratuita.",
+  "cancelTermsDepositReturnedArrhes": "La caparra di {amount} che ha pagato viene restituita: la cancellazione è ancora gratuita.",
+  "cancelTermsDepositReturnedLate": "La cancellazione gratuita è finita. L’attività restituisce comunque l’acconto di {amount}.",
+  "cancelTermsDepositReturnedLateArrhes": "La cancellazione gratuita è finita. L’attività restituisce comunque la caparra di {amount}.",
+  "cancelTermsDepositKept": "La cancellazione gratuita è finita, quindi l’attività trattiene l’acconto di {amount} che ha pagato.",
+  "cancelTermsDepositKeptArrhes": "La cancellazione gratuita è finita, quindi l’attività trattiene la caparra di {amount} che ha pagato.",
+  "cancelTermsPriceCharged": "La cancellazione gratuita è finita: l’attività può addebitarle il prezzo di {amount}.",
+  "cancelTermsUnread": "Non è stato possibile leggere quanto costa questa cancellazione e cosa succede a un acconto.",
+  "appointmentTermsPrice": "Prezzo: {price}",
+  "appointmentTermsNoPrice": "Per questo servizio non è indicato alcun prezzo.",
+  "appointmentTermsLength": "Durata: {minutes} min",
+  "appointmentTermsWith": "Con {name}",
+  "appointmentTermsDeposit": "Acconto: {amount}, da pagare entro {until}. L’orario resta riservato fino ad allora.",
+  "appointmentTermsDepositArrhes": "Caparra: {amount}, da pagare entro {until}. L’orario resta riservato fino ad allora.",
+  "appointmentHeldForArrhes": "Riservato fino alle {time}: paghi la caparra di {amount} (fattura {number}) per confermarlo.",
+  "servicesArrhesPercent": "Caparra (% del prezzo)"
 }

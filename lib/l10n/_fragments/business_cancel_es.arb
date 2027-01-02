@@ -12,5 +12,21 @@
   "sessionBusinessCancelDone": "La reserva de {person} está cancelada.",
   "sessionBusinessCancelDoneCompensated": "La reserva de {person} está cancelada y la indemnización abonada.",
   "sessionBusinessCancelUnreadable": "No se ha podido leer lo que devuelve esta cancelación. Inténtelo de nuevo.",
-  "refusalSessionCompensation": "Solo se concede una indemnización sobre arras pagadas, como máximo su importe, por alguien que emite facturas."
+  "refusalSessionCompensation": "Solo se concede una indemnización sobre arras pagadas, como máximo su importe, por alguien que emite facturas.",
+  "cancelTermsDepositReturned": "El anticipo de {amount} que pagó se devuelve: la cancelación aún es gratuita.",
+  "cancelTermsDepositReturnedArrhes": "Las arras de {amount} que pagó se devuelven: la cancelación aún es gratuita.",
+  "cancelTermsDepositReturnedLate": "La cancelación gratuita ha terminado. El negocio devuelve igualmente el anticipo de {amount}.",
+  "cancelTermsDepositReturnedLateArrhes": "La cancelación gratuita ha terminado. El negocio devuelve igualmente las arras de {amount}.",
+  "cancelTermsDepositKept": "La cancelación gratuita ha terminado, así que el negocio se queda con el anticipo de {amount} que pagó.",
+  "cancelTermsDepositKeptArrhes": "La cancelación gratuita ha terminado, así que el negocio se queda con las arras de {amount} que pagó.",
+  "cancelTermsPriceCharged": "La cancelación gratuita ha terminado: el negocio puede cobrarle el precio de {amount}.",
+  "cancelTermsUnread": "No se pudo leer lo que cuesta esta cancelación ni qué ocurre con un anticipo.",
+  "appointmentTermsPrice": "Precio: {price}",
+  "appointmentTermsNoPrice": "No se indica ningún precio para este servicio.",
+  "appointmentTermsLength": "Duración: {minutes} min",
+  "appointmentTermsWith": "Con {name}",
+  "appointmentTermsDeposit": "Anticipo: {amount}, a pagar antes del {until}. La hora queda reservada hasta entonces.",
+  "appointmentTermsDepositArrhes": "Arras: {amount}, a pagar antes del {until}. La hora queda reservada hasta entonces.",
+  "appointmentHeldForArrhes": "Reservada hasta las {time}: pague las arras de {amount} (factura {number}) para confirmarla.",
+  "servicesArrhesPercent": "Arras (% del precio)"
 }

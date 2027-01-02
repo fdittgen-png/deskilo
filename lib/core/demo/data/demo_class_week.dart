@@ -5,6 +5,7 @@
 // day has none, a date cancelled or moved is so for all of them, and a class added to the timetable can be booked.
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../features/sessions/domain/appointment_terms.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_space_ids.dart';
@@ -550,10 +551,14 @@ class DemoSessionRoster extends InMemorySessionRoster {
 }
 
 /// The person's bookings in every Demo business that holds classes, each in its own book.
-class DemoMyBookings implements SessionBookingPort {
+class DemoMyBookings implements SessionBookingPort, CancelTermsPort {
   const DemoMyBookings(this.bookOf);
 
   final DemoSessionBooking Function(String workspaceId) bookOf;
+
+  @override
+  Future<CancelTerms> cancelTerms(String workspaceId, {required String bookingId}) =>
+      bookOf(workspaceId).cancelTerms(workspaceId, bookingId: bookingId);
 
   @override
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) =>

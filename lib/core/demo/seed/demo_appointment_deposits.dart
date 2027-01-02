@@ -15,6 +15,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show creditabl
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show minorToText;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 
+import '../../../features/sessions/domain/appointment_terms.dart';
 import '../../codes/dk_code.dart';
 import '../../documents/deposit_wording.dart';
 import '../../settings/setting_defaults.g.dart';
@@ -132,6 +133,29 @@ class DemoAppointmentDeposits {
       return (amount: amount, refusal: DemoDepositRefusal.pending);
     }
     return (amount: amount, refusal: null);
+  }
+
+  /// The country of the business [workspaceId], null while the Demo does not know it.
+  String? _countryOf(String workspaceId) => _money.standaloneInvoiceCommands.business?.workspaces
+      .where((w) => w.id == workspaceId)
+      .firstOrNull
+      ?.countryCode;
+
+  /// Whether the invoices of [workspaceId] call a deposit arrhes, as its country's catalogue says.
+  bool arrhesIn(String workspaceId) => demoTaxReference().depositIsArrhes(_countryOf(workspaceId) ?? '');
+
+  /// What [service] costs if it is booked now, as `appointment_terms_v1` answers it: no deposit where none is invoiced.
+  AppointmentTerms termsOf(String workspaceId, DepositAsked service) {
+    final percent = service.percent ?? SettingDefaults.sessionsAppointmentDepositPercent;
+    final supported = demoTaxReference().depositInvoiceSupported(_countryOf(workspaceId) ?? '');
+    final amount = supported ? (service.price * percent / 100).round() : 0;
+    return AppointmentTerms(
+      priceMinor: service.price,
+      currency: _money.standaloneInvoiceCommands.currency,
+      depositMinor: amount,
+      holdUntil: amount > 0 ? _holdEnd() : null,
+      arrhes: arrhesIn(workspaceId),
+    );
   }
 
   DateTime _holdEnd() => _money.clock().add(const Duration(minutes: SettingDefaults.sessionsAppointmentHoldMinutes));

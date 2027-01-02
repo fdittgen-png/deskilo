@@ -150,6 +150,12 @@ class _ServiceSheet extends ConsumerStatefulWidget {
 }
 
 class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
+  /// Whether the business's invoices call a deposit arrhes, so that its field here says the same; not while unknown.
+  bool _depositArrhes() => switch (ref.watch(currentWorkspaceProvider).value?.countryCode) {
+    final country? => ref.watch(readyWorkspaceContextProvider)?.taxReference.set.depositIsArrhes(country) ?? false,
+    null => false,
+  };
+
   /// #3637 -- the business's country by name where no deposit is invoiced there; null where one is, or while unknown.
   String? _depositUnavailableIn(BuildContext context) {
     final country = ref.watch(currentWorkspaceProvider).value?.countryCode;
@@ -307,6 +313,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
             joinModes: features.contains(WorkspaceFeature.sessionRequests),
             timesProblem: _problems.contains(ServiceProblem.appointmentTimes),
             depositUnavailableIn: _depositUnavailableIn(context),
+            depositArrhes: _depositArrhes(),
           ),
         ),
       if (features.contains(WorkspaceFeature.promotions))

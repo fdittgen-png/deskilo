@@ -10,6 +10,7 @@ import 'dart:convert' show jsonEncode;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../features/sessions/domain/appointment_terms.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../text/collation.dart';
@@ -680,9 +681,34 @@ typedef _Held = ({String sessionId, String practitionerId, String? room, DateTim
 /// room of its kind free, inside the booking window; one per start for anyone. Booking one makes a session of one and
 /// the booking in it, held while a deposit is paid; a time no longer free is refused with the next free times. #5348 --
 /// the desk hands one to another practitioner at the same time, as 1252 does. A business starts with those [bookBefore] took.
-class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
+class DemoAppointments implements AppointmentPort, AppointmentReassignPort, AppointmentTermsPort {
   DemoAppointments(this._money, this._book) {
-    _book.depositCollects = (bookingId) => deposits.outcomes.collects(bookingId);
+    _book
+      ..depositCollects = ((bookingId) => deposits.outcomes.collects(bookingId))
+      ..cancelTermsNow = _cancelTerms;
+  }
+
+  @override
+  Future<AppointmentTerms> terms(String workspaceId, {required String serviceId}) async => deposits.termsOf(
+    workspaceId,
+    (await demoAppointmentServices(_money, workspaceId)).firstWhere((s) => s.id == serviceId).deposit,
+  );
+
+  /// What cancelling the appointment [bookingId] does to the money, as `session_cancel_terms_v1` decides it: [late] past
+  /// the free cancellation, [price] what it was agreed at.
+  Future<CancelTerms> _cancelTerms(String workspaceId, String bookingId, {required bool late, required int price}) async {
+    final paid = deposits.outcomes.paidAmountOf(bookingId);
+    final costs = late && SettingDefaults.sessionsLateCancelCost != 'nothing';
+    final treatment = await deposits.outcomes.keptTreatment(workspaceId);
+    final kept = paid != null && costs && treatment.isNotEmpty && treatment != 'returned';
+    return CancelTerms(
+      late: late,
+      currency: _money.standaloneInvoiceCommands.currency,
+      depositMinor: paid,
+      depositKept: kept,
+      arrhes: paid != null && deposits.arrhesIn(workspaceId),
+      chargedMinor: costs && !kept && price > 0 ? price : null,
+    );
   }
 
   final DemoMoney _money;

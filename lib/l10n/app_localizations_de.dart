@@ -1826,6 +1826,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String appointmentHeldForArrhes(String time, String amount, String number) {
+    return 'Bis $time reserviert: zahlen Sie die Anzahlung (Arrhes) von $amount (Rechnung $number), um den Termin zu bestätigen.';
+  }
+
+  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Reserviert bis $time: Bezahlen Sie die Anzahlung von $amount (Rechnung $number), um ihn zu bestätigen.';
   }
@@ -1928,6 +1933,35 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appointmentService => 'Was';
+
+  @override
+  String appointmentTermsDeposit(String amount, String until) {
+    return 'Anzahlung: $amount, zu zahlen bis $until. So lange ist die Zeit reserviert.';
+  }
+
+  @override
+  String appointmentTermsDepositArrhes(String amount, String until) {
+    return 'Anzahlung (Arrhes): $amount, zu zahlen bis $until. So lange ist die Zeit reserviert.';
+  }
+
+  @override
+  String appointmentTermsLength(String minutes) {
+    return 'Dauer: $minutes Min.';
+  }
+
+  @override
+  String get appointmentTermsNoPrice =>
+      'Für diese Leistung ist kein Preis angegeben.';
+
+  @override
+  String appointmentTermsPrice(String price) {
+    return 'Preis: $price';
+  }
+
+  @override
+  String appointmentTermsWith(String name) {
+    return 'Bei $name';
+  }
 
   @override
   String get appointmentTime => 'Freie Zeiten';
@@ -2992,8 +3026,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count offene Plätze in Kursen oder Kursreihen, $amount',
-      one: '$count offener Platz in Kurs oder Kursreihe, $amount',
+      other: '$count offene Kurse, Reihen oder Termine, $amount',
+      one: '$count offener Kurs, Reihe oder Termin, $amount',
     );
     return '$_temp0';
   }
@@ -12618,6 +12652,45 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get calendarWhoCanSee => 'Wer sieht das';
+
+  @override
+  String cancelTermsDepositKept(String amount) {
+    return 'Die kostenlose Absage ist vorbei, daher behält der Betrieb die gezahlte Anzahlung von $amount.';
+  }
+
+  @override
+  String cancelTermsDepositKeptArrhes(String amount) {
+    return 'Die kostenlose Absage ist vorbei, daher behält der Betrieb die gezahlte Anzahlung (Arrhes) von $amount.';
+  }
+
+  @override
+  String cancelTermsDepositReturned(String amount) {
+    return 'Die gezahlte Anzahlung von $amount wird zurückgegeben: die kostenlose Absage ist noch möglich.';
+  }
+
+  @override
+  String cancelTermsDepositReturnedArrhes(String amount) {
+    return 'Die gezahlte Anzahlung (Arrhes) von $amount wird zurückgegeben: die kostenlose Absage ist noch möglich.';
+  }
+
+  @override
+  String cancelTermsDepositReturnedLate(String amount) {
+    return 'Die kostenlose Absage ist vorbei. Der Betrieb gibt die Anzahlung von $amount trotzdem zurück.';
+  }
+
+  @override
+  String cancelTermsDepositReturnedLateArrhes(String amount) {
+    return 'Die kostenlose Absage ist vorbei. Der Betrieb gibt die Anzahlung (Arrhes) von $amount trotzdem zurück.';
+  }
+
+  @override
+  String cancelTermsPriceCharged(String amount) {
+    return 'Die kostenlose Absage ist vorbei: der Betrieb kann Ihnen den Preis von $amount berechnen.';
+  }
+
+  @override
+  String get cancelTermsUnread =>
+      'Was diese Absage kostet und was mit einer Anzahlung geschieht, konnte nicht gelesen werden.';
 
   @override
   String get capabilityBrowserPrefer => 'Bevorzugen';
@@ -63912,6 +63985,9 @@ class AppLocalizationsDe extends AppLocalizations {
   ) {
     return 'Freigehaltene Minuten: 0 bis $max. Zwischen freien Zeiten: $minStep bis $maxStep.';
   }
+
+  @override
+  String get servicesArrhesPercent => 'Anzahlung (Arrhes, % des Preises)';
 
   @override
   String get servicesBufferAfter =>

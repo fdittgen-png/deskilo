@@ -12,5 +12,21 @@
   "sessionBusinessCancelDone": "La réservation de {person} est annulée.",
   "sessionBusinessCancelDoneCompensated": "La réservation de {person} est annulée et l'indemnité est créditée.",
   "sessionBusinessCancelUnreadable": "Ce que rend cette annulation n'a pas pu être lu. Veuillez réessayer.",
-  "refusalSessionCompensation": "Une indemnité n'est accordée que sur des arrhes payées, au plus leur montant, par une personne qui émet les factures."
+  "refusalSessionCompensation": "Une indemnité n'est accordée que sur des arrhes payées, au plus leur montant, par une personne qui émet les factures.",
+  "cancelTermsDepositReturned": "L’acompte de {amount} que vous avez payé est rendu : l’annulation est encore gratuite.",
+  "cancelTermsDepositReturnedArrhes": "Les arrhes de {amount} que vous avez payées sont rendues : l’annulation est encore gratuite.",
+  "cancelTermsDepositReturnedLate": "L’annulation gratuite est terminée. L’établissement rend quand même l’acompte de {amount}.",
+  "cancelTermsDepositReturnedLateArrhes": "L’annulation gratuite est terminée. L’établissement rend quand même les arrhes de {amount}.",
+  "cancelTermsDepositKept": "L’annulation gratuite est terminée : l’établissement garde l’acompte de {amount} que vous avez payé.",
+  "cancelTermsDepositKeptArrhes": "L’annulation gratuite est terminée : l’établissement garde les arrhes de {amount} que vous avez payées.",
+  "cancelTermsPriceCharged": "L’annulation gratuite est terminée : l’établissement peut vous facturer le prix de {amount}.",
+  "cancelTermsUnread": "Ce que coûte cette annulation, et ce que devient une somme versée d’avance, n’a pas pu être lu.",
+  "appointmentTermsPrice": "Prix : {price}",
+  "appointmentTermsNoPrice": "Aucun prix n’est indiqué pour cette prestation.",
+  "appointmentTermsLength": "Durée : {minutes} min",
+  "appointmentTermsWith": "Avec {name}",
+  "appointmentTermsDeposit": "Acompte : {amount}, à payer avant le {until}. Le créneau est réservé jusque-là.",
+  "appointmentTermsDepositArrhes": "Arrhes : {amount}, à payer avant le {until}. Le créneau est réservé jusque-là.",
+  "appointmentHeldForArrhes": "Réservé jusqu’à {time} : payez les arrhes de {amount} (facture {number}) pour le confirmer.",
+  "servicesArrhesPercent": "Arrhes (% du prix)"
 }

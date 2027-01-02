@@ -1823,6 +1823,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String appointmentHeldForArrhes(String time, String amount, String number) {
+    return 'Riservato fino alle $time: paghi la caparra di $amount (fattura $number) per confermarlo.';
+  }
+
+  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Riservato fino alle $time: paghi l’acconto di $amount (fattura $number) per confermarlo.';
   }
@@ -1923,6 +1928,35 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appointmentService => 'Cosa';
+
+  @override
+  String appointmentTermsDeposit(String amount, String until) {
+    return 'Acconto: $amount, da pagare entro $until. L’orario resta riservato fino ad allora.';
+  }
+
+  @override
+  String appointmentTermsDepositArrhes(String amount, String until) {
+    return 'Caparra: $amount, da pagare entro $until. L’orario resta riservato fino ad allora.';
+  }
+
+  @override
+  String appointmentTermsLength(String minutes) {
+    return 'Durata: $minutes min';
+  }
+
+  @override
+  String get appointmentTermsNoPrice =>
+      'Per questo servizio non è indicato alcun prezzo.';
+
+  @override
+  String appointmentTermsPrice(String price) {
+    return 'Prezzo: $price';
+  }
+
+  @override
+  String appointmentTermsWith(String name) {
+    return 'Con $name';
+  }
 
   @override
   String get appointmentTime => 'Orari liberi';
@@ -2986,8 +3020,8 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count posti a lezione o corso da pagare, $amount',
-      one: '$count posto a lezione o corso da pagare, $amount',
+      other: '$count lezioni, corsi o appuntamenti da pagare, $amount',
+      one: '$count lezione, corso o appuntamento da pagare, $amount',
     );
     return '$_temp0';
   }
@@ -12588,6 +12622,45 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get calendarWhoCanSee => 'Chi può vedere questo';
+
+  @override
+  String cancelTermsDepositKept(String amount) {
+    return 'La cancellazione gratuita è finita, quindi l’attività trattiene l’acconto di $amount che ha pagato.';
+  }
+
+  @override
+  String cancelTermsDepositKeptArrhes(String amount) {
+    return 'La cancellazione gratuita è finita, quindi l’attività trattiene la caparra di $amount che ha pagato.';
+  }
+
+  @override
+  String cancelTermsDepositReturned(String amount) {
+    return 'L’acconto di $amount che ha pagato viene restituito: la cancellazione è ancora gratuita.';
+  }
+
+  @override
+  String cancelTermsDepositReturnedArrhes(String amount) {
+    return 'La caparra di $amount che ha pagato viene restituita: la cancellazione è ancora gratuita.';
+  }
+
+  @override
+  String cancelTermsDepositReturnedLate(String amount) {
+    return 'La cancellazione gratuita è finita. L’attività restituisce comunque l’acconto di $amount.';
+  }
+
+  @override
+  String cancelTermsDepositReturnedLateArrhes(String amount) {
+    return 'La cancellazione gratuita è finita. L’attività restituisce comunque la caparra di $amount.';
+  }
+
+  @override
+  String cancelTermsPriceCharged(String amount) {
+    return 'La cancellazione gratuita è finita: l’attività può addebitarle il prezzo di $amount.';
+  }
+
+  @override
+  String get cancelTermsUnread =>
+      'Non è stato possibile leggere quanto costa questa cancellazione e cosa succede a un acconto.';
 
   @override
   String get capabilityBrowserPrefer => 'Preferisci';
@@ -63811,6 +63884,9 @@ class AppLocalizationsIt extends AppLocalizations {
   ) {
     return 'Minuti tenuti liberi: da 0 a $max. Tra gli orari liberi: da $minStep a $maxStep.';
   }
+
+  @override
+  String get servicesArrhesPercent => 'Caparra (% del prezzo)';
 
   @override
   String get servicesBufferAfter =>

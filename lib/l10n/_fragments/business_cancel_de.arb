@@ -12,5 +12,21 @@
   "sessionBusinessCancelDone": "Die Buchung von {person} ist storniert.",
   "sessionBusinessCancelDoneCompensated": "Die Buchung von {person} ist storniert und die Entschädigung gutgeschrieben.",
   "sessionBusinessCancelUnreadable": "Was diese Stornierung erstattet, konnte nicht gelesen werden. Bitte versuchen Sie es erneut.",
-  "refusalSessionCompensation": "Eine Entschädigung wird nur auf bezahlte Arrhes gewährt, höchstens in ihrer Höhe, von jemandem, der Rechnungen ausstellt."
+  "refusalSessionCompensation": "Eine Entschädigung wird nur auf bezahlte Arrhes gewährt, höchstens in ihrer Höhe, von jemandem, der Rechnungen ausstellt.",
+  "cancelTermsDepositReturned": "Die gezahlte Anzahlung von {amount} wird zurückgegeben: die kostenlose Absage ist noch möglich.",
+  "cancelTermsDepositReturnedArrhes": "Die gezahlte Anzahlung (Arrhes) von {amount} wird zurückgegeben: die kostenlose Absage ist noch möglich.",
+  "cancelTermsDepositReturnedLate": "Die kostenlose Absage ist vorbei. Der Betrieb gibt die Anzahlung von {amount} trotzdem zurück.",
+  "cancelTermsDepositReturnedLateArrhes": "Die kostenlose Absage ist vorbei. Der Betrieb gibt die Anzahlung (Arrhes) von {amount} trotzdem zurück.",
+  "cancelTermsDepositKept": "Die kostenlose Absage ist vorbei, daher behält der Betrieb die gezahlte Anzahlung von {amount}.",
+  "cancelTermsDepositKeptArrhes": "Die kostenlose Absage ist vorbei, daher behält der Betrieb die gezahlte Anzahlung (Arrhes) von {amount}.",
+  "cancelTermsPriceCharged": "Die kostenlose Absage ist vorbei: der Betrieb kann Ihnen den Preis von {amount} berechnen.",
+  "cancelTermsUnread": "Was diese Absage kostet und was mit einer Anzahlung geschieht, konnte nicht gelesen werden.",
+  "appointmentTermsPrice": "Preis: {price}",
+  "appointmentTermsNoPrice": "Für diese Leistung ist kein Preis angegeben.",
+  "appointmentTermsLength": "Dauer: {minutes} Min.",
+  "appointmentTermsWith": "Bei {name}",
+  "appointmentTermsDeposit": "Anzahlung: {amount}, zu zahlen bis {until}. So lange ist die Zeit reserviert.",
+  "appointmentTermsDepositArrhes": "Anzahlung (Arrhes): {amount}, zu zahlen bis {until}. So lange ist die Zeit reserviert.",
+  "appointmentHeldForArrhes": "Bis {time} reserviert: zahlen Sie die Anzahlung (Arrhes) von {amount} (Rechnung {number}), um den Termin zu bestätigen.",
+  "servicesArrhesPercent": "Anzahlung (Arrhes, % des Preises)"
 }

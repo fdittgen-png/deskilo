@@ -15,7 +15,7 @@
   "overviewAttentionMore": "{count, plural, one{Ver {count} más} other{Ver {count} más}}",
   "overviewAttentionFewer": "Ver menos",
   "attentionKindYours": "Para usted",
-  "attentionSettleClassPlaces": "{count, plural, one{{count} plaza de clase o de curso pendiente de cobro, {amount}} other{{count} plazas de clase o de curso pendientes de cobro, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} clase, curso o cita pendiente de cobro, {amount}} other{{count} clases, cursos o citas pendientes de cobro, {amount}}}",
   "attentionTakeOfferedPlaces": "{count, plural, one{Tomar {count} plaza de clase que se le ofrece antes de que termine la oferta} other{Tomar {count} plazas de clase que se le ofrecen antes de que terminen las ofertas}}",
   "attentionCheckLostBookings": "{count, plural, one{Comprobar {count} de sus reservas sin respuesta} other{Comprobar {count} de sus reservas sin respuesta}}",
   "attentionPayMyDocuments": "{count, plural, one{Pagar {count} de sus documentos} other{Pagar {count} de sus documentos}}",

@@ -860,6 +860,7 @@
       }
     }
   },
+  "appointmentHeldForArrhes": "Reservada hasta las {time}: pague las arras de {amount} (factura {number}) para confirmarla.",
   "appointmentHeldForDeposit": "Reservada hasta las {time}: pague el anticipo de {amount} (factura {number}) para confirmarla.",
   "appointmentMove": "Mover",
   "appointmentMoveTitle": "Mover una cita",
@@ -981,6 +982,12 @@
     "description": "the desk's reassignment form: no practitioner chosen yet"
   },
   "appointmentService": "Qué",
+  "appointmentTermsDeposit": "Anticipo: {amount}, a pagar antes del {until}. La hora queda reservada hasta entonces.",
+  "appointmentTermsDepositArrhes": "Arras: {amount}, a pagar antes del {until}. La hora queda reservada hasta entonces.",
+  "appointmentTermsLength": "Duración: {minutes} min",
+  "appointmentTermsNoPrice": "No se indica ningún precio para este servicio.",
+  "appointmentTermsPrice": "Precio: {price}",
+  "appointmentTermsWith": "Con {name}",
   "appointmentTime": "Horas libres",
   "appointmentTitle": "Reservar una cita",
   "archiveSwissNeedsExportLog": "La documentación de los procedimientos de este archivo suizo indica que cada descarga queda registrada en el registro de exportaciones, y este espacio no lleva ninguno: active primero los periodos contables o los sistemas contables.",
@@ -1252,7 +1259,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} plaza de clase o de curso pendiente de cobro, {amount}} other{{count} plazas de clase o de curso pendientes de cobro, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} clase, curso o cita pendiente de cobro, {amount}} other{{count} clases, cursos o citas pendientes de cobro, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Enviar 1 recordatorio a mano} other{Enviar {count} recordatorios a mano}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -5994,6 +6001,14 @@
   "@calendarWhoCanSee": {
     "description": "#718/#719 - calendar hub"
   },
+  "cancelTermsDepositKept": "La cancelación gratuita ha terminado, así que el negocio se queda con el anticipo de {amount} que pagó.",
+  "cancelTermsDepositKeptArrhes": "La cancelación gratuita ha terminado, así que el negocio se queda con las arras de {amount} que pagó.",
+  "cancelTermsDepositReturned": "El anticipo de {amount} que pagó se devuelve: la cancelación aún es gratuita.",
+  "cancelTermsDepositReturnedArrhes": "Las arras de {amount} que pagó se devuelven: la cancelación aún es gratuita.",
+  "cancelTermsDepositReturnedLate": "La cancelación gratuita ha terminado. El negocio devuelve igualmente el anticipo de {amount}.",
+  "cancelTermsDepositReturnedLateArrhes": "La cancelación gratuita ha terminado. El negocio devuelve igualmente las arras de {amount}.",
+  "cancelTermsPriceCharged": "La cancelación gratuita ha terminado: el negocio puede cobrarle el precio de {amount}.",
+  "cancelTermsUnread": "No se pudo leer lo que cuesta esta cancelación ni qué ocurre con un anticipo.",
   "capabilityBrowserPrefer": "Preferir",
   "capabilityBrowserRequire": "Exigir",
   "capabilityBrowserTitle": "Explorar funciones",
@@ -31259,6 +31274,7 @@
   "servicesAppointmentStep": "Minutos entre horas libres (vacío: los del negocio)",
   "servicesAppointmentTimes": "Tiempos de la cita",
   "servicesAppointmentTimesRange": "Minutos libres: de 0 a {max}. Entre horas libres: de {minStep} a {maxStep}.",
+  "servicesArrhesPercent": "Arras (% del precio)",
   "servicesBufferAfter": "Minutos libres después (vacío: los del negocio)",
   "servicesBufferBefore": "Minutos libres antes (vacío: los del negocio)",
   "servicesCategory": "Categoría",

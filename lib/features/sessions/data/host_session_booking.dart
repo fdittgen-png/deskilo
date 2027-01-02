@@ -7,10 +7,11 @@
 import '../../../core/backend/context_clients.dart' show ResolvedWorkspaceHost;
 import '../../../core/data/host_read.dart';
 import '../../../core/data/host_read_rpc.dart';
+import '../domain/appointment_terms.dart';
 import '../domain/session_booking.dart';
 import 'supabase_session_booking.dart';
 
-class HostSessionBooking implements SessionBookingPort {
+class HostSessionBooking implements SessionBookingPort, CancelTermsPort {
   HostSessionBooking(this._source, this._hostOf);
 
   final PersonalSource _source;
@@ -43,6 +44,14 @@ class HostSessionBooking implements SessionBookingPort {
     required String sessionId,
     required String memberId,
   }) => _on((port) => port.book(workspaceId, requestId: requestId, sessionId: sessionId, memberId: memberId));
+
+  @override
+  Future<CancelTerms> cancelTerms(String workspaceId, {required String bookingId}) => _on(
+    (port) => switch (port) {
+      final CancelTermsPort terms => terms.cancelTerms(workspaceId, bookingId: bookingId),
+      _ => throw UnsupportedError('this host does not say what a cancellation costs'),
+    },
+  );
 
   @override
   Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId}) =>
