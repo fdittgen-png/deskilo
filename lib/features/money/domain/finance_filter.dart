@@ -75,6 +75,7 @@ class FinanceFilter {
 /// business. An old link names a business by its own id alone: that is the business on the person's [home] server, or the
 /// only one that holds the id. Where two hold it and nothing says which, no business is left out: a page that hides an
 /// open invoice says that nothing is owed.
+@visibleForTesting
 String? wholeBusinessId(FinanceOverview overview, String? asked, {String? home}) {
   if (asked == null || asked.isEmpty) return null;
   if (asked.contains(':')) return asked;

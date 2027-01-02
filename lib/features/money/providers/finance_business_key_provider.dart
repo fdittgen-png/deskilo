@@ -7,13 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'finance_overview_provider.dart';
 import 'invoice_group_providers.dart' show financeHomeInstallationProvider;
 
-/// A business as a page knows it: its own id, and whether the page read it on the person's home server ([atHome]) or is
-/// a page of the business that is open.
-typedef FinanceBusiness = ({String workspaceId, bool atHome});
-
-/// The whole id of a business, as the documents of My finances carry it. While its server is not known yet it is the
-/// business's own id, which My finances complete from what they read.
-final financeBusinessKeyProvider = Provider.autoDispose.family<String, FinanceBusiness>((ref, business) {
+/// The whole id of a business, as the documents of My finances carry it, for a page that knows its own id (workspaceId)
+/// and whether it read the business on the person's home server (atHome) or is a page of the business that is open.
+/// While the server is not known yet it is the business's own id, which My finances complete from what they read.
+final financeBusinessKeyProvider = Provider.autoDispose.family<String, ({String workspaceId, bool atHome})>((ref, business) {
   final (:workspaceId, :atHome) = business;
   if (workspaceId.isEmpty || workspaceId.contains(':')) return workspaceId;
   if (!atHome) {

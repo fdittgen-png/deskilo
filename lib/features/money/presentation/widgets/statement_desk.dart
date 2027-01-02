@@ -278,7 +278,7 @@ class _StatementDeskState extends State<StatementDesk> {
               // what was not read one by one is not known to be a payment
               figure: widget.entries == null ? '—' : money.formatMinor(sumOf(const {StatementLineKind.credits})),
               note: widget.entries == null && s.creditsCents != 0
-                  ? '${l.statementDeskLedgerUnread}: ${money.formatMinor(s.creditsCents)}'
+                  ? l.labelWithValue(l.statementDeskLedgerUnread, money.formatMinor(s.creditsCents))
                   : null,
               figureKey: const ValueKey('statement-desk-credits'),
               tapKey: const ValueKey('statement-desk-tile-credits'),

@@ -24,7 +24,6 @@ import '../../../core/ui/board/board_zones.dart';
 import '../../../core/ui/me_kit/me_business_date.dart';
 import '../../../core/ui/me_kit/me_page.dart';
 import '../../../core/ui/me_kit/me_peek.dart';
-import '../../money/presentation/pay_in_my_finances.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
 import '../../workspace/providers/workspace_directory_providers.dart';
 import '../application/me_meeting_commands.dart';
@@ -245,12 +244,8 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     if (item.kind == MeCalendarKind.attendedClass || item.kind == MeCalendarKind.teaching && record == null) return null;
     if (item.kind.received) {
       if (record != null) return () => unawaited(record(context, ref, item));
-      return () => payInMyFinances(
-        ProviderScope.containerOf(context, listen: false),
-        GoRouter.of(context),
-        workspaceId: item.businessId,
-        atHome: true,
-      );
+      final received = Uri(path: '/account-activity', queryParameters: {'workspace': item.businessId});
+      return () => unawaited(context.push(received.toString()));
     }
     if (!item.member) return null;
     return () => unawaited(
