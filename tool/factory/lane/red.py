@@ -21,8 +21,14 @@ keep = 40 if '--long' in sys.argv else 6
 REPO = 'repos/fdittgen-png/deskilo/actions'
 
 
+# gh prints no log with colours in it unless it is told to (since version 2.108); an older one does not know the option.
+RAW = ['--allow-escape-sequences']
+if RAW[0] not in subprocess.run(['gh', 'api', '--help'], capture_output=True, text=True, errors='replace').stdout:
+    RAW = []
+
+
 def gh(path):
-    r = subprocess.run(['gh', 'api', f'{REPO}/{path}'], capture_output=True, text=True, errors='replace')
+    r = subprocess.run(['gh', 'api', f'{REPO}/{path}', *RAW], capture_output=True, text=True, errors='replace')
     if r.returncode:
         print(f'red: GitHub did not answer for {path}: {r.stderr.strip()[:200]}')
         sys.exit(2)
