@@ -26,6 +26,7 @@ import '../providers/session_desk_customer_providers.dart';
 import '../providers/session_holding_providers.dart';
 import 'session_desk_task_sheets.dart';
 import 'session_roster_words.dart' show rosterStateWords;
+import 'session_subscription_end.dart';
 
 /// The bookings of one customer and of the records joined into theirs, the latest first, for the pane's bookings tab.
 @visibleForTesting
@@ -195,7 +196,8 @@ class _Bookings extends ConsumerWidget {
   };
 }
 
-/// What the customer holds now, each pass with the tasks on it: freeze it, give one of its sessions back.
+/// What the customer holds now, each pass with the tasks on it: freeze it, give one of its sessions back; then their
+/// monthly subscriptions, which whoever issues invoices may end.
 class _Holds extends ConsumerWidget {
   const _Holds({required this.read, required this.customer, required this.tasks});
 
@@ -208,11 +210,16 @@ class _Holds extends ConsumerWidget {
     final l = context.l10n;
     final format = businessClockFormatOf(context);
     final today = ref.watch(businessDateOfProvider)(ref.watch(clockProvider).now());
+    final mayEnd = mayEndSubscriptions(
+      passesOn: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses),
+      held: ref.watch(myPermissionsProvider),
+    );
+    bool nothing(SessionHoldings h) => h.heldOn(today).isEmpty && h.subscriptionsOn(today).isEmpty;
     return AsyncReadBody<SessionHoldings>(
       value: ref.watch(memberSessionHoldingsProvider(read)),
-      isEmpty: (h) => h.heldOn(today).isEmpty,
+      isEmpty: nothing,
       onRetry: () => ref.invalidate(memberSessionHoldingsProvider(read)),
-      data: (holdings) => holdings.heldOn(today).isEmpty
+      data: (holdings) => nothing(holdings)
           ? Center(child: Text(l.deskCustomersNothingHeld, key: const ValueKey('desk-customer-holds-none')))
           : ListView(
               key: const ValueKey('desk-customer-holds'),
@@ -250,6 +257,8 @@ class _Holds extends ConsumerWidget {
                     ),
                   ),
                 ],
+                for (final s in holdings.subscriptionsOn(today))
+                  DeskSubscriptionTile(subscription: s, read: read, today: today, mayEnd: mayEnd),
               ],
             ),
     );
