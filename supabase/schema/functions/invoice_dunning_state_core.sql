@@ -58,12 +58,8 @@ begin
     when v_today = v_mat.due_on then 'due_today'
     else 'overdue' end;
 
-  -- All that stands between the customer and the business in this currency, every invoice and every credit: while it is in the
-  -- customer's favour, nobody asks them for one of the invoices. Read only where a reminder could follow.
-  if v_phase = 'overdue' and v_hold is null and coalesce((
-       select sum(x.amount_cents)
-         from public.customer_statement_items(v_inv.workspace_id, v_inv.member_id, p_at + interval '1 microsecond') x
-        where x.currency = v_inv.currency), 0) < 0 then
+  -- While the customer owes nothing on the whole, nobody asks them for one of the invoices. Read only where a reminder could follow.
+  if v_phase = 'overdue' and v_hold is null and public.customer_owes_nothing(p_invoice_id, p_at) then
     v_hold := 'in_credit';
   end if;
 

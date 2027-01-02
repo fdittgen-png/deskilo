@@ -40,7 +40,10 @@ begin
   if (v_state ->> 'collectible_cents')::int = 0 then
     perform public.refuse('DKI06', '{"reason": "nothing_due"}'::jsonb, 'nothing is outstanding on this invoice');
   end if;
-  if v_state ->> 'hold' in ('dispute', 'identity_error', 'insolvency', 'other', 'mixed_currency', 'pending_payment') then
+  if v_state ->> 'hold' is null and public.customer_owes_nothing(p_invoice_id, public.business_now(v_invoice.workspace_id)) then
+    v_state := v_state || '{"hold": "in_credit"}';
+  end if;
+  if v_state ->> 'hold' in ('dispute', 'identity_error', 'insolvency', 'other', 'mixed_currency', 'pending_payment', 'in_credit') then
     perform public.refuse('DKI06', jsonb_build_object('reason', 'held', 'hold', v_state ->> 'hold'), 'this invoice is on hold');
   end if;
   v_level := least((v_state ->> 'reminders_sent')::int + 1, (v_state ->> 'levels')::int);

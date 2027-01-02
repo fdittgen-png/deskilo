@@ -5,7 +5,7 @@
 -- 87.50 (E) leaves 37.50, a payment of 50.00 (Q) leaves nothing. PN and EN are P and E with a credit note of the month as it was
 -- made before: 50.00 to pay and 200.00 or 87.50 to give back.
 begin;
-select plan(48);
+select plan(73);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005943' || lpad(n::text, 4, '0'))::uuid;
 $$;
@@ -30,7 +30,7 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
                                vat_regime, legal_id, vat_regime_confirmed_at, billing_rules, feature_flags, vat_id)
 values (pg_temp.u(101), 'Atelier', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '1 Synthetic Street', 'Capital', '1000',
         'vat_registered', 'REG-FR', now(), '{"subscription_auto": true, "subscription_advance_days": 0, "usage_auto": true}',
-        '{"invoicing": true, "moneyTab": true, "subscriptionInvoices": true, "usageInvoices": true, "services": true, "purchases": true, "paymentReminders": true,
+        '{"invoicing": true, "moneyTab": true, "subscriptionInvoices": true, "usageInvoices": true, "services": true, "purchases": true, "paymentReminders": true, "dunning": true, "reminderEmail": true,
           "bankImport": true, "accountingBook": true, "accountingPeriods": true}', 'FR123456789');
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 insert into public.vat_rates (workspace_id, label, percent, category, is_default, active, valid_from)
@@ -149,6 +149,88 @@ select is(public.period_check_receivables(pg_temp.u(101), (select min(site_id::t
   'clean', 'the check of the period adds up');
 select is(pg_temp.figs(203, 'next'), 'subscription 5000', 'the next month does not take the expense off its fee');
 
+-- ── what the desk reads of a payment that waits to be assigned: the payment, no match that takes it, no invoice that holds it ──
+create function pg_temp.waits(n int) returns text language sql as $f$
+  select pg_temp.run_as(n, format($q$
+    select coalesce(string_agg(right(le.member_id::text, 3) || ' ' || le.amount_cents, ', ' order by le.member_id), 'none') from public.ledger_entries le
+     where le.workspace_id = %L and le.kind = 'credit' and le.category = 'payment' and le.member_id in (%L, %L, %L)
+       and not exists (select 1 from public.invoice_match_payments p where p.payment_ledger_id = le.id)
+       and not exists (select 1 from public.invoices i, jsonb_array_elements(i.lines) l where l ->> 'credit_id' = le.id::text and i.voided_at is null)$q$,
+    pg_temp.u(101), pg_temp.u(205), pg_temp.u(206), pg_temp.u(210))) $f$;
+select is(pg_temp.waits(1), '205 20000, 206 5000', 'the desk reads P and Q as payments to assign, and not the one an invoice holds');
+select is(pg_temp.waits(4), 'none', 'another member reads none of them');
+
+-- ── nobody is reminded who owes nothing on the whole ──
+select is(pg_temp.state(206) ->> 'hold' || ' ' || coalesce(pg_temp.state(206) ->> 'level_due', 'none'), 'in_credit none', 'Q: who paid exactly what they owe is not asked to pay');
+select is(pg_temp.q(format('select public.record_invoice_reminder(%L)::text', pg_temp.inv(206))), 'ERR DKI06', 'nor by hand');
+create function pg_temp.by_mail(p uuid) returns text language plpgsql as $f$
+declare v text;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  begin
+    v := public.begin_reminder_email_v1(pg_temp.u(101), p, 1, 'en', gen_random_uuid())::text;
+  exception when others then v := sqlerrm; end;
+  perform set_config('request.jwt.claims', '', true);
+  return v;
+end $f$;
+select is(pg_temp.by_mail(pg_temp.inv(206)), 'this invoice is on hold: in_credit', 'nor by e-mail');
+
+-- customers with one invoice of 50.00 due yesterday, and what stands beside it
+insert into public.members (id, workspace_id, status) select pg_temp.u(n), pg_temp.u(101), 'customer' from generate_series(221, 227) n;
+create function pg_temp.bill(p int, p_number text, p_cents int default 5000) returns void language sql as $f$
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name, workspace_name, issuer_name,
+                               signature, kind, source, service_date, due_on, issued_at)
+  values (md5(p_number)::uuid, pg_temp.u(101), pg_temp.u(p), pg_temp.u(201), p_number, 'Course', '[]', p_cents, 'EUR', 'C', 'Atelier', 'O', 'sig', 'full', 'standalone',
+          public.workspace_today(pg_temp.u(101)) - 30, public.workspace_today(pg_temp.u(101)) - 1, now() - interval '30 days') $f$;
+create function pg_temp.pays(p int, p_cents int, p_event uuid default null) returns uuid language sql as $f$
+  insert into public.ledger_entries (workspace_id, member_id, kind, category, description, amount_cents, period, event_id, allocation_mode, created_at)
+  values (pg_temp.u(101), pg_temp.u(p), 'credit', 'payment', 'Transfer', p_cents, to_char(pg_temp.first(0), 'YYYY-MM'), p_event, 'explicit', now() - interval '1 hour') returning id $f$;
+create function pg_temp.says(p_number text) returns text language sql as $f$
+  select coalesce(s ->> 'hold', 'none') || ' ' || coalesce(s ->> 'level_due', 'none') from public.invoice_dunning_state_core(md5(p_number)::uuid, now() + interval '1 minute') s $f$;
+do $$ begin
+  perform pg_temp.bill(221, 'EVEN'); perform pg_temp.pays(221, 5000);
+  perform pg_temp.bill(222, 'CENT'); perform pg_temp.pays(222, 4999);
+end $$;
+select is(pg_temp.says('EVEN'), 'in_credit none', '50.00 owed and 50.00 paid, not assigned: no reminder');
+select is(pg_temp.says('CENT'), 'none 1', '0.01 still owed: the reminder comes');
+do $$ begin perform pg_temp.q(format('select public.record_invoice_reminder(%L)::text', md5('CENT')::uuid)); end $$;
+select is((select count(*) from public.invoice_reminders where invoice_id = md5('CENT')::uuid), 1::bigint, 'and goes out by hand');
+
+-- a payment of an order is held for that order
+insert into public.events (id, workspace_id, type, action, actor_member_id, subject_member_id, payload, status, decided_at)
+values (pg_temp.u(904), pg_temp.u(101), 'payment', 'created', pg_temp.u(201), pg_temp.u(223), '{"amount_cents": 5000, "allocation_mode": "explicit"}', 'pending', null);
+set local session_replication_role = replica;
+update public.events set status = 'confirmed', decided_at = now() where id = pg_temp.u(904);
+set local session_replication_role = origin;
+insert into public.customer_orders (id, workspace_id, subject_member_id, reference, status) values (pg_temp.u(905), pg_temp.u(101), pg_temp.u(223), 'SO-1', 'confirmed');
+insert into public.customer_order_payments (workspace_id, order_id, event_id, request_id) values (pg_temp.u(101), pg_temp.u(905), pg_temp.u(904), gen_random_uuid());
+do $$ begin perform pg_temp.bill(223, 'DEPOSIT'); perform pg_temp.pays(223, 5000, pg_temp.u(904)); end $$;
+select is(pg_temp.says('DEPOSIT'), 'none 1', 'a deposit of 50.00 held for an order pays no other invoice: the reminder comes');
+set local session_replication_role = replica;
+update public.customer_orders set status = 'cancelled', cancelled_at = now() where id = pg_temp.u(905);
+set local session_replication_role = origin;
+select is(pg_temp.says('DEPOSIT'), 'in_credit none', 'once the order is cancelled the money is theirs again');
+
+-- money that waits for a decision
+insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'invoice_payment', 1);
+do $$ begin
+  perform pg_temp.bill(224, 'WAITS');
+  perform pg_temp.bill(225, 'BIG'); perform pg_temp.bill(225, 'BESIDE');
+end $$;
+select is(pg_temp.q(format('select public.match_invoice(%L, %L, ''exact'', '''', 5000)::text', md5('WAITS')::uuid, pg_temp.pays(224, 5000))), '', 'a payment of 50.00 waits for its approval');
+select is(pg_temp.says('WAITS'), 'pending_payment none', 'the hold of the waiting payment stays, and is the reason');
+select is(pg_temp.q(format('select public.match_invoice(%L, %L, ''over_credit_note'', '''', 15000)::text', md5('BIG')::uuid, pg_temp.pays(225, 15000))), '', '150.00 for an invoice of 50.00 waits too');
+select is((select sum(amount_cents) from public.customer_statement_items(pg_temp.u(101), pg_temp.u(225), now() + interval '1 minute')), 0::numeric, 'its rest of 100.00 covers, on paper, the two invoices');
+select is(pg_temp.says('BESIDE'), 'none 1', 'but is no credit before the payment is approved: the reminder for the other invoice comes');
+select is(pg_temp.says('BIG'), 'pending_payment none', 'and the one that is being paid waits');
+do $$ begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  perform public.respond_to_event((select event_id from public.invoice_match_payments where invoice_id = md5('BIG')::uuid), true);
+  perform set_config('request.jwt.claims', '', true);
+end $$;
+delete from public.validation_policies where workspace_id = pg_temp.u(101);
+select is(pg_temp.says('BESIDE'), 'in_credit none', 'approved, the rest of 100.00 is theirs');
+
 -- ── which invoice holds a credit ──
 select is(pg_temp.hold(210) || ', ' || pg_temp.hold(207) || ', ' || pg_temp.hold(205), 'full 0, usage -20000, free', 'by the entry on the line, by its wording, or not at all');
 select is((select l ->> 'credit_id' from public.invoices i, jsonb_array_elements(i.lines) l where i.member_id = pg_temp.u(210) and l ->> 'kind' = 'payment'), pg_temp.led(210)::text, 'a new line names its entry');
@@ -191,6 +273,20 @@ select is((select count(*) from claim where legacy_member_credit_id is not null)
 select is(pg_temp.q(format('select public.record_member_reimbursement_v1(%L, %L, 3000, %s, gen_random_uuid(), %L) is not null', pg_temp.u(101), (select id from claim), (select revision from claim), public.workspace_today(pg_temp.u(101)))),
   'true', '30.00 of it is paid back');
 select is(public.payment_left_cents((select legacy_member_credit_id from claim)), 5750::bigint, 'so 57.50 is left of it');
+-- what is to be paid back to people, as the business reads it: who, how much is left, and nothing once it is settled
+create function pg_temp.to_pay_back(n int) returns text language sql as $f$
+  select pg_temp.run_as(n, format($q$
+    select coalesce(string_agg(right(r #>> '{obligation,creditor_id}', 3) || ' ' || (r #>> '{obligation,remaining_cents}') || ' ' || (r #>> '{obligation,currency}'), ', '
+                               order by (r #>> '{obligation,remaining_cents}')::int desc), 'none')
+           || ' of ' || coalesce((select s ->> 'remaining_cents' || ' in ' || (s ->> 'obligations') from jsonb_array_elements(public.member_reimbursements_summary_v1(%1$L) -> 'rows') s), 'none')
+      from jsonb_array_elements(public.member_reimbursements_page_v1(%1$L) -> 'rows') r where (r #>> '{obligation,remaining_cents}')::int > 0$q$, pg_temp.u(101))) $f$;
+select is(pg_temp.to_pay_back(1), '212 5750 EUR of 5750 in 1', 'the business reads the person and the 57.50 still to pay back');
+select is(pg_temp.to_pay_back(5), 'ERR 42501', 'another member does not');
+select is(pg_temp.run_as(12, format($q$select string_agg((r #>> '{obligation,mine}') || ' ' || (r #>> '{obligation,remaining_cents}'), ',')
+    from jsonb_array_elements(public.purchase_payables_page_v1(%L, 'member', 100) -> 'rows') r$q$, pg_temp.u(101))), 'true 5750', 'the person reads what is left of their own expense');
+select is(pg_temp.run_as(12, format($q$select string_agg(concat_ws(' ', c ->> 'category', c ->> 'description', c ->> 'left_cents'), ',')
+    from jsonb_array_elements(public.customer_statement_v1(%L, %L, %L) #> '{currencies,0,credits}') c$q$, pg_temp.u(101), pg_temp.u(212), public.workspace_today(pg_temp.u(101)))),
+  'expense Train ticket home 5750', 'and reads it on their statement');
 select is((select amount_cents from public.customer_statement_items(pg_temp.u(101), pg_temp.u(212), now() + interval '1 minute') where item_id = (select legacy_member_credit_id from claim)), -5750::bigint, 'and the customer statement says so');
 select is(pg_temp.figs(212, 'account'), 'credit 5750 open 0 refund 0 net 5750', 'as does the account');
 select is(public.period_check_receivables(pg_temp.u(101), (select min(site_id::text)::uuid from public.invoices where workspace_id = pg_temp.u(101)), now() - interval '1 day', now() + interval '1 day') #>> '{currencies,0,unspent,movements,refunded}',
@@ -200,14 +296,18 @@ select is(public.period_check_receivables(pg_temp.u(101), (select min(site_id::t
 select is(pg_temp.state(203) ->> 'hold' || ' ' || coalesce(pg_temp.state(203) ->> 'level_due', 'none'), 'in_credit none', 'nobody is reminded while an expense leaves their account in favour');
 select is(pg_temp.state(208) ->> 'hold', 'in_credit', 'nor while a payment does');
 insert into public.ledger_entries (workspace_id, member_id, kind, category, description, amount_cents, period, vat_percent)
-values (pg_temp.u(101), pg_temp.u(203), 'charge', 'service', 'Course', 3750, pg_temp.month(), 20);
-select ok(pg_temp.try(203, 'usage'), 'another invoice of 37.50 uses the rest');
+values (pg_temp.u(101), pg_temp.u(203), 'charge', 'service', 'Course', 3760, pg_temp.month(), 20);
+select ok(pg_temp.try(203, 'usage'), 'another invoice of 37.60 uses the rest and leaves 0.10 to pay');
 select is(coalesce(pg_temp.state(203) ->> 'hold', 'none') || ' ' || (pg_temp.state(203) ->> 'level_due'), 'none 1', 'then the reminder comes as before');
 
 -- ── who may read it ──
 select is(pg_temp.run_as(5, format('select public.member_account(%L)::text', pg_temp.u(203))), 'ERR DKN01', 'another member does not read the account');
 select ok(not has_function_privilege('authenticated', 'public.credit_held_by(uuid, timestamptz)', 'execute')
-          and not has_function_privilege('authenticated', 'public.purchase_credit_paid(uuid, timestamptz)', 'execute'), 'and nobody calls the two new functions from outside');
+          and not has_function_privilege('authenticated', 'public.purchase_credit_paid(uuid, timestamptz)', 'execute')
+          and not has_function_privilege('authenticated', 'public.customer_owes_nothing(uuid, timestamptz)', 'execute')
+          and not has_function_privilege('anon', 'public.credit_held_by(uuid, timestamptz)', 'execute')
+          and not has_function_privilege('anon', 'public.purchase_credit_paid(uuid, timestamptz)', 'execute')
+          and not has_function_privilege('anon', 'public.customer_owes_nothing(uuid, timestamptz)', 'execute'), 'and nobody calls the three new functions from outside');
 select is((select string_agg(x ->> 'what' || ' ' || (x ->> 'amount_cents'), ', ' order by x ->> 'what', x ->> 'amount_cents') from (select set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true)) c,
   lateral (select * from public.customer_statement_moves(pg_temp.u(101), pg_temp.u(212), jsonb_build_object('a', jsonb_build_object('kind', 'credit', 'item_id', (select legacy_member_credit_id from claim), 'currency', 'EUR', 'amount_cents', -8750)),
     jsonb_build_object('a', jsonb_build_object('kind', 'credit', 'item_id', (select legacy_member_credit_id from claim), 'currency', 'EUR', 'amount_cents', -5750)),
@@ -221,5 +321,14 @@ insert into public.ledger_entries (workspace_id, member_id, kind, category, desc
 values (pg_temp.u(101), pg_temp.u(212), 'charge', 'service', 'Locker', 2000, pg_temp.month(), 20);
 select ok(pg_temp.issue(1, 212, 'full') not like 'ERR%', 'a month with an expense paid back in part is invoiced');
 select is(pg_temp.standing(212), 'full 2000 Person 1', 'without the rest of the expense');
+select is(pg_temp.to_pay_back(1), '212 5750 EUR, 212 1000 EUR of 6750 in 2', 'so it is still to be paid back, as is the one of this month');
+select is((select string_agg(pg_temp.q(format('select public.record_member_reimbursement_v1(%L, %L, %s, %s, gen_random_uuid(), %L) is not null', o.workspace_id, o.id,
+                                              public.payment_left_cents(o.legacy_member_credit_id), o.revision, public.workspace_today(o.workspace_id))), ',')
+             from public.purchase_obligations o where o.workspace_id = pg_temp.u(101) and o.creditor_member_id = pg_temp.u(212)), 'true,true', 'both are paid back whole');
+select is(pg_temp.to_pay_back(1), 'none of 0 in 0', 'and nothing is left to pay back');
+
+-- ── what leaves the business names no entry of the account ──
+select ok((select bool_and(public.linked_invoice_lines(i)::text not like '%credit_id%') and bool_or(i.lines::text like '%credit_id%')
+             from public.invoices i where i.workspace_id = pg_temp.u(101)), 'the lines sent to the customer''s own business leave it out');
 select * from finish();
 rollback;

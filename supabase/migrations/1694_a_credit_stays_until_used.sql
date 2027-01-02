@@ -10,7 +10,8 @@
 -- 2. A month never turns a credit into a document: where the credits of a kind are larger than its charges, all of them stay on
 --    the account. What takes the place of a document that holds credits states its month as it is.
 -- 3. An approved expense is a credit of its customer until it is paid back, on the account and on the customer statement.
--- 4. Nobody whose account is in their favour is reminded of an invoice.
+-- 4. Nobody is reminded of an invoice while their account is even or in their favour. Money that is not theirs to spend does not
+--    count: a payment of an order that is not invoiced yet, and a credit whose payment waits for a decision.
 --
 -- No stored row changes.
 
@@ -275,20 +276,54 @@ select pg_temp.credit_patch('public.period_check_moves(uuid, timestamptz, timest
 select pg_temp.credit_patch('public.period_check_receivables(uuid, uuid, timestamptz, timestamptz)', array[
   array['(''credit'', ''deducted'')', '(''credit'', ''deducted''), (''credit'', ''refunded'')']]);
 
--- 4. No reminder while the account is in favour
+-- 4. No reminder while nothing is owed on the whole
+create function public.customer_owes_nothing(p_invoice_id uuid, p_at timestamptz)
+ returns boolean
+ language sql
+ stable security definer
+ set search_path to 'public'
+as $function$
+  select coalesce((
+    select sum(x.amount_cents) <= 0
+      from public.invoices i
+     cross join lateral public.customer_statement_items(i.workspace_id, i.member_id, p_at + interval '1 microsecond') x
+     where i.id = p_invoice_id and x.currency = i.currency
+       -- a credit that came with a payment still to be decided is nobody's yet
+       and not (x.kind = 'credit' and public.match_credit_waits(x.item_id))
+       -- a payment of an order belongs to that order until the order is invoiced or cancelled
+       and not (x.kind = 'credit' and exists (
+             select 1 from public.ledger_entries le
+               join public.customer_order_payments op on op.event_id = le.event_id
+               join public.customer_orders o on o.workspace_id = op.workspace_id and o.id = op.order_id
+              where le.id = x.item_id and o.status in ('draft', 'confirmed')))), false);
+$function$;
+revoke execute on function public.customer_owes_nothing(uuid, timestamptz) from public, anon, authenticated;
+comment on function public.customer_owes_nothing(uuid, timestamptz) is
+  'Whether all invoices and all free credits of the customer of an invoice, in its currency, come to zero or to an amount in their favour.';
+
 select pg_temp.credit_patch('public.invoice_dunning_state_core(uuid, timestamptz)', array[
   array['  v_level := case
     when v_phase <> ''overdue''',
-'  -- All that stands between the customer and the business in this currency, every invoice and every credit: while it is in the
-  -- customer''s favour, nobody asks them for one of the invoices. Read only where a reminder could follow.
-  if v_phase = ''overdue'' and v_hold is null and coalesce((
-       select sum(x.amount_cents)
-         from public.customer_statement_items(v_inv.workspace_id, v_inv.member_id, p_at + interval ''1 microsecond'') x
-        where x.currency = v_inv.currency), 0) < 0 then
+'  -- While the customer owes nothing on the whole, nobody asks them for one of the invoices. Read only where a reminder could follow.
+  if v_phase = ''overdue'' and v_hold is null and public.customer_owes_nothing(p_invoice_id, p_at) then
     v_hold := ''in_credit'';
   end if;
 
   v_level := case
     when v_phase <> ''overdue''']]);
+
+-- The two ways to send one by hand refuse it too. They may send before the invoice is overdue, so they ask for themselves.
+select pg_temp.credit_patch('public.record_invoice_reminder(uuid, uuid)', array[
+  array['  if v_state ->> ''hold'' in (''dispute'', ''identity_error'', ''insolvency'', ''other'', ''mixed_currency'', ''pending_payment'') then',
+'  if v_state ->> ''hold'' is null and public.customer_owes_nothing(p_invoice_id, public.business_now(v_invoice.workspace_id)) then
+    v_state := v_state || ''{"hold": "in_credit"}'';
+  end if;
+  if v_state ->> ''hold'' in (''dispute'', ''identity_error'', ''insolvency'', ''other'', ''mixed_currency'', ''pending_payment'', ''in_credit'') then']]);
+select pg_temp.credit_patch('public.begin_reminder_email_v1(uuid, uuid, integer, text, uuid)', array[
+  array['  if v_state ->> ''hold'' in (''dispute'', ''identity_error'', ''insolvency'', ''other'', ''mixed_currency'', ''pending_payment'') then',
+'  if v_state ->> ''hold'' is null and public.customer_owes_nothing(p_invoice_id, public.business_now(p_workspace_id)) then
+    v_state := v_state || ''{"hold": "in_credit"}'';
+  end if;
+  if v_state ->> ''hold'' in (''dispute'', ''identity_error'', ''insolvency'', ''other'', ''mixed_currency'', ''pending_payment'', ''in_credit'') then']]);
 
 select public.set_deskilo_schema_version(1694);
