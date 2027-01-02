@@ -125,5 +125,36 @@
   "bookingOutsideHoursCounts": "This booking counts and costs like any other.",
   "@bookingOutsideHoursCounts": {
     "description": "booking sheet, after the opening hours: a booking that reaches into them is an ordinary one"
+  },
+  "bookingCheckedOutOf": "{space}: checked out, the seat is free again.",
+  "@bookingCheckedOutOf": {
+    "description": "message after a person left their seat on the plan",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
+  "a11ySeatMinePresent": "your seat, you are here",
+  "@a11ySeatMinePresent": {
+    "description": "screen reader: the state of one’s own seat on the plan after the check-in"
+  },
+  "planSpaceBookSemantics": "Book {space}",
+  "@planSpaceBookSemantics": {
+    "description": "screen reader: a room or a table on the plan that can be booked as a whole",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
+  "planRoomTapHint": "{space}: tap twice to book it.",
+  "@planRoomTapHint": {
+    "description": "message after a single touch on a bookable room without seats",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
   }
 }

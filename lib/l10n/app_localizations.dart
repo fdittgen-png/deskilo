@@ -152,6 +152,12 @@ abstract class AppLocalizations {
   /// **'your seat'**
   String get a11ySeatMine;
 
+  /// screen reader: the state of one’s own seat on the plan after the check-in
+  ///
+  /// In en, this message translates to:
+  /// **'your seat, you are here'**
+  String get a11ySeatMinePresent;
+
   /// Screen-reader state of an occupied seat.
   ///
   /// In en, this message translates to:
@@ -15521,6 +15527,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checked in until {until}.'**
   String bookingCheckedInUntil(String until);
+
+  /// message after a person left their seat on the plan
+  ///
+  /// In en, this message translates to:
+  /// **'{space}: checked out, the seat is free again.'**
+  String bookingCheckedOutOf(String space);
 
   /// #3810 booking refusal DKK32: a new end in the past
   ///
@@ -74741,6 +74753,12 @@ abstract class AppLocalizations {
   /// **'Reserved by {name}'**
   String planReservedBy(String name);
 
+  /// message after a single touch on a bookable room without seats
+  ///
+  /// In en, this message translates to:
+  /// **'{space}: tap twice to book it.'**
+  String planRoomTapHint(String space);
+
   /// Snackbar when tapping a blocked seat
   ///
   /// In en, this message translates to:
@@ -74758,6 +74776,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bookings must start and end on the {minutes, plural, one{1-minute grid} other{{minutes}-minute grid}}.'**
   String planSlotError(int minutes);
+
+  /// screen reader: a room or a table on the plan that can be booked as a whole
+  ///
+  /// In en, this message translates to:
+  /// **'Book {space}'**
+  String planSpaceBookSemantics(String space);
 
   /// Walk-up check-in: the start time is the current time
   ///

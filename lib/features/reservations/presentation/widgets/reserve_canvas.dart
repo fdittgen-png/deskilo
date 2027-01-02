@@ -73,6 +73,7 @@ class ReserveCanvas extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final names = ref.watch(memberNamesProvider).value ?? const {};
     final myMemberId = ref.watch(myMemberProvider).value?.id;
+    final now = ref.watch(clockProvider).now();
     final seatDayOn = ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.seatDayTimeline);
@@ -97,6 +98,7 @@ class ReserveCanvas extends ConsumerWidget {
                       reservations: reservations,
                       from: window.start,
                       to: window.end,
+                      now: now,
                     )?.memberId
                     case final occupantMemberId?)
                   if (memberUserIds[occupantMemberId] case final userId?)
@@ -148,9 +150,11 @@ class ReserveCanvas extends ConsumerWidget {
           reservations: reservations,
           members: ref.watch(workspaceMembersProvider).value ?? const [],
           profiles: ref.watch(memberProfilesProvider).value ?? const {},
-          window: (from: window.start, to: window.end, now: ref.watch(clockProvider).now()),
+          window: (from: window.start, to: window.end, now: now),
           onlineWindow: ref.watch(directoryWindowsProvider).onlineWindow,
         ),
+        presentSeatIds: presentSeatIdsFor(plan: plan, reservations: reservations, memberId: myMemberId,
+            from: window.start, to: window.end, now: now),
         deskOpacity:
             ref.watch(currentWorkspaceProvider).value?.deskOpacityFraction ?? 1,
         background: ref.watch(levelBackgroundProvider(level.id)).value,
@@ -166,6 +170,7 @@ class ReserveCanvas extends ConsumerWidget {
           myMemberId: myMemberId,
           from: window.start,
           to: window.end,
+          now: now,
           dayOpen: dayOpen,
         )),
         // #575 — the day-phase rings on the hub's plan too.
@@ -196,6 +201,7 @@ class ReserveCanvas extends ConsumerWidget {
               names: names,
               from: window.start,
               to: window.end,
+              now: now,
             ),
         },
         // #462: the room/table itself reads reserved, with the

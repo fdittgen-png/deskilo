@@ -8,6 +8,7 @@
   "a11ySeatBlocked": "nicht verfügbar",
   "a11ySeatFree": "frei",
   "a11ySeatMine": "Ihr Platz",
+  "a11ySeatMinePresent": "Ihr Platz, Sie sind da",
   "a11ySeatOccupied": "besetzt",
   "a11ySeatReserved": "reserviert",
   "a11yZoomIn": "Vergrößern",
@@ -5168,6 +5169,7 @@
       }
     }
   },
+  "bookingCheckedOutOf": "{space}: ausgecheckt, der Platz ist wieder frei.",
   "bookingEndMustLieAhead": "Das neue Ende muss in der Zukunft liegen.",
   "@bookingEndMustLieAhead": {
     "description": "#3810 booking refusal DKK32: a new end in the past"
@@ -24382,9 +24384,11 @@
   "planReserveButton": "Reservieren",
   "planReserveFreeStretch": "Die freie Zeit reservieren, {from}–{to}",
   "planReservedBy": "Reserviert von {name}",
+  "planRoomTapHint": "{space}: zum Buchen zweimal tippen.",
   "planSeatBlocked": "Dieser Platz ist wegen Wartung gesperrt.",
   "planSendForConfirmation": "Zur Bestätigung senden",
   "planSlotError": "Buchungen müssen im {minutes, plural, one{1-Minuten-Raster} other{{minutes}-Minuten-Raster}} beginnen und enden.",
+  "planSpaceBookSemantics": "{space} buchen",
   "planStartNow": "Beginnt jetzt",
   "planStartsAt": "Beginnt um {time}",
   "planStateFree": "Frei",

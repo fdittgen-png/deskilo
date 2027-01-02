@@ -18,5 +18,9 @@
   "bookingOutsideHours": "Außerhalb der Öffnungszeiten ({from}–{to}).",
   "bookingOutsideHoursFree": "Diese Buchung wird nicht gezählt und kostet nichts.",
   "bookingOutsideHoursUnlessBooked": "Diese Buchung zählt und kostet wie jede andere, außer es gibt an diesem Tag schon eine innerhalb der Öffnungszeiten.",
-  "bookingOutsideHoursCounts": "Diese Buchung zählt und kostet wie jede andere."
+  "bookingOutsideHoursCounts": "Diese Buchung zählt und kostet wie jede andere.",
+  "bookingCheckedOutOf": "{space}: ausgecheckt, der Platz ist wieder frei.",
+  "a11ySeatMinePresent": "Ihr Platz, Sie sind da",
+  "planSpaceBookSemantics": "{space} buchen",
+  "planRoomTapHint": "{space}: zum Buchen zweimal tippen."
 }

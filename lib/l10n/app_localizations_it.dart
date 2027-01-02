@@ -34,6 +34,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get a11ySeatMine => 'il suo posto';
 
   @override
+  String get a11ySeatMinePresent => 'il suo posto, lei è qui';
+
+  @override
   String get a11ySeatOccupied => 'occupato';
 
   @override
@@ -10813,6 +10816,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String bookingCheckedInUntil(String until) {
     return 'Check-in fatto fino alle $until.';
+  }
+
+  @override
+  String bookingCheckedOutOf(String space) {
+    return '$space: uscita registrata, il posto è di nuovo libero.';
   }
 
   @override
@@ -49956,6 +49964,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String planRoomTapHint(String space) {
+    return '$space: tocchi due volte per prenotare.';
+  }
+
+  @override
   String get planSeatBlocked => 'Questo posto è bloccato per manutenzione.';
 
   @override
@@ -49970,6 +49983,11 @@ class AppLocalizationsIt extends AppLocalizations {
       one: 'la griglia di 1 minuto',
     );
     return 'Le prenotazioni devono iniziare e finire sul$_temp0.';
+  }
+
+  @override
+  String planSpaceBookSemantics(String space) {
+    return 'Prenota $space';
   }
 
   @override

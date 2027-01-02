@@ -18,5 +18,9 @@
   "bookingOutsideHours": "Fuori dall’orario di apertura ({from}–{to}).",
   "bookingOutsideHoursFree": "Questa prenotazione non viene conteggiata e non costa nulla.",
   "bookingOutsideHoursUnlessBooked": "Questa prenotazione conta e costa come ogni altra, a meno che quel giorno ce ne sia già una nell’orario di apertura.",
-  "bookingOutsideHoursCounts": "Questa prenotazione conta e costa come ogni altra."
+  "bookingOutsideHoursCounts": "Questa prenotazione conta e costa come ogni altra.",
+  "bookingCheckedOutOf": "{space}: uscita registrata, il posto è di nuovo libero.",
+  "a11ySeatMinePresent": "il suo posto, lei è qui",
+  "planSpaceBookSemantics": "Prenota {space}",
+  "planRoomTapHint": "{space}: tocchi due volte per prenotare."
 }

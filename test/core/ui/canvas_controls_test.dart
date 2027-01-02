@@ -111,6 +111,19 @@ void main() {
     expect(centre.dy, closeTo(200, 1));
   });
 
+  testWidgets('the fit shows a wide floor whole on a phone, and is the smallest scale there', (tester) async {
+    const bounds = Rect.fromLTWH(0, 0, 1600, 900);
+    final controller = await _pump(tester, contentSize: const Size(4000, 4000), fitBounds: bounds, fitKey: 'phone');
+    final scale = controller.value.entry(0, 0);
+    expect(scale, lessThan(CanvasControls.defaultMinScale));
+    final left = controller.value.getTranslation().x;
+    expect(left, greaterThanOrEqualTo(0));
+    expect(left + bounds.width * scale, lessThanOrEqualTo(400));
+    await tester.tap(find.byIcon(Icons.remove).first, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(controller.value.entry(0, 0), moreOrLessEquals(scale));
+  });
+
   testWidgets('no fitBounds leaves the transform at identity', (tester) async {
     final controller = await _pump(tester);
     expect(_scale(controller), 1.0);

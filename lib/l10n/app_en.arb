@@ -32,6 +32,10 @@
   "@a11ySeatMine": {
     "description": "Screen-reader state of the signed-in member’s own seat."
   },
+  "a11ySeatMinePresent": "your seat, you are here",
+  "@a11ySeatMinePresent": {
+    "description": "screen reader: the state of one’s own seat on the plan after the check-in"
+  },
   "a11ySeatOccupied": "occupied",
   "@a11ySeatOccupied": {
     "description": "Screen-reader state of an occupied seat."
@@ -14232,6 +14236,15 @@
     "description": "#663 - check-in confirmation without a space name",
     "placeholders": {
       "until": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingCheckedOutOf": "{space}: checked out, the seat is free again.",
+  "@bookingCheckedOutOf": {
+    "description": "message after a person left their seat on the plan",
+    "placeholders": {
+      "space": {
         "type": "String"
       }
     }
@@ -66117,6 +66130,15 @@
       }
     }
   },
+  "planRoomTapHint": "{space}: tap twice to book it.",
+  "@planRoomTapHint": {
+    "description": "message after a single touch on a bookable room without seats",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
   "planSeatBlocked": "This seat is blocked for maintenance.",
   "@planSeatBlocked": {
     "description": "Snackbar when tapping a blocked seat"
@@ -66131,6 +66153,15 @@
     "placeholders": {
       "minutes": {
         "type": "int"
+      }
+    }
+  },
+  "planSpaceBookSemantics": "Book {space}",
+  "@planSpaceBookSemantics": {
+    "description": "screen reader: a room or a table on the plan that can be booked as a whole",
+    "placeholders": {
+      "space": {
+        "type": "String"
       }
     }
   },

@@ -70,7 +70,8 @@ class LevelCanvasView extends ConsumerWidget {
     return InteractiveViewer(
       transformationController: controller,
       constrained: false,
-      minScale: CanvasControls.defaultMinScale,
+      // the fit goes as low as the floor needs, and a pinch goes on from there
+      minScale: CanvasControls.fitFloor,
       maxScale: CanvasControls.defaultMaxScale,
       panEnabled: !gestures.owned,
       scaleEnabled: !gestures.owned,
@@ -112,6 +113,8 @@ class LevelCanvasView extends ConsumerWidget {
                       .value
                       ?.deskOpacityFraction ??
                   1,
+              // which seat is which is seen without opening it
+              seatLabels: {for (final s in plan.seats) s.id: s.name},
               semanticLabels: {for (final s in plan.seats) s.id: s.name},
               onSeatSemanticTap: (seat) => onObjectTap(seat.id),
               onObjectSemanticTap: onObjectTap,

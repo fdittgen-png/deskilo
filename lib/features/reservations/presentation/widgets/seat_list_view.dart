@@ -7,6 +7,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/seat_state_colors.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../plan/domain/floor_plan.dart';
@@ -349,6 +350,7 @@ class SeatListView extends ConsumerWidget {
     final words = l10n;
     final timeFormat = ref.watch(appFormatProvider); // #1150
     final myMemberId = ref.watch(myMemberProvider).value?.id;
+    final now = ref.watch(clockProvider).now();
         // Browsing (#184): the row mirrors the canvas — occupancy over the
         // whole window, instant-based in live mode. Closed day (#186):
         // every row muted like the canvas, tap gated in [_onSeatTap].
@@ -370,6 +372,7 @@ class SeatListView extends ConsumerWidget {
                     myMemberId: myMemberId,
                     from: at,
                     to: windowEnd,
+                    now: now,
                   );
         final covering = windowEnd == null
             ? reservationOnSeatAt(
@@ -384,6 +387,7 @@ class SeatListView extends ConsumerWidget {
                 reservations: reservations,
                 from: at,
                 to: windowEnd,
+                now: now,
               );
         final until = covering == null
             ? null

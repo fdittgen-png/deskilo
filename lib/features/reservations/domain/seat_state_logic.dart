@@ -105,7 +105,8 @@ Reservation? reservationOnSeatAt({
 /// State of [seat] over the half-open window `[from, to)` (#184) — drives
 /// the plan while browsing a time frame: any overlap with the window
 /// counts, so a seat is only [SeatState.free] when it is free for the
-/// WHOLE window. Live mode keeps using the instant-based [seatStateAt].
+/// WHOLE window; with [now], a stay that was left early no longer counts
+/// in the running one. Live mode keeps using the instant-based [seatStateAt].
 SeatState seatStateInRange({
   required FloorPlan plan,
   required Seat seat,
@@ -113,6 +114,7 @@ SeatState seatStateInRange({
   required String? myMemberId,
   required DateTime from,
   required DateTime to,
+  DateTime? now,
   LegendProfile profile = LegendProfile.full,
 }) {
   return _asProfiled(
@@ -123,6 +125,7 @@ SeatState seatStateInRange({
       myMemberId: myMemberId,
       from: from,
       to: to,
+      now: now,
     ),
     profile,
   );
@@ -135,6 +138,7 @@ SeatState _seatStateInRange({
   required String? myMemberId,
   required DateTime from,
   required DateTime to,
+  DateTime? now,
 }) {
   if (_seatBlockOverlapsRange(seat, from, to)) return SeatState.blocked;
 
@@ -144,6 +148,7 @@ SeatState _seatStateInRange({
     reservations: reservations,
     from: from,
     to: to,
+    now: now,
   );
   if (covering == null) return SeatState.free;
   if (covering.memberId == myMemberId) return SeatState.mine;
@@ -156,17 +161,18 @@ SeatState _seatStateInRange({
 /// The first reservation holding [seat] within `[from, to)` (#184),
 /// if any (incl. whole-space) — the range twin of [reservationOnSeatAt].
 /// A completed stay counts for the time it was held
-/// ([Reservation.holdsRange]).
+/// ([Reservation.holdsRange], which [now] is handed to).
 Reservation? reservationOnSeatInRange({
   required FloorPlan plan,
   required Seat seat,
   required List<Reservation> reservations,
   required DateTime from,
   required DateTime to,
+  DateTime? now,
 }) {
   final officeId = _officeIdOf(plan, seat);
   for (final r in reservations) {
-    if (!r.holdsRange(from, to)) continue;
+    if (!r.holdsRange(from, to, now: now)) continue;
     if (_covers(plan, seat, officeId, r)) return r;
   }
   return null;

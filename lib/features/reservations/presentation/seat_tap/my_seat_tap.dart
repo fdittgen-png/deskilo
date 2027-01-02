@@ -3,15 +3,21 @@
 // #408 — a tap on my own seat: check in, check out, cancel, or ask for the
 // booking's deletion. Presence rule: check-in means "I am standing here NOW",
 // so the REAL clock decides, never the browsed instant.
+import 'package:flutter/widgets.dart' show BuildContext;
+
 import '../../../../core/booking/my_seat_action.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/act_trace.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../application/change_reservation.dart';
+import '../../domain/booking_success_text.dart';
 import '../../domain/own_booking_removal.dart';
 import '../../domain/reservation.dart';
 import '../booking_trace_points.dart';
+import '../widgets/cancel_question.dart';
 import '../widgets/invoiced_rental_cancel.dart';
 import '../widgets/reservation_detail_sheet.dart'
     show ownBookingRemovalOf, requestBookingDeletion;
@@ -75,13 +81,24 @@ Future<void> openMySeat(
   }
   final goAhead = await askBeforeCancelling(context, mine, cancelling: action == MySeatAction.cancel);
   if (goAhead == null || !context.mounted) return;
+  CancelScope? scopeOfCancel;
+  if (action == MySeatAction.cancel) {
+    final repeats = mine.seriesId != null;
+    scopeOfCancel = goAhead.asked && !repeats
+        ? CancelScope.thisOne
+        : await askCancelScope(context, ref, mine, repeats: repeats);
+    if (scopeOfCancel == null || !context.mounted) return;
+  }
   // #1881 — the attempt before the command, its real answer after.
   final command = myReservationCommand(action);
   final recorded = command == null
       ? null
       : taskObserver.attempt(command.action);
   try {
-    await bound.perform(action, mine.id);
+    await switch (scopeOfCancel) {
+      final chosen? => bound.withReservations((r) => cancelReservation(r, mine, scope: chosen)),
+      null => bound.perform(action, mine.id),
+    };
     if (command != null) recorded?.resolve(command.done);
   } on Object catch (e, st) {
     recorded?.resolveWith(
@@ -114,5 +131,24 @@ Future<void> openMySeat(
   // #4157 — a later switch does not make its answer the new context's.
   if (!context.mounted || !await bound.isCurrent()) return;
   invalidateBookingData(ref);
+  if (context.mounted) AppSnack.success(context, _done(context, action, seat, mine), replace: true);
   goAhead.cancelled();
+}
+
+/// What a person reads once [action] on their own booking [mine] of [seat] is done.
+String _done(BuildContext context, MySeatAction action, Seat seat, Reservation mine) {
+  final l10n = context.l10n;
+  final name = seat.name.isEmpty ? l10n.planYourSeat : seat.name;
+  return switch (action) {
+    MySeatAction.checkIn => bookingSuccessText(
+      l10n,
+      appFormatOf(context),
+      checkedIn: true,
+      start: mine.startsAt,
+      end: mine.endsAt,
+      spaceName: name,
+    ),
+    MySeatAction.checkOut => l10n.bookingCheckedOutOf(name),
+    MySeatAction.cancel || MySeatAction.requestDeletion => l10n.reservationCancelledSnack,
+  };
 }

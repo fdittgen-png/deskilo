@@ -44,6 +44,7 @@ SeatState tappedSeatState(
         myMemberId: myMemberId,
         from: at.window.start,
         to: at.window.end,
+        now: now,
       );
 
 /// #814 — what the gate refuses before the booking sheet opens for [booked],
