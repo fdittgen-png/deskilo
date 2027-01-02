@@ -22,7 +22,6 @@
   "cancelTermsPriceCharged": "Die kostenlose Absage ist vorbei: der Betrieb kann Ihnen den Preis von {amount} berechnen.",
   "cancelTermsUnread": "Was diese Absage kostet und was mit einer Anzahlung geschieht, konnte nicht gelesen werden.",
   "appointmentTermsPrice": "Preis: {price}",
-  "appointmentTermsNoPrice": "Für diese Leistung ist kein Preis angegeben.",
   "appointmentTermsLength": "Dauer: {minutes} Min.",
   "appointmentTermsWith": "Bei {name}",
   "appointmentTermsDeposit": "Anzahlung: {amount}, zu zahlen bis {until}. So lange ist die Zeit reserviert.",

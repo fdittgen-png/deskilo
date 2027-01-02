@@ -985,7 +985,6 @@
   "appointmentTermsDeposit": "Acconto: {amount}, da pagare entro {until}. L’orario resta riservato fino ad allora.",
   "appointmentTermsDepositArrhes": "Caparra: {amount}, da pagare entro {until}. L’orario resta riservato fino ad allora.",
   "appointmentTermsLength": "Durata: {minutes} min",
-  "appointmentTermsNoPrice": "Per questo servizio non è indicato alcun prezzo.",
   "appointmentTermsPrice": "Prezzo: {price}",
   "appointmentTermsWith": "Con {name}",
   "appointmentTime": "Orari liberi",

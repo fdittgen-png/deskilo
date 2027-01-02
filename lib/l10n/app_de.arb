@@ -985,7 +985,6 @@
   "appointmentTermsDeposit": "Anzahlung: {amount}, zu zahlen bis {until}. So lange ist die Zeit reserviert.",
   "appointmentTermsDepositArrhes": "Anzahlung (Arrhes): {amount}, zu zahlen bis {until}. So lange ist die Zeit reserviert.",
   "appointmentTermsLength": "Dauer: {minutes} Min.",
-  "appointmentTermsNoPrice": "Für diese Leistung ist kein Preis angegeben.",
   "appointmentTermsPrice": "Preis: {price}",
   "appointmentTermsWith": "Bei {name}",
   "appointmentTime": "Freie Zeiten",

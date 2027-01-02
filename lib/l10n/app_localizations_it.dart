@@ -1945,10 +1945,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get appointmentTermsNoPrice =>
-      'Per questo servizio non è indicato alcun prezzo.';
-
-  @override
   String appointmentTermsPrice(String price) {
     return 'Prezzo: $price';
   }

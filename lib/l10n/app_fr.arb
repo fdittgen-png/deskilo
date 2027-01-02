@@ -985,7 +985,6 @@
   "appointmentTermsDeposit": "Acompte : {amount}, à payer avant le {until}. Le créneau est réservé jusque-là.",
   "appointmentTermsDepositArrhes": "Arrhes : {amount}, à payer avant le {until}. Le créneau est réservé jusque-là.",
   "appointmentTermsLength": "Durée : {minutes} min",
-  "appointmentTermsNoPrice": "Aucun prix n’est indiqué pour cette prestation.",
   "appointmentTermsPrice": "Prix : {price}",
   "appointmentTermsWith": "Avec {name}",
   "appointmentTime": "Créneaux libres",

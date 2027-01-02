@@ -2713,10 +2713,6 @@
       }
     }
   },
-  "appointmentTermsNoPrice": "No price is given for this service.",
-  "@appointmentTermsNoPrice": {
-    "description": "Before an appointment is booked: the business has given no price for the service."
-  },
   "appointmentTermsPrice": "Price: {price}",
   "@appointmentTermsPrice": {
     "description": "Before an appointment is booked: its price.",

@@ -68,9 +68,9 @@ void main() {
     expect(await _lines(tester, {'price_minor': 3000, 'currency': 'EUR', 'deposit_minor': 0}), hasLength(3));
   });
 
-  testWidgets('a price nobody gave is not called free', (tester) async {
+  testWidgets('a price of 0 is free: the form of a service never saves one without a price', (tester) async {
     final lines = await _lines(tester, {'price_minor': 0, 'currency': 'EUR'});
-    expect(lines.first, 'Aucun prix n’est indiqué pour cette prestation.');
+    expect(lines.first, 'Gratuit');
   });
 
   test('the cancellation says what happens to the deposit, and why', () {

@@ -13031,7 +13031,6 @@ const Set<String> uiLabelKeys = {
   'appointmentReassignNobody',
   'appointmentReassignPractitionerMissing',
   'appointmentService',
-  'appointmentTermsNoPrice',
   'appointmentTime',
   'appointmentTitle',
   'archiveSwissNeedsExportLog',

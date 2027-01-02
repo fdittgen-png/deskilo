@@ -22,7 +22,6 @@
   "cancelTermsPriceCharged": "La cancellazione gratuita è finita: l’attività può addebitarle il prezzo di {amount}.",
   "cancelTermsUnread": "Non è stato possibile leggere quanto costa questa cancellazione e cosa succede a un acconto.",
   "appointmentTermsPrice": "Prezzo: {price}",
-  "appointmentTermsNoPrice": "Per questo servizio non è indicato alcun prezzo.",
   "appointmentTermsLength": "Durata: {minutes} min",
   "appointmentTermsWith": "Con {name}",
   "appointmentTermsDeposit": "Acconto: {amount}, da pagare entro {until}. L’orario resta riservato fino ad allora.",

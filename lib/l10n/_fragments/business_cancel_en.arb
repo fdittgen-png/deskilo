@@ -142,10 +142,6 @@
       "price": { "type": "String" }
     }
   },
-  "appointmentTermsNoPrice": "No price is given for this service.",
-  "@appointmentTermsNoPrice": {
-    "description": "Before an appointment is booked: the business has given no price for the service."
-  },
   "appointmentTermsLength": "Length: {minutes} min",
   "@appointmentTermsLength": {
     "description": "Before an appointment is booked: how many minutes it takes.",

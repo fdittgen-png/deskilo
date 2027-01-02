@@ -3185,12 +3185,6 @@ abstract class AppLocalizations {
   /// **'Length: {minutes} min'**
   String appointmentTermsLength(String minutes);
 
-  /// Before an appointment is booked: the business has given no price for the service.
-  ///
-  /// In en, this message translates to:
-  /// **'No price is given for this service.'**
-  String get appointmentTermsNoPrice;
-
   /// Before an appointment is booked: its price.
   ///
   /// In en, this message translates to:

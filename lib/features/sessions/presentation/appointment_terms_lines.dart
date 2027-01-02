@@ -62,7 +62,7 @@ class AppointmentTermsLines extends ConsumerWidget {
             if (terms != null)
               terms.priceMinor > 0
                   ? l10n.appointmentTermsPrice(format.money(terms.priceMinor, currency: terms.currency))
-                  : l10n.appointmentTermsNoPrice,
+                  : l10n.itemPriceFree,
             l10n.appointmentTermsLength('${service.durationMinutes}'),
             if (who != null) l10n.appointmentTermsWith(who.name),
             if (terms != null) ?_deposit(l10n, format, terms),

@@ -985,7 +985,6 @@
   "appointmentTermsDeposit": "Anticipo: {amount}, a pagar antes del {until}. La hora queda reservada hasta entonces.",
   "appointmentTermsDepositArrhes": "Arras: {amount}, a pagar antes del {until}. La hora queda reservada hasta entonces.",
   "appointmentTermsLength": "Duración: {minutes} min",
-  "appointmentTermsNoPrice": "No se indica ningún precio para este servicio.",
   "appointmentTermsPrice": "Precio: {price}",
   "appointmentTermsWith": "Con {name}",
   "appointmentTime": "Horas libres",

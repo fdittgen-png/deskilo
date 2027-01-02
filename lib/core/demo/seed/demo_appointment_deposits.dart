@@ -24,6 +24,7 @@ import '../data/money/demo_invoice_standing.dart' show demoPaidAnswer;
 import '../data/money/standalone/demo_standalone_domain.dart';
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_workspace_context.dart' show demoTaxReference;
+import 'demo_course_features.dart' show AppointmentTerms;
 import 'demo_deposit_outcomes.dart';
 import 'demo_session_facts.dart' show demoNextFreeCount;
 

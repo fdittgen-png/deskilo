@@ -22,7 +22,6 @@
   "cancelTermsPriceCharged": "L’annulation gratuite est terminée : l’établissement peut vous facturer le prix de {amount}.",
   "cancelTermsUnread": "Ce que coûte cette annulation, et ce que devient une somme versée d’avance, n’a pas pu être lu.",
   "appointmentTermsPrice": "Prix : {price}",
-  "appointmentTermsNoPrice": "Aucun prix n’est indiqué pour cette prestation.",
   "appointmentTermsLength": "Durée : {minutes} min",
   "appointmentTermsWith": "Avec {name}",
   "appointmentTermsDeposit": "Acompte : {amount}, à payer avant le {until}. Le créneau est réservé jusque-là.",

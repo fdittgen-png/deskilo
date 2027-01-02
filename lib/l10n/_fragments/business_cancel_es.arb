@@ -22,7 +22,6 @@
   "cancelTermsPriceCharged": "La cancelación gratuita ha terminado: el negocio puede cobrarle el precio de {amount}.",
   "cancelTermsUnread": "No se pudo leer lo que cuesta esta cancelación ni qué ocurre con un anticipo.",
   "appointmentTermsPrice": "Precio: {price}",
-  "appointmentTermsNoPrice": "No se indica ningún precio para este servicio.",
   "appointmentTermsLength": "Duración: {minutes} min",
   "appointmentTermsWith": "Con {name}",
   "appointmentTermsDeposit": "Anticipo: {amount}, a pagar antes del {until}. La hora queda reservada hasta entonces.",

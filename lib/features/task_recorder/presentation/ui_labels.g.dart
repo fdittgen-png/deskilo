@@ -11160,7 +11160,6 @@ Map<String, _Getter> _part15() => {
   'addressVatIdLabel': (l) => l.addressVatIdLabel,
   'appAvailabilityTitle': (l) => l.appAvailabilityTitle,
   'appointmentMoveTitle': (l) => l.appointmentMoveTitle,
-  'appointmentTermsNoPrice': (l) => l.appointmentTermsNoPrice,
   'assignRefusePartOver': (l) => l.assignRefusePartOver,
   'attentionCustomerKindsUnread': (l) => l.attentionCustomerKindsUnread,
   'attentionRentalsUnread': (l) => l.attentionRentalsUnread,
