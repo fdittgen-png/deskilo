@@ -16,6 +16,7 @@ import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -205,7 +206,9 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Flexible(
+                      // one under the other on a phone: half its width breaks the longer name
                       child: SegmentedButton<InviteRole>(
+                        direction: WindowClass.of(context) == WindowClass.compact ? Axis.vertical : Axis.horizontal,
                         segments: [
                           ButtonSegment(
                             value: InviteRole.user,

@@ -300,8 +300,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (!_incomplete.contains(_way.current)) return _move(() => _way.next(_screens));
     if (_way.current == OnboardingScreenId.kind) return _move(() => _kindMissing = true);
     _createFormKey.currentState?.validate();
-    (_way.current == OnboardingScreenId.name ? _nameFocus : !CountryCatalog.isKnown(_countryCode) ? _countryFocus
-        : _currency.text.trim().length != 3 ? _currencyFocus : _timezoneFocus).requestFocus();
+    final missing = _way.current == OnboardingScreenId.name ? _nameFocus : !CountryCatalog.isKnown(_countryCode) ? _countryFocus
+        : _currency.text.trim().length != 3 ? _currencyFocus : _timezoneFocus;
+    // away and back: a field that still has the focus asks the page for no typing, and with a screen reader the press
+    // on the button has taken the typing away
+    missing.unfocus();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) missing.requestFocus();
+    });
   }
 
   /// Moves to another screen with [move], to its top, and the focus to its first field.
