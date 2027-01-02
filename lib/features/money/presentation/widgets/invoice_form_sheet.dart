@@ -27,6 +27,7 @@ import '../../application/issue_invoice.dart';
 import '../../domain/invoice_issue_draft.dart';
 import '../../domain/invoice_issue_readiness.dart';
 import '../../domain/invoice_mail.dart' show invoiceEmailKey;
+import '../../domain/month_unbilled.dart';
 import '../../providers/money_providers.dart';
 import '../e_invoice_identity.dart';
 import '../invoice_original_document.dart';
@@ -64,11 +65,10 @@ Future<void> showInvoiceIssueSheet(
   if (workspace == null) return;
   final everybody = await ref.read(workspaceMembersProvider.future);
   final wanted = memberId ?? replaces?.memberId;
-  final members = everybody
-      .where((m) => m.status == MemberStatus.active && !m.isKiosk)
-      .toList();
+  final members = everybody.where((m) => m.status == MemberStatus.active && !m.isKiosk).toList();
   final names = await ref.read(memberNamesProvider.future);
   final gone = await leftPersonOf(ref, workspace.id, everybody, wanted, names);
+  final standing = await standingInvoices(ref);
   if (!context.mounted) return;
 
   final repo = ref.read(invoiceQueriesProvider);
@@ -83,6 +83,7 @@ Future<void> showInvoiceIssueSheet(
     read: (period) async =>
         (await repo.previewMonth(workspaceId: workspace.id, period: period, memberIds: const [])).left,
     openedFor: gone,
+    standing: standing,
   );
   // #4058 — a task: a sheet on a phone, a side task at the desk; what was
   // chosen survives a resize, and leaving with changes asks.
@@ -248,6 +249,9 @@ class _InvoiceFormState extends State<_InvoiceForm> {
   /// Who is invoiced: whoever was chosen, where the month shown can be invoiced for them.
   String? get _memberId => widget.people.offered(_period).any((p) => p.id == _chosen) ? _chosen : null;
 
+  /// What of the month shown is invoiced; null when invoices hold all of it.
+  InvoiceKind? get _kind => widget.people.kindOf(_memberId, _period, correction: widget.replacesNumber != null);
+
   /// Reads who left for the month shown. A member's preview does not wait for it; the one of somebody who left does.
   Future<void> _load() async {
     final (chosen, period) = (_chosen, _period);
@@ -263,14 +267,15 @@ class _InvoiceFormState extends State<_InvoiceForm> {
     if (memberId == null) return;
     setState(() => _loading = true);
     try {
-      final result = await widget.preview(memberId, period);
+      final kind = _kind;
+      final month = await widget.preview(memberId, period);
+      final result = widget.replacesNumber == null ? billPartOf(month, kind) : month;
       var judged = noJudgement;
       try {
-        judged = await widget.readiness(memberId, period, people.kindOf(memberId, period), _correctionReason);
+        if (kind != null) judged = await widget.readiness(memberId, period, kind, _correctionReason);
       } on Object catch (e, st) {
         // Advisory: the server still refuses an incomplete issue.
-        TraceLogger.instance.error('money', 'invoice readiness failed',
-            error: e, stackTrace: st);
+        TraceLogger.instance.error('money', 'invoice readiness failed', error: e, stackTrace: st);
       }
       if (!mounted || _chosen != memberId || _period != period) return;
       setState(() {
@@ -342,7 +347,7 @@ class _InvoiceFormState extends State<_InvoiceForm> {
                   Navigator.of(context).pop((
                     memberId: _memberId!,
                     period: _period,
-                    kind: widget.people.kindOf(_memberId, _period),
+                    kind: _kind!,
                     detailed: _detailed,
                     buyerReference:
                         _publicBuyer ? _buyerReference.text.trim() : '',
@@ -443,6 +448,7 @@ class _InvoiceFormState extends State<_InvoiceForm> {
           currency: widget.currency,
           association: widget.association,
           period: _period,
+          invoiced: _kind == null,
         ),
         const SizedBox(height: AppSpacing.xs),
         // 0064 — snapshot the annex (check-ins, bookings, payments) into

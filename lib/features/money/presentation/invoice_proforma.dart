@@ -18,6 +18,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../../profile/domain/personal_info.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../domain/month_unbilled.dart';
 import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../providers/money_providers.dart';
@@ -127,16 +128,20 @@ Future<Invoice?> proformaForMonth(
   /// #3883 — a number outside the invoice sequence for a sandbox test
   /// document; '' (nothing issued) otherwise.
   String number = '',
+
+  /// What of the month it states, as the invoice will.
+  InvoiceKind kind = InvoiceKind.full,
 }) async {
   final workspace = ref.read(currentWorkspaceProvider).value;
   if (workspace == null) return null;
-  final preview = await ref
+  final month = await ref
       .read(invoiceQueriesProvider)
       .previewInvoice(
         workspaceId: workspace.id,
         memberId: memberId,
         period: period,
       );
+  final preview = billPartOf(month, kind);
   if (preview.lines.isEmpty) return null;
   final names = await ref.read(memberNamesAsSentProvider); // a document names the true customer
   final members = await ref.read(workspaceMembersProvider.future);

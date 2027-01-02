@@ -195,10 +195,7 @@ List<WizardIssueItem> issuePlan({
                 i.kind == InvoiceKind.unknown))
         .firstOrNull;
     final preview = member.bill;
-    final lines = [
-      for (final l in preview?.lines ?? const <InvoiceLine>[])
-        if (lineBelongsTo(l, kind)) l,
-    ];
+    final lines = preview == null ? const <InvoiceLine>[] : billPartOf(preview, kind).lines;
     if (issued == null && lines.isEmpty) continue;
     items.add(WizardIssueItem(
       memberId: member.id,

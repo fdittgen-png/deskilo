@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/trace/trace_logger.dart';
 import '../../domain/invoice_queries.dart' show LeftMonth;
+import '../../domain/invoicing_wizard.dart' show remainingKindOf, remainingOfLeft;
 
 /// Somebody the form offers; [wasMember] is set for who left.
 typedef MonthPerson = ({String id, String name, ({DateTime? until})? wasMember});
@@ -14,7 +15,7 @@ typedef MonthPerson = ({String id, String name, ({DateTime? until})? wasMember})
 /// The people of the month form. Who left is read for each month that is shown, once; whoever shows the people hears when
 /// a read ends.
 class InvoiceMonthPeople extends ChangeNotifier {
-  InvoiceMonthPeople({required this.members, required this._read, this.openedFor});
+  InvoiceMonthPeople({required this.members, required this._read, this.openedFor, this.standing = const []});
 
   /// The members of today, offered for every month.
   final List<({String id, String name})> members;
@@ -24,6 +25,9 @@ class InvoiceMonthPeople extends ChangeNotifier {
 
   /// Who the form was opened for, when they left: [MonthPerson.wasMember] holds their last day where it is known.
   final MonthPerson? openedFor;
+
+  /// The invoices of the business, by which [kindOf] tells what of a month is still to invoice.
+  final List<Invoice> standing;
 
   final Map<String, List<LeftMonth>> _months = {};
   final Set<String> _unread = {};
@@ -74,8 +78,14 @@ class InvoiceMonthPeople extends ChangeNotifier {
     return (known.where((p) => p.wasMember?.until != null).firstOrNull ?? known.firstOrNull)?.wasMember;
   }
 
-  /// What of [period] is invoiced for [id]: the use alone where the fee may not be, the whole month for everybody else.
-  InvoiceKind kindOf(String? id, String period) =>
+  /// What of [period] is still to invoice for [id]: the whole month, or the part no invoice holds; null when nothing is
+  /// left. A [correction] takes the place of an invoice, so the invoices that stand do not count for it.
+  InvoiceKind? kindOf(String? id, String period, {bool correction = false}) => id == null || correction
+      ? _allowed(id, period)
+      : remainingOfLeft(remainingKindOf(standing, id, period), _allowed(id, period));
+
+  /// What of [period] may be invoiced for [id]: the use alone where the fee may not be, the whole month for everybody else.
+  InvoiceKind _allowed(String? id, String period) =>
       _months[period]?.where((l) => l.memberId == id && !isMember(id)).firstOrNull?.kind ?? InvoiceKind.full;
 
   /// Everybody a read or the opening of the form named as somebody who left.

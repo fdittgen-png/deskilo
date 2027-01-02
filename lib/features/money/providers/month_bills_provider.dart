@@ -11,6 +11,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/invoice_queries.dart';
 import '../domain/invoicing_wizard.dart';
+import '../domain/month_unbilled.dart';
 import 'money_queries_providers.dart';
 import 'money_workspace_seam.dart';
 
@@ -177,12 +178,9 @@ class MonthBills extends _$MonthBills {
   /// What of [bill] is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
   /// usage, and never proposes the subscription again.
   static ({int totalCents, InvoiceKind kind})? _lineOf(InvoicePreview? bill, InvoiceKind kind) {
-    final lines = [for (final l in bill?.lines ?? const <InvoiceLine>[]) if (lineBelongsTo(l, kind)) l];
-    if (bill == null || lines.isEmpty) return null;
-    return (
-      totalCents: kind == InvoiceKind.full ? bill.totalCents : lines.fold<int>(0, (sum, l) => sum + l.amountCents + l.taxCents),
-      kind: kind,
-    );
+    if (bill == null) return null;
+    final part = billPartOf(bill, kind);
+    return part.lines.isEmpty ? null : (totalCents: part.totalCents, kind: kind);
   }
 
   /// Drops the bills of [memberIds], members or who left: the next [read] asks for them.

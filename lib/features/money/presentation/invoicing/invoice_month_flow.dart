@@ -144,6 +144,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   /// Rows render at once; their status fills in as each read answers.
   Future<void> _read(List<String> memberIds) {
     final read = _state.readingAgain(memberIds);
+    final kinds = {for (final e in widget.entries) e.memberId: e.kind};
     return readMonthReadiness(
       // #4105 -- the essentials, and what each e-invoice will need.
       judge: (id) => judgeIssue(
@@ -152,7 +153,8 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
         (
           memberId: id,
           period: widget.period,
-          kind: InvoiceKind.full,
+          // the part of the month that will be issued: a whole month beside an invoice of a part is refused
+          kind: kinds[id] ?? InvoiceKind.full,
           replacesId: null,
           correctionReason: '',
         ),
@@ -270,7 +272,8 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   }
 
   Future<void> _proforma(String memberId) async {
-    final invoice = await proformaForMonth(ref, memberId: memberId, period: widget.period);
+    final kind = widget.entries.firstWhere((e) => e.memberId == memberId).kind;
+    final invoice = await proformaForMonth(ref, memberId: memberId, period: widget.period, kind: kind);
     if (!mounted || invoice == null) return;
     await shareProforma(context, ref, invoice);
   }

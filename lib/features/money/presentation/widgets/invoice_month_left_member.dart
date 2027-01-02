@@ -3,6 +3,7 @@
 // What the month form says about somebody who left: a month is billed to them as long as they were there in it, and the way
 // for anything later is the invoice for goods or services. Said when the form shows a later month for them, and when the
 // server refuses a month of somebody who left while it was open.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,6 +17,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
 import '../../providers/billing_customer_names.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/money_providers.dart' show invoicesProvider;
 import '../../providers/money_workspace_seam.dart';
 import '../was_member_text.dart';
 import 'invoice_month_people.dart';
@@ -45,6 +47,17 @@ Future<MonthPerson?> leftPersonOf(
   }
   final record = known.where((p) => p.subjectId == memberId).firstOrNull;
   return (id: memberId, name: names[memberId] ?? record?.displayName ?? '', wasMember: record?.wasMember ?? (until: null));
+}
+
+/// The invoices of the business, by which the month form tells what of a month is still to invoice. Without an answer
+/// the form offers the whole month, and the server refuses what an invoice already holds.
+Future<List<Invoice>> standingInvoices(WidgetRef ref) async {
+  try {
+    return await ref.read(invoicesProvider.future);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'month form: the invoices were not read', error: e, stackTrace: st);
+    return const [];
+  }
 }
 
 /// The line of the form for a month that began after somebody left; [until] is their last day, null when it is not known.
