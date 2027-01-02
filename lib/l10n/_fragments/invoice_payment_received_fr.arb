@@ -7,6 +7,7 @@
   "invoicePaymentWay": "Mode de paiement",
   "invoicePaymentNote": "Note (facultative)",
   "invoicePaymentPaysAll": "La facture est payée",
+  "invoicePaymentWillPayAll": "Cette facture sera payée en totalité",
   "invoicePaymentLeaves": "{amount} reste à payer",
   "invoicePaymentCredit": "{amount} reste en crédit pour le client",
   "invoicePaymentRecorded": "Paiement enregistré",

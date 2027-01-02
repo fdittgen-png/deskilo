@@ -255,14 +255,14 @@ class InvoicePaymentForm {
       ),
       _ => (result: InvoicePaymentResult.paid, cents: 0),
     };
-    return '${l10n.invoicePaymentRecorded} · ${_words(leadsTo)}';
+    return '${l10n.invoicePaymentRecorded} · ${_words(leadsTo, saved: true)}';
   }
 
-  /// [leadsTo] in words.
-  String _words(({InvoicePaymentResult result, int cents}) leadsTo) {
+  /// [leadsTo] in words; an invoice is called paid only once the payment is [saved].
+  String _words(({InvoicePaymentResult result, int cents}) leadsTo, {bool saved = false}) {
     final amount = _format.moneyIn(invoice.currency).formatMinor(leadsTo.cents);
     return switch (leadsTo.result) {
-      InvoicePaymentResult.paid => l10n.invoicePaymentPaysAll,
+      InvoicePaymentResult.paid => saved ? l10n.invoicePaymentPaysAll : l10n.invoicePaymentWillPayAll,
       InvoicePaymentResult.rest => l10n.invoicePaymentLeaves(amount),
       InvoicePaymentResult.credit => l10n.invoicePaymentCredit(amount),
     };

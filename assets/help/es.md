@@ -3730,7 +3730,7 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 **Conviene saber**
 
 - Un servicio conserva su categoría: renombrar una cambia su nombre en todos los servicios que la tienen, y retirar una la deja en ellos.
-- En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
+- En la ficha de un servicio, también de uno nuevo, **Unidad de venta** es la unidad en la que una línea lo vende, y la lista de los servicios la muestra. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
 
@@ -4314,7 +4314,7 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 
 1. Abra la factura y elija **Más** → **Correcciones** → **Emitir una factura rectificativa**.
 2. Indique, línea por línea, cuánto abonar. Cada línea dice cuánto queda por abonar; **Abonar todo lo que queda** las rellena todas.
-3. Elija el **Motivo**: **Dañado**, **Artículo equivocado**, **Precio acordado después** u **Otro motivo** para escribirlo con sus propias palabras.
+3. Elija el **Motivo**: **Dañado** o **Artículo equivocado** para mercancías, **Servicio no prestado** o **Servicio no conforme a lo acordado** para servicios, **Precio acordado después** u **Otro motivo** para escribirlo con sus propias palabras. La lista ofrece los motivos que corresponden a lo que vendió la factura.
 4. Si la factura tiene productos, elija en **¿Adónde van los productos?**: **De vuelta a su ubicación**, **Otra ubicación** o **El cliente se los queda**.
 5. Pulse **Comprobar los importes** y lea **Neto**, **IVA** y **Total**. Debajo figura **Queda por pagar después** o **Por devolver**. **Cambiar los datos** lleva atrás, y lo que indicó se conserva.
 6. Elija **Emitir la rectificativa**. Toma su número de la serie de rectificativas y aparece en la lista de facturas.
@@ -4834,7 +4834,7 @@ En un presupuesto y en una factura sin mes, cada línea puede elegirse de su cat
 
 **Conviene saber**
 
-- El servicio trae la unidad para la que vale su precio: aquella en la que se vende o, si no, un día para un servicio de 8 horas y una hora para uno de 60 minutos. Un servicio de cualquier otra duración cuenta como una pieza, al precio del conjunto. Una unidad que elija después se queda. Si su empresa no ofrece la unidad, la línea cuenta piezas y lo dice.
+- El servicio trae la unidad para la que vale su precio: aquella en la que se vende o, si no, la sesión para un servicio con duración, sea cual sea, al precio del conjunto, y la pieza para uno sin ella. Una unidad que elija después se queda. Si su empresa no ofrece la unidad, la línea cuenta piezas y lo dice.
 - **Nuevo servicio**, al final de la lista, crea un servicio desde la línea, para quien puede gestionar los servicios. Vuelve a la línea con el servicio nuevo elegido, y lo que había escrito se queda.
 - Todo lo que rellenó el servicio sigue siendo modificable en la línea. Lo que queda en la línea es lo que acordó con el cliente.
 - Cambiar o retirar después el servicio del catálogo nunca modifica un presupuesto, un borrador ni una factura ya escritos. Un servicio retirado sigue mostrándose en la línea que lo tiene y ya no se ofrece para una línea nueva.
@@ -10242,7 +10242,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 
 **Registrar un pago.** El cliente paga en el mostrador o el dinero está en su cuenta: pulse **Pago recibido** en la factura. El **Importe** es lo que queda pendiente y el **Día** es hoy; cámbielos si fue distinto, pero el día nunca es posterior a hoy. El pago cuenta ese día, también en la declaración de IVA, mientras el mes esté abierto y su declaración no esté presentada; si no, cuenta desde hoy. Nunca cuenta antes del día de la factura. Elija **Cómo se pagó**: **Efectivo**, **Tarjeta**, **Transferencia**, **Cheque** u otra forma; la acordada en la factura, o la última usada, ya está elegida. Pulse **Añadir una nota** si la necesita y después **Guardar**. La factura de un pedido se paga igual, en su propia página.
 
-**Una parte, o más de lo pendiente.** Antes de guardar, el formulario dice a qué lleva el importe: **La factura queda pagada**, cuánto queda por pagar o cuánto queda como saldo a favor del cliente. Después de una parte, **Pago recibido** sigue en la página para el resto. Un saldo a favor paga otra factura cuando usted lo concilia con ella.
+**Una parte, o más de lo pendiente.** Antes de guardar, el formulario dice a qué lleva el importe: **Esta factura quedará pagada por completo**, cuánto queda por pagar o cuánto queda como saldo a favor del cliente. Después de una parte, **Pago recibido** sigue en la página para el resto. Un saldo a favor paga otra factura cuando usted lo concilia con ella.
 
 **Cuando el pago espera.** Sin una regla de validación para los pagos, un pago que usted registra para un cliente cuenta enseguida. Con una regla puede esperar: la página dice entonces **Esperando la confirmación del cliente** o, si el cliente no tiene acceso, **Espera una segunda aprobación**. La segunda persona lo encuentra bajo **Esperando su confirmación**, véase [Aceptar o rechazar una solicitud](help:user.collaborate.accept). Un pago de su propia factura espera a otra persona, que pulsa **Confirmar el pago** o **No recibido** en la factura; si usted es propietario y la regla dice **La propiedad puede validar lo propio** y pide una sola persona, o si nadie más puede decidir, cuenta enseguida. Mientras un pago espera, no se puede registrar otro en esa factura.
 

@@ -5,6 +5,8 @@
   "creditReasonDamaged": "Beschädigt",
   "creditReasonWrongItem": "Falscher Artikel",
   "creditReasonPriceAgreed": "Preis nachträglich vereinbart",
+  "creditReasonServiceNotProvided": "Leistung nicht erbracht",
+  "creditReasonServiceNotAsAgreed": "Leistung nicht wie vereinbart",
   "creditReasonOther": "Anderer Grund",
   "creditReasonNote": "Ihr Grund",
   "creditReasonNoteMissing": "Schreiben Sie den Grund in eigenen Worten.",

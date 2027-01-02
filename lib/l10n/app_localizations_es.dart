@@ -16201,6 +16201,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get creditReasonServiceNotAsAgreed =>
+      'Servicio no conforme a lo acordado';
+
+  @override
+  String get creditReasonServiceNotProvided => 'Servicio no prestado';
+
+  @override
   String get creditReasonWrongItem => 'Artículo equivocado';
 
   @override
@@ -33765,6 +33772,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicePaymentWay => 'Cómo se pagó';
 
   @override
+  String get invoicePaymentWillPayAll =>
+      'Esta factura quedará pagada por completo';
+
+  @override
   String get invoicePdfActivity => 'Movimientos y pagos';
 
   @override
@@ -41517,11 +41528,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get measureDimensionVolume => 'Volumen';
 
   @override
+  String get measureReasonArchiveInUse =>
+      'Esta unidad está en uso, así que no se puede archivar. Dé antes otra unidad a lo que se vende, se compra o se almacena con ella.';
+
+  @override
   String get measureReasonDimension => 'Elija lo que mide esta unidad.';
 
   @override
   String get measureReasonEce =>
       'Un código UN/ECE tiene dos o tres mayúsculas o dígitos.';
+
+  @override
+  String get measureReasonFactorMissing =>
+      'Indique a cuánto equivale una unidad.';
 
   @override
   String get measureReasonFixed =>

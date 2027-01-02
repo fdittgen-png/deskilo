@@ -115,6 +115,14 @@
   "@measureReasonInUse": {
     "description": "#4442 refusal: a unit in use keeps its factor"
   },
+  "measureReasonArchiveInUse": "This unit is in use, so it cannot be archived. First give another unit to what is sold, bought or kept in it.",
+  "@measureReasonArchiveInUse": {
+    "description": "Refusal: a unit that items still name cannot be put away"
+  },
+  "measureReasonFactorMissing": "Enter what one unit equals.",
+  "@measureReasonFactorMissing": {
+    "description": "Under the empty field of the factor of a unit of measure"
+  },
   "measureReasonFixed": "This unit is fixed and cannot be changed or removed.",
   "@measureReasonFixed": {
     "description": "#4442 refusal: a fixed unit"

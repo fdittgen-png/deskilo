@@ -29,9 +29,15 @@ class CreditReasonFields extends StatelessWidget {
     required this.choices,
     required this.note,
     required this.onChanged,
+    this.goods = true,
+    this.services = true,
   });
 
   final CreditNoteChoices choices;
+
+  /// Whether the invoice sells goods, and whether it sells anything else: the reasons offered fit what was sold.
+  final bool goods;
+  final bool services;
   final TextEditingController note;
   final VoidCallback onChanged;
 
@@ -62,7 +68,8 @@ class CreditReasonFields extends StatelessWidget {
           itemKey: (v) => ValueKey('invoice-credit-reason-$v'),
           items: [
             for (final r in CreditNoteReason.values)
-              (r.wire, creditNoteReasonName(l, r)),
+              // what was chosen before stays in sight, whatever the lines are
+              if (r.fits(goods: goods, services: services) || r == choices.reason) (r.wire, creditNoteReasonName(l, r)),
             (_other, l.creditReasonOther),
           ],
           onChanged: _choose,

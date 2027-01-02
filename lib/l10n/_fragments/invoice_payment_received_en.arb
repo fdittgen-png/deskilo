@@ -37,6 +37,10 @@
   "@invoicePaymentPaysAll": {
     "description": "What the entered amount leads to: nothing stays due"
   },
+  "invoicePaymentWillPayAll": "This invoice will be paid in full",
+  "@invoicePaymentWillPayAll": {
+    "description": "What the entered amount leads to once it is saved: nothing stays due"
+  },
   "invoicePaymentLeaves": "{amount} stays due",
   "@invoicePaymentLeaves": {
     "description": "What the entered amount leads to: a part of the invoice stays due; amount arrives formatted",

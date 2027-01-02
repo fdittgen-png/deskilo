@@ -74,7 +74,7 @@ Future<void> showMeasureUnitSheet(
       submitLabel: l10n.commonSave,
       submitKey: const ValueKey('measure-unit-save'),
       onDispose: fields.dispose,
-      validate: () => {for (final p in problems()) p.name: measureUnitProblemText(l10n, p)},
+      validate: () => {for (final p in problems()) p.name: measureUnitProblemText(l10n, p, factorTyped: fields['factor'].text.trim().isNotEmpty)},
       onSubmit: () async {
         final exact = factor();
         final fraction = exact == null ? null : factorOfQuantity(exact);

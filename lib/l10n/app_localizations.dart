@@ -23381,6 +23381,18 @@ abstract class AppLocalizations {
   /// **'Reason for the credit note: {reason}'**
   String creditReasonPrinted(String reason);
 
+  /// A reason of a credit note for a service: it was not what was agreed
+  ///
+  /// In en, this message translates to:
+  /// **'Service not as agreed'**
+  String get creditReasonServiceNotAsAgreed;
+
+  /// A reason of a credit note for a service: it did not take place
+  ///
+  /// In en, this message translates to:
+  /// **'Service not provided'**
+  String get creditReasonServiceNotProvided;
+
   /// Credit note: reason of a credit note, also printed on it: another item was delivered than ordered
   ///
   /// In en, this message translates to:
@@ -50240,6 +50252,12 @@ abstract class AppLocalizations {
   /// **'How it was paid'**
   String get invoicePaymentWay;
 
+  /// What the entered amount leads to once it is saved: nothing stays due
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice will be paid in full'**
+  String get invoicePaymentWillPayAll;
+
   /// PDF annex: ledger movements table title
   ///
   /// In en, this message translates to:
@@ -62206,6 +62224,12 @@ abstract class AppLocalizations {
   /// **'Volume'**
   String get measureDimensionVolume;
 
+  /// Refusal: a unit that items still name cannot be put away
+  ///
+  /// In en, this message translates to:
+  /// **'This unit is in use, so it cannot be archived. First give another unit to what is sold, bought or kept in it.'**
+  String get measureReasonArchiveInUse;
+
   /// #4442 refusal: no dimension chosen
   ///
   /// In en, this message translates to:
@@ -62217,6 +62241,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A UN/ECE code is two or three capital letters or digits.'**
   String get measureReasonEce;
+
+  /// Under the empty field of the factor of a unit of measure
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what one unit equals.'**
+  String get measureReasonFactorMissing;
 
   /// #4442 refusal: a fixed unit
   ///

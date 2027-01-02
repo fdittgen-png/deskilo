@@ -19,6 +19,8 @@ String creditNoteReasonName(AppLocalizations l10n, CreditNoteReason reason) =>
       CreditNoteReason.damaged => l10n.creditReasonDamaged,
       CreditNoteReason.wrongItem => l10n.creditReasonWrongItem,
       CreditNoteReason.priceAgreedLater => l10n.creditReasonPriceAgreed,
+      CreditNoteReason.serviceNotProvided => l10n.creditReasonServiceNotProvided,
+      CreditNoteReason.serviceNotAsAgreed => l10n.creditReasonServiceNotAsAgreed,
     };
 
 /// The recorded reason [text] as a person reads it: a code in words, a

@@ -3730,7 +3730,7 @@ Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nel
 **Da sapere**
 
 - Un servizio conserva la sua categoria: rinominarne una cambia il nome su tutti i servizi che la portano, e ritirarne una la lascia su di essi.
-- Nella scheda di un servizio già registrato, **Unità di vendita** è l’unità in cui una riga lo vende. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo.
+- Nella scheda di un servizio, anche nuovo, **Unità di vendita** è l’unità in cui una riga lo vende, e l’elenco dei servizi la mostra. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo.
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - La scheda di un servizio propone solo le categorie di questo elenco.
 
@@ -4314,7 +4314,7 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 
 1. Apra la fattura e scelga **Altro** → **Correzioni** → **Emetta una nota di credito**.
 2. Indichi, riga per riga, quanto accreditare. Ogni riga dice quanto resta da accreditare; **Accrediti tutto il residuo** le compila tutte.
-3. Scelga il **Motivo**: **Danneggiato**, **Articolo sbagliato**, **Prezzo concordato in seguito** o **Altro motivo** per scriverlo con parole Sue.
+3. Scelga il **Motivo**: **Danneggiato** o **Articolo sbagliato** per le merci, **Servizio non prestato** o **Servizio non conforme agli accordi** per i servizi, **Prezzo concordato in seguito** o **Altro motivo** per scriverlo con parole Sue. L’elenco propone i motivi adatti a ciò che la fattura ha venduto.
 4. Se la fattura contiene merce, scelga in **Dove va la merce?**: **Di nuovo alla sua ubicazione**, **Un’altra ubicazione** o **Il cliente la tiene**.
 5. Tocchi **Controllare gli importi** e legga **Netto**, **IVA** e **Totale**. Sotto sta **Ancora da pagare dopo** o **Da rimborsare**. **Modificare i dati** riporta indietro, e quanto ha indicato resta.
 6. Scelga **Emetta la nota di credito**. Prende il numero dalla serie delle note di credito e compare nell'elenco delle fatture.
@@ -4834,7 +4834,7 @@ In un preventivo e in una fattura senza mese, ogni riga può essere scelta dal c
 
 **Da sapere**
 
-- Il servizio porta l’unità per cui vale il suo prezzo: quella in cui si vende, altrimenti un giorno per un servizio di 8 ore e un’ora per uno di 60 minuti. Un servizio di qualunque altra durata conta come un pezzo, al prezzo dell’insieme. Un’unità scelta in seguito resta. Quando l’azienda non offre l’unità, la riga conta pezzi e lo dice.
+- Il servizio porta l’unità per cui vale il suo prezzo: quella in cui si vende, altrimenti la sessione per un servizio con una durata, qualunque sia, al prezzo dell’insieme, e il pezzo per uno senza. Un’unità scelta in seguito resta. Quando l’azienda non offre l’unità, la riga conta pezzi e lo dice.
 - **Nuovo servizio**, alla fine dell’elenco, crea un servizio dalla riga, per chi può gestire i servizi. Si torna alla riga con il nuovo servizio scelto, e ciò che era stato scritto resta.
 - Tutto ciò che il servizio ha compilato resta modificabile nella riga. Nella riga resta ciò che è stato concordato con il cliente.
 - Modificare o ritirare poi il servizio dal catalogo non cambia mai un preventivo, una bozza o una fattura già scritti. Un servizio ritirato resta visibile nella riga che lo contiene e non viene più proposto per una riga nuova.
@@ -10242,7 +10242,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 **Registrare un pagamento.** Il cliente paga al banco o il denaro è sul suo conto: tocchi **Pagamento ricevuto** sulla fattura. L'**Importo** è ciò che resta da pagare, il **Giorno** è oggi; li cambi se era diverso, ma il giorno non è mai dopo oggi. Il pagamento conta in quel giorno, anche nella dichiarazione IVA, finché il mese è aperto e la sua dichiarazione non è presentata; altrimenti conta da oggi. Non conta mai prima del giorno della fattura. Scelga la **Modalità di pagamento**: **Contanti**, **Carta**, **Bonifico**, **Assegno** o un'altra; quella concordata sulla fattura, o l'ultima usata, è già scelta. Tocchi **Aggiungi una nota** se serve, poi **Salva**. La fattura di un ordine si paga allo stesso modo, sulla sua pagina.
 
-**Una parte, o più del dovuto.** Prima di salvare, il modulo dice a che cosa porta l'importo: **La fattura è pagata**, quanto resta da pagare o quanto resta come credito del cliente. Dopo una parte, **Pagamento ricevuto** resta sulla pagina per il resto. Un credito paga un'altra fattura quando lei lo abbina.
+**Una parte, o più del dovuto.** Prima di salvare, il modulo dice a che cosa porta l'importo: **Questa fattura sarà pagata per intero**, quanto resta da pagare o quanto resta come credito del cliente. Dopo una parte, **Pagamento ricevuto** resta sulla pagina per il resto. Un credito paga un'altra fattura quando lei lo abbina.
 
 **Quando il pagamento attende.** Senza una regola di convalida per i pagamenti, un pagamento che lei registra per un cliente conta subito. Con una regola può attendere: la pagina dice allora **In attesa della conferma del cliente** oppure, se il cliente non ha un accesso, **Attende una seconda approvazione**. La seconda persona lo trova sotto **In attesa della sua conferma**, vedere [Accettare o rifiutare una richiesta](help:user.collaborate.accept). Un pagamento sulla sua propria fattura attende qualcun altro, che tocca **Conferma il pagamento** o **Non ricevuto** sulla fattura; se lei è proprietario e la regola dice **La proprietà può convalidare il proprio** e chiede una sola persona, o se nessun altro può decidere, conta subito. Finché un pagamento attende, su quella fattura non se ne può registrare un altro.
 

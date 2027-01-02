@@ -1192,7 +1192,7 @@ The categories the services are listed under, on the services page and on the pu
 **Good to know**
 
 - A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
-- In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group.
+- In the sheet of a service, a new one too, **Sale unit** is the unit a line sells it in, and the list of the services shows it. Left empty it follows the service's group; the empty choice gives it back to the group.
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The service sheet offers only the categories on this list.
 
@@ -1801,7 +1801,7 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 
 1. Open the invoice and choose **More** → **Corrections** → **Issue a credit note**.
 2. Enter, line by line, how much to credit. Each line says how much is still left to credit; **Credit everything left** fills them all.
-3. Choose the **Reason**: **Damaged**, **Wrong item**, **Price agreed later**, or **Other reason** to write it in your own words.
+3. Choose the **Reason**: **Damaged** or **Wrong item** for goods, **Service not provided** or **Service not as agreed** for services, **Price agreed later**, or **Other reason** to write it in your own words. The list offers the reasons that fit what the invoice sold.
 4. If the invoice has goods, choose under **Where do the goods go?**: **Back to their place**, **Another place** or **The customer keeps them**.
 5. Tap **Check the amounts** and read **Net**, **VAT** and **Total**. Below them stands **Still to pay after it** or **To pay back**. **Change the entries** leads back, and what you entered is kept.
 6. Choose **Issue the credit note**. It takes its number from the credit note series and opens in the invoice list.
@@ -2338,7 +2338,7 @@ On a quote and on an invoice without a month, each line can be picked from your 
 
 **Good to know**
 
-- The service brings the unit its price is for: the unit it is sold in, else a day for a service of 8 hours and an hour for one of 60 minutes. A service of any other length counts as one piece, at the price of the whole. A unit you choose afterwards stays. When your business does not offer the unit, the line counts pieces and says so.
+- The service brings the unit its price is for: the unit it is sold in, else the session for a service with a length, whatever the length, at the price of the whole, and the piece for one without. A unit you choose afterwards stays. When your business does not offer the unit, the line counts pieces and says so.
 - **New service**, at the end of the list, makes a service from the line, for whoever may manage the services. You come back to the line with the new service chosen, and what you had typed stays.
 - Everything the service filled in can still be changed on the line. What stays on the line is what you agreed with the customer.
 - Changing or retiring the service in the catalogue afterwards never changes a quote, a draft or an invoice already written. A retired service stays shown on the line that holds it and is no longer offered for a new line.

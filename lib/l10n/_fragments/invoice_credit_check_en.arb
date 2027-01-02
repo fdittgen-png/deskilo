@@ -23,6 +23,14 @@
   "@creditReasonPriceAgreed": {
     "description": "Credit note: reason of a credit note, also printed on it: a lower price was agreed after the invoice"
   },
+  "creditReasonServiceNotProvided": "Service not provided",
+  "@creditReasonServiceNotProvided": {
+    "description": "A reason of a credit note for a service: it did not take place"
+  },
+  "creditReasonServiceNotAsAgreed": "Service not as agreed",
+  "@creditReasonServiceNotAsAgreed": {
+    "description": "A reason of a credit note for a service: it was not what was agreed"
+  },
   "creditReasonOther": "Other reason",
   "@creditReasonOther": {
     "description": "Credit note: choice to write the reason in one's own words"

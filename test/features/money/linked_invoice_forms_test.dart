@@ -266,7 +266,7 @@ void main() {
     await _press(tester, 'open-credit-note');
     await _press(tester, 'invoice-credit-all');
     await _press(tester, 'invoice-credit-reason');
-    await tester.tap(_key('invoice-credit-reason-wrong_item').last);
+    await tester.tap(_key('invoice-credit-reason-service_not_as_agreed').last);
     await _frames(tester);
     await _press(tester, 'invoice-credit-check');
   }

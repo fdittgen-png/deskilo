@@ -7580,6 +7580,8 @@
   "creditReasonOther": "Anderer Grund",
   "creditReasonPriceAgreed": "Preis nachträglich vereinbart",
   "creditReasonPrinted": "Grund der Gutschrift: {reason}",
+  "creditReasonServiceNotAsAgreed": "Leistung nicht wie vereinbart",
+  "creditReasonServiceNotProvided": "Leistung nicht erbracht",
   "creditReasonWrongItem": "Falscher Artikel",
   "creditRefusedAmount": "Geben Sie einen Betrag über null ein.",
   "creditRefusedApproval": "Eine zweite Person muss diese Rückzahlung zuerst freigeben.",
@@ -16844,6 +16846,7 @@
   "invoicePaymentUnknown": "Die Antwort ist nicht angekommen, die Zahlung kann also schon erfasst sein. Speichern Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
   "invoicePaymentWaits": "Die Zahlung ist erfasst und wartet: Eine zweite Person muss sie noch bestätigen.",
   "invoicePaymentWay": "Zahlungsart",
+  "invoicePaymentWillPayAll": "Diese Rechnung wird vollständig bezahlt sein",
   "invoicePdfActivity": "Buchungen & Zahlungen",
   "invoicePdfAnnex": "Anhang — Details",
   "invoicePdfAttendance": "Check-ins",
@@ -21018,6 +21021,7 @@
   "@measureDimensionVolume": {
     "description": "#4442 dimension: volume"
   },
+  "measureReasonArchiveInUse": "Diese Einheit wird verwendet und kann nicht archiviert werden. Geben Sie zuerst dem, was in ihr verkauft, gekauft oder gelagert wird, eine andere Einheit.",
   "measureReasonDimension": "Wählen Sie, was diese Einheit misst.",
   "@measureReasonDimension": {
     "description": "#4442 refusal: no dimension chosen"
@@ -21026,6 +21030,7 @@
   "@measureReasonEce": {
     "description": "#4442 refusal: the UN/ECE code is malformed"
   },
+  "measureReasonFactorMissing": "Geben Sie an, was eine Einheit entspricht.",
   "measureReasonFixed": "Diese Einheit ist fest und kann weder geändert noch entfernt werden.",
   "@measureReasonFixed": {
     "description": "#4442 refusal: a fixed unit"

@@ -1192,7 +1192,7 @@ Les catégories sous lesquelles les services sont présentés, sur la page des s
 **Bon à savoir**
 
 - Un service garde sa catégorie : renommer une catégorie change son nom sur tous les services qui la portent, et en retirer une la laisse sur eux.
-- Dans la fiche d’un service déjà enregistré, **Unité de vente** est l’unité dans laquelle une ligne le vend. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
+- Dans la fiche d’un service, même nouveau, **Unité de vente** est l’unité dans laquelle une ligne le vend, et la liste des services l’affiche. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - La fiche d’un service ne propose que les catégories de cette liste.
 
@@ -1801,7 +1801,7 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 
 1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Émettre un avoir**.
 2. Indiquez, ligne par ligne, la quantité à créditer. Chaque ligne dit ce qui reste à créditer ; **Tout créditer** les remplit toutes.
-3. Choisissez le **Motif** : **Endommagé**, **Mauvais article**, **Prix convenu après coup**, ou **Autre motif** pour l'écrire avec vos propres mots.
+3. Choisissez le **Motif** : **Endommagé** ou **Mauvais article** pour des marchandises, **Prestation non réalisée** ou **Prestation non conforme à l’accord** pour des services, **Prix convenu après coup**, ou **Autre motif** pour l'écrire avec vos propres mots. La liste propose les motifs qui conviennent à ce que la facture a vendu.
 4. Si la facture contient des marchandises, choisissez sous **Où vont les marchandises ?** : **Retour à leur emplacement**, **Un autre emplacement** ou **Le client les garde**.
 5. Touchez **Vérifier les montants** et lisez **HT**, **TVA** et **Total**. En dessous figure **Reste à payer ensuite** ou **À rembourser**. **Modifier la saisie** ramène en arrière, et ce que vous avez saisi est gardé.
 6. Choisissez **Émettre l’avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
@@ -2338,7 +2338,7 @@ Sur un devis et sur une facture sans mois, chaque ligne peut être choisie dans 
 
 **Bon à savoir**
 
-- Le service apporte l’unité pour laquelle vaut son prix : celle dans laquelle il se vend, sinon un jour pour un service de 8 heures et une heure pour un service de 60 minutes. Un service de toute autre durée compte pour une pièce, au prix de l’ensemble. Une unité que vous choisissez ensuite reste. Quand votre entreprise ne propose pas l’unité, la ligne compte des pièces et le dit.
+- Le service apporte l’unité pour laquelle vaut son prix : celle dans laquelle il se vend, sinon la séance pour un service qui a une durée, quelle qu’elle soit, au prix de l’ensemble, et la pièce pour un service sans durée. Une unité que vous choisissez ensuite reste. Quand votre entreprise ne propose pas l’unité, la ligne compte des pièces et le dit.
 - **Nouveau service**, à la fin de la liste, crée un service depuis la ligne, pour qui peut gérer les services. Vous revenez à la ligne avec le nouveau service choisi, et ce que vous aviez saisi reste.
 - Tout ce que le service a rempli reste modifiable sur la ligne. Ce qui reste sur la ligne, c’est ce que vous avez convenu avec le client.
 - Modifier ou retirer ensuite le service du catalogue ne change jamais un devis, un brouillon ou une facture déjà écrits. Un service retiré reste affiché sur la ligne qui le porte et n’est plus proposé pour une nouvelle ligne.

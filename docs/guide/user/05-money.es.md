@@ -1192,7 +1192,7 @@ Las categorías bajo las que se presentan los servicios, en la página de servic
 **Conviene saber**
 
 - Un servicio conserva su categoría: renombrar una cambia su nombre en todos los servicios que la tienen, y retirar una la deja en ellos.
-- En la ficha de un servicio ya registrado, **Unidad de venta** es la unidad en la que una línea lo vende. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
+- En la ficha de un servicio, también de uno nuevo, **Unidad de venta** es la unidad en la que una línea lo vende, y la lista de los servicios la muestra. Vacía, sigue al grupo del servicio; la opción vacía la devuelve al grupo.
 - Dos categorías activas no pueden tener el mismo nombre. Una categoría nunca se borra, solo se retira.
 - La ficha de un servicio ofrece solo las categorías de esta lista.
 
@@ -1801,7 +1801,7 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 
 1. Abra la factura y elija **Más** → **Correcciones** → **Emitir una factura rectificativa**.
 2. Indique, línea por línea, cuánto abonar. Cada línea dice cuánto queda por abonar; **Abonar todo lo que queda** las rellena todas.
-3. Elija el **Motivo**: **Dañado**, **Artículo equivocado**, **Precio acordado después** u **Otro motivo** para escribirlo con sus propias palabras.
+3. Elija el **Motivo**: **Dañado** o **Artículo equivocado** para mercancías, **Servicio no prestado** o **Servicio no conforme a lo acordado** para servicios, **Precio acordado después** u **Otro motivo** para escribirlo con sus propias palabras. La lista ofrece los motivos que corresponden a lo que vendió la factura.
 4. Si la factura tiene productos, elija en **¿Adónde van los productos?**: **De vuelta a su ubicación**, **Otra ubicación** o **El cliente se los queda**.
 5. Pulse **Comprobar los importes** y lea **Neto**, **IVA** y **Total**. Debajo figura **Queda por pagar después** o **Por devolver**. **Cambiar los datos** lleva atrás, y lo que indicó se conserva.
 6. Elija **Emitir la rectificativa**. Toma su número de la serie de rectificativas y aparece en la lista de facturas.
@@ -2338,7 +2338,7 @@ En un presupuesto y en una factura sin mes, cada línea puede elegirse de su cat
 
 **Conviene saber**
 
-- El servicio trae la unidad para la que vale su precio: aquella en la que se vende o, si no, un día para un servicio de 8 horas y una hora para uno de 60 minutos. Un servicio de cualquier otra duración cuenta como una pieza, al precio del conjunto. Una unidad que elija después se queda. Si su empresa no ofrece la unidad, la línea cuenta piezas y lo dice.
+- El servicio trae la unidad para la que vale su precio: aquella en la que se vende o, si no, la sesión para un servicio con duración, sea cual sea, al precio del conjunto, y la pieza para uno sin ella. Una unidad que elija después se queda. Si su empresa no ofrece la unidad, la línea cuenta piezas y lo dice.
 - **Nuevo servicio**, al final de la lista, crea un servicio desde la línea, para quien puede gestionar los servicios. Vuelve a la línea con el servicio nuevo elegido, y lo que había escrito se queda.
 - Todo lo que rellenó el servicio sigue siendo modificable en la línea. Lo que queda en la línea es lo que acordó con el cliente.
 - Cambiar o retirar después el servicio del catálogo nunca modifica un presupuesto, un borrador ni una factura ya escritos. Un servicio retirado sigue mostrándose en la línea que lo tiene y ya no se ofrece para una línea nueva.

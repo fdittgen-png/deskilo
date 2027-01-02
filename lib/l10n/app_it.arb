@@ -7580,6 +7580,8 @@
   "creditReasonOther": "Altro motivo",
   "creditReasonPriceAgreed": "Prezzo concordato in seguito",
   "creditReasonPrinted": "Motivo della nota di credito: {reason}",
+  "creditReasonServiceNotAsAgreed": "Servizio non conforme agli accordi",
+  "creditReasonServiceNotProvided": "Servizio non prestato",
   "creditReasonWrongItem": "Articolo sbagliato",
   "creditRefusedAmount": "Inserisca un importo maggiore di zero.",
   "creditRefusedApproval": "Una seconda persona deve prima approvare questo rimborso.",
@@ -16844,6 +16846,7 @@
   "invoicePaymentUnknown": "La risposta non è arrivata: il pagamento potrebbe essere già registrato. Lo salvi di nuovo così com’è: viene registrato una sola volta.",
   "invoicePaymentWaits": "Il pagamento è registrato e in attesa: una seconda persona deve ancora confermarlo.",
   "invoicePaymentWay": "Modalità di pagamento",
+  "invoicePaymentWillPayAll": "Questa fattura sarà pagata per intero",
   "invoicePdfActivity": "Movimenti e pagamenti",
   "invoicePdfAnnex": "Allegato — dettagli",
   "invoicePdfAttendance": "Presenze",
@@ -21018,6 +21021,7 @@
   "@measureDimensionVolume": {
     "description": "#4442 dimension: volume"
   },
+  "measureReasonArchiveInUse": "Questa unità è in uso, quindi non può essere archiviata. Assegni prima un’altra unità a ciò che si vende, si acquista o si conserva con essa.",
   "measureReasonDimension": "Scelga che cosa misura questa unità.",
   "@measureReasonDimension": {
     "description": "#4442 refusal: no dimension chosen"
@@ -21026,6 +21030,7 @@
   "@measureReasonEce": {
     "description": "#4442 refusal: the UN/ECE code is malformed"
   },
+  "measureReasonFactorMissing": "Indichi a quanto equivale un’unità.",
   "measureReasonFixed": "Questa unità è fissa e non può essere modificata né rimossa.",
   "@measureReasonFixed": {
     "description": "#4442 refusal: a fixed unit"

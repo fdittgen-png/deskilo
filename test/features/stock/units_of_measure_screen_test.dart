@@ -177,6 +177,8 @@ void main() {
         await _frames(tester);
         expect(find.text(_en.measureReasonName), findsOneWidget);
         expect(find.text(_en.measureReasonDimension), findsOneWidget);
+        expect(find.text(_en.measureReasonFactorMissing), findsOneWidget, reason: 'nothing was typed');
+        expect(find.text(_en.stockReasonOutOfRange), findsNothing);
         expect((await units.units('ws-1')).length, held, reason: 'nothing was saved');
       });
 
@@ -210,7 +212,7 @@ void main() {
         });
         await _show(tester, 'drum');
         await tapRowAction(tester, 'measure-unit', 'archive', 'drum');
-        expect(find.text(_en.measureReasonInUse), findsOneWidget);
+        expect(find.text(_en.measureReasonArchiveInUse), findsOneWidget);
         expect((await units.units('ws-1')).firstWhere((u) => u.code == 'drum').archived, isFalse);
       });
 

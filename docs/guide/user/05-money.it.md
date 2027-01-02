@@ -1192,7 +1192,7 @@ Le categorie sotto cui sono presentati i servizi, nella pagina dei servizi e nel
 **Da sapere**
 
 - Un servizio conserva la sua categoria: rinominarne una cambia il nome su tutti i servizi che la portano, e ritirarne una la lascia su di essi.
-- Nella scheda di un servizio già registrato, **Unità di vendita** è l’unità in cui una riga lo vende. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo.
+- Nella scheda di un servizio, anche nuovo, **Unità di vendita** è l’unità in cui una riga lo vende, e l’elenco dei servizi la mostra. Se vuota, segue il gruppo del servizio; la scelta vuota la restituisce al gruppo.
 - Due categorie attive non possono avere lo stesso nome. Una categoria non viene mai eliminata, solo ritirata.
 - La scheda di un servizio propone solo le categorie di questo elenco.
 
@@ -1801,7 +1801,7 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 
 1. Apra la fattura e scelga **Altro** → **Correzioni** → **Emetta una nota di credito**.
 2. Indichi, riga per riga, quanto accreditare. Ogni riga dice quanto resta da accreditare; **Accrediti tutto il residuo** le compila tutte.
-3. Scelga il **Motivo**: **Danneggiato**, **Articolo sbagliato**, **Prezzo concordato in seguito** o **Altro motivo** per scriverlo con parole Sue.
+3. Scelga il **Motivo**: **Danneggiato** o **Articolo sbagliato** per le merci, **Servizio non prestato** o **Servizio non conforme agli accordi** per i servizi, **Prezzo concordato in seguito** o **Altro motivo** per scriverlo con parole Sue. L’elenco propone i motivi adatti a ciò che la fattura ha venduto.
 4. Se la fattura contiene merce, scelga in **Dove va la merce?**: **Di nuovo alla sua ubicazione**, **Un’altra ubicazione** o **Il cliente la tiene**.
 5. Tocchi **Controllare gli importi** e legga **Netto**, **IVA** e **Totale**. Sotto sta **Ancora da pagare dopo** o **Da rimborsare**. **Modificare i dati** riporta indietro, e quanto ha indicato resta.
 6. Scelga **Emetta la nota di credito**. Prende il numero dalla serie delle note di credito e compare nell'elenco delle fatture.
@@ -2338,7 +2338,7 @@ In un preventivo e in una fattura senza mese, ogni riga può essere scelta dal c
 
 **Da sapere**
 
-- Il servizio porta l’unità per cui vale il suo prezzo: quella in cui si vende, altrimenti un giorno per un servizio di 8 ore e un’ora per uno di 60 minuti. Un servizio di qualunque altra durata conta come un pezzo, al prezzo dell’insieme. Un’unità scelta in seguito resta. Quando l’azienda non offre l’unità, la riga conta pezzi e lo dice.
+- Il servizio porta l’unità per cui vale il suo prezzo: quella in cui si vende, altrimenti la sessione per un servizio con una durata, qualunque sia, al prezzo dell’insieme, e il pezzo per uno senza. Un’unità scelta in seguito resta. Quando l’azienda non offre l’unità, la riga conta pezzi e lo dice.
 - **Nuovo servizio**, alla fine dell’elenco, crea un servizio dalla riga, per chi può gestire i servizi. Si torna alla riga con il nuovo servizio scelto, e ciò che era stato scritto resta.
 - Tutto ciò che il servizio ha compilato resta modificabile nella riga. Nella riga resta ciò che è stato concordato con il cliente.
 - Modificare o ritirare poi il servizio dal catalogo non cambia mai un preventivo, una bozza o una fattura già scritti. Un servizio ritirato resta visibile nella riga che lo contiene e non viene più proposto per una riga nuova.

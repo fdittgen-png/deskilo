@@ -3894,7 +3894,7 @@ Les catégories sous lesquelles les services sont présentés, sur la page des s
 **Bon à savoir**
 
 - Un service garde sa catégorie : renommer une catégorie change son nom sur tous les services qui la portent, et en retirer une la laisse sur eux.
-- Dans la fiche d’un service déjà enregistré, **Unité de vente** est l’unité dans laquelle une ligne le vend. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
+- Dans la fiche d’un service, même nouveau, **Unité de vente** est l’unité dans laquelle une ligne le vend, et la liste des services l’affiche. Laissée vide, elle suit le groupe du service ; le choix vide la rend au groupe.
 - Deux catégories actives ne peuvent pas porter le même nom. Une catégorie n’est jamais supprimée, seulement retirée.
 - La fiche d’un service ne propose que les catégories de cette liste.
 
@@ -4503,7 +4503,7 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 
 1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Émettre un avoir**.
 2. Indiquez, ligne par ligne, la quantité à créditer. Chaque ligne dit ce qui reste à créditer ; **Tout créditer** les remplit toutes.
-3. Choisissez le **Motif** : **Endommagé**, **Mauvais article**, **Prix convenu après coup**, ou **Autre motif** pour l'écrire avec vos propres mots.
+3. Choisissez le **Motif** : **Endommagé** ou **Mauvais article** pour des marchandises, **Prestation non réalisée** ou **Prestation non conforme à l’accord** pour des services, **Prix convenu après coup**, ou **Autre motif** pour l'écrire avec vos propres mots. La liste propose les motifs qui conviennent à ce que la facture a vendu.
 4. Si la facture contient des marchandises, choisissez sous **Où vont les marchandises ?** : **Retour à leur emplacement**, **Un autre emplacement** ou **Le client les garde**.
 5. Touchez **Vérifier les montants** et lisez **HT**, **TVA** et **Total**. En dessous figure **Reste à payer ensuite** ou **À rembourser**. **Modifier la saisie** ramène en arrière, et ce que vous avez saisi est gardé.
 6. Choisissez **Émettre l’avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
@@ -5040,7 +5040,7 @@ Sur un devis et sur une facture sans mois, chaque ligne peut être choisie dans 
 
 **Bon à savoir**
 
-- Le service apporte l’unité pour laquelle vaut son prix : celle dans laquelle il se vend, sinon un jour pour un service de 8 heures et une heure pour un service de 60 minutes. Un service de toute autre durée compte pour une pièce, au prix de l’ensemble. Une unité que vous choisissez ensuite reste. Quand votre entreprise ne propose pas l’unité, la ligne compte des pièces et le dit.
+- Le service apporte l’unité pour laquelle vaut son prix : celle dans laquelle il se vend, sinon la séance pour un service qui a une durée, quelle qu’elle soit, au prix de l’ensemble, et la pièce pour un service sans durée. Une unité que vous choisissez ensuite reste. Quand votre entreprise ne propose pas l’unité, la ligne compte des pièces et le dit.
 - **Nouveau service**, à la fin de la liste, crée un service depuis la ligne, pour qui peut gérer les services. Vous revenez à la ligne avec le nouveau service choisi, et ce que vous aviez saisi reste.
 - Tout ce que le service a rempli reste modifiable sur la ligne. Ce qui reste sur la ligne, c’est ce que vous avez convenu avec le client.
 - Modifier ou retirer ensuite le service du catalogue ne change jamais un devis, un brouillon ou une facture déjà écrits. Un service retiré reste affiché sur la ligne qui le porte et n’est plus proposé pour une nouvelle ligne.
@@ -10744,7 +10744,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 **Enregistrer un paiement.** Le client paie au comptoir ou l'argent est sur votre compte : touchez **Paiement reçu** sur la facture. Le **Montant** est ce qui reste dû, le **Jour** est aujourd'hui ; modifiez l'un ou l'autre s'il était différent, mais le jour n'est jamais après aujourd'hui. Le paiement compte ce jour-là, aussi dans la déclaration de TVA, tant que le mois est ouvert et que sa déclaration n'est pas déposée ; sinon il compte à partir d'aujourd'hui. Il ne compte jamais avant le jour de la facture. Choisissez le **Mode de paiement** : **Espèces**, **Carte**, **Virement**, **Chèque** ou un autre ; celui convenu sur la facture, ou le dernier utilisé, est déjà choisi. **Ajouter une note** si besoin, puis touchez **Enregistrer**. La facture d'une commande se paie de la même façon, sur sa propre page.
 
-**Une partie, ou plus que le montant dû.** Avant d'enregistrer, le formulaire dit à quoi mène le montant : **La facture est payée**, combien reste à payer, ou combien reste en crédit pour le client. Après une partie, **Paiement reçu** reste sur la page pour le reste. Un crédit paie une autre facture dès que vous l'en rapprochez.
+**Une partie, ou plus que le montant dû.** Avant d'enregistrer, le formulaire dit à quoi mène le montant : **Cette facture sera payée en totalité**, combien reste à payer, ou combien reste en crédit pour le client. Après une partie, **Paiement reçu** reste sur la page pour le reste. Un crédit paie une autre facture dès que vous l'en rapprochez.
 
 **Quand le paiement attend.** Sans règle de validation pour les paiements, un paiement que vous enregistrez pour un client compte tout de suite. Avec une règle, il peut attendre : la page indique alors **En attente de la confirmation du client** ou, si le client n'a pas d'accès, **Attend une seconde validation**. La seconde personne le trouve sous **En attente de votre confirmation**, voir [Accepter ou refuser une demande](#accepter-ou-refuser-une-demande). Un paiement sur votre propre facture attend quelqu'un d'autre, qui touche **Confirmer le paiement** ou **Non reçu** sur la facture ; si vous êtes propriétaire et que la règle dit **Le propriétaire peut valider le sien** et ne demande qu'une personne, ou si personne d'autre ne peut décider, il compte tout de suite. Tant qu'un paiement attend, aucun autre ne peut être enregistré sur cette facture.
 

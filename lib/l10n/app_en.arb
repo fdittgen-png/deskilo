@@ -21600,6 +21600,14 @@
       }
     }
   },
+  "creditReasonServiceNotAsAgreed": "Service not as agreed",
+  "@creditReasonServiceNotAsAgreed": {
+    "description": "A reason of a credit note for a service: it was not what was agreed"
+  },
+  "creditReasonServiceNotProvided": "Service not provided",
+  "@creditReasonServiceNotProvided": {
+    "description": "A reason of a credit note for a service: it did not take place"
+  },
   "creditReasonWrongItem": "Wrong item",
   "@creditReasonWrongItem": {
     "description": "Credit note: reason of a credit note, also printed on it: another item was delivered than ordered"
@@ -44417,6 +44425,10 @@
   "@invoicePaymentWay": {
     "description": "The title over the ways a customer can have paid (cash, card, cheque)"
   },
+  "invoicePaymentWillPayAll": "This invoice will be paid in full",
+  "@invoicePaymentWillPayAll": {
+    "description": "What the entered amount leads to once it is saved: nothing stays due"
+  },
   "invoicePdfActivity": "Bookings & payments",
   "@invoicePdfActivity": {
     "description": "PDF annex: ledger movements table title"
@@ -55000,6 +55012,10 @@
   "@measureDimensionVolume": {
     "description": "#4442 dimension: volume"
   },
+  "measureReasonArchiveInUse": "This unit is in use, so it cannot be archived. First give another unit to what is sold, bought or kept in it.",
+  "@measureReasonArchiveInUse": {
+    "description": "Refusal: a unit that items still name cannot be put away"
+  },
   "measureReasonDimension": "Choose what this unit measures.",
   "@measureReasonDimension": {
     "description": "#4442 refusal: no dimension chosen"
@@ -55007,6 +55023,10 @@
   "measureReasonEce": "A UN/ECE code is two or three capital letters or digits.",
   "@measureReasonEce": {
     "description": "#4442 refusal: the UN/ECE code is malformed"
+  },
+  "measureReasonFactorMissing": "Enter what one unit equals.",
+  "@measureReasonFactorMissing": {
+    "description": "Under the empty field of the factor of a unit of measure"
   },
   "measureReasonFixed": "This unit is fixed and cannot be changed or removed.",
   "@measureReasonFixed": {

@@ -5,6 +5,8 @@
   "creditReasonDamaged": "Danneggiato",
   "creditReasonWrongItem": "Articolo sbagliato",
   "creditReasonPriceAgreed": "Prezzo concordato in seguito",
+  "creditReasonServiceNotProvided": "Servizio non prestato",
+  "creditReasonServiceNotAsAgreed": "Servizio non conforme agli accordi",
   "creditReasonOther": "Altro motivo",
   "creditReasonNote": "Il Suo motivo",
   "creditReasonNoteMissing": "Scriva il motivo con parole Sue.",

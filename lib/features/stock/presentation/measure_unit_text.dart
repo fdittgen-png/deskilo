@@ -20,11 +20,11 @@ String measureDimensionText(AppLocalizations l10n, UnitDimension d) => switch (d
   UnitDimension.package => l10n.measureDimensionPackage,
 };
 
-/// The sentence under the field a problem is on.
-String measureUnitProblemText(AppLocalizations l10n, MeasureUnitField field) => switch (field) {
+/// The sentence under the field a problem is on; [factorTyped] says whether the factor holds a text at all.
+String measureUnitProblemText(AppLocalizations l10n, MeasureUnitField field, {bool factorTyped = true}) => switch (field) {
   MeasureUnitField.code => l10n.stockReasonCodeMalformed,
   MeasureUnitField.name => l10n.measureReasonName,
   MeasureUnitField.dimension => l10n.measureReasonDimension,
-  MeasureUnitField.factor => l10n.stockReasonOutOfRange,
+  MeasureUnitField.factor => factorTyped ? l10n.stockReasonOutOfRange : l10n.measureReasonFactorMissing,
   MeasureUnitField.unEceCode => l10n.measureReasonEce,
 };

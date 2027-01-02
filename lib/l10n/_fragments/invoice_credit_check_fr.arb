@@ -5,6 +5,8 @@
   "creditReasonDamaged": "Endommagé",
   "creditReasonWrongItem": "Mauvais article",
   "creditReasonPriceAgreed": "Prix convenu après coup",
+  "creditReasonServiceNotProvided": "Prestation non réalisée",
+  "creditReasonServiceNotAsAgreed": "Prestation non conforme à l’accord",
   "creditReasonOther": "Autre motif",
   "creditReasonNote": "Votre motif",
   "creditReasonNoteMissing": "Écrivez le motif avec vos propres mots.",

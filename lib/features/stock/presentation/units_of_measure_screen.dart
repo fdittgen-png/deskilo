@@ -101,7 +101,7 @@ class UnitsOfMeasureScreen extends ConsumerWidget {
       ref.invalidate(workspaceUnitListProvider(workspaceId));
     } on StockConfigRefused catch (e, stack) {
       TraceLogger.instance.warn('stock', 'archiving a unit was refused: ${e.reason}', error: e, stackTrace: stack);
-      if (context.mounted) AppSnack.error(context, stockRefusalText(l10n, e.reason, subject: StockSubject.measureUnit));
+      if (context.mounted) AppSnack.error(context, stockRefusalText(l10n, e.reason, subject: StockSubject.archivedUnit));
     }
   }
 }

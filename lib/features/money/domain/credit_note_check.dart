@@ -9,12 +9,21 @@ import 'package:meta/meta.dart';
 enum CreditNoteReason {
   damaged('damaged'),
   wrongItem('wrong_item'),
-  priceAgreedLater('price_agreed_later');
+  priceAgreedLater('price_agreed_later'),
+  serviceNotProvided('service_not_provided'),
+  serviceNotAsAgreed('service_not_as_agreed');
 
   const CreditNoteReason(this.wire);
 
   /// The code the credit note keeps.
   final String wire;
+
+  /// Whether the reason fits an invoice that sells [goods], [services] or both.
+  bool fits({required bool goods, required bool services}) => switch (this) {
+    damaged || wrongItem => goods,
+    serviceNotProvided || serviceNotAsAgreed => services,
+    priceAgreedLater => true,
+  };
 
   /// The reason [text] is the code of, or null for a person's own words.
   static CreditNoteReason? fromWire(String text) =>

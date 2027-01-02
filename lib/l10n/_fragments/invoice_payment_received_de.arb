@@ -7,6 +7,7 @@
   "invoicePaymentWay": "Zahlungsart",
   "invoicePaymentNote": "Notiz (optional)",
   "invoicePaymentPaysAll": "Die Rechnung ist bezahlt",
+  "invoicePaymentWillPayAll": "Diese Rechnung wird vollständig bezahlt sein",
   "invoicePaymentLeaves": "{amount} bleibt offen",
   "invoicePaymentCredit": "{amount} bleibt als Guthaben des Kunden",
   "invoicePaymentRecorded": "Zahlung erfasst",

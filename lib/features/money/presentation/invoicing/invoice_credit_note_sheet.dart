@@ -109,9 +109,10 @@ class InvoiceCreditNoteSheet {
   CreditNoteIssuance get _issuance => _step.read(creditNoteIssuanceProvider);
 
   /// Whether a line is about goods.
-  bool get _hasGoods => lines.any(
-    (l) => (l.line.commercial! as CommercialLineV1).supply == CommercialSupply.goods,
-  );
+  bool get _hasGoods => lines.any(_isGoods);
+
+  /// Whether [l] is about goods.
+  static bool _isGoods(CreditableLine l) => (l.line.commercial! as CommercialLineV1).supply == CommercialSupply.goods;
 
   /// Opens the steps: answers whether a credit note was issued. One whose
   /// answer is outstanding is opened at its check, as it was sent.
@@ -378,6 +379,8 @@ class InvoiceCreditNoteSheet {
       CreditReasonFields(
         choices: choices,
         note: _fields[_note],
+        goods: _hasGoods,
+        services: !lines.every(_isGoods),
         // recorder-key-exempt: repaints the form; the choices inside carry their keys
         onChanged: refresh,
       ),

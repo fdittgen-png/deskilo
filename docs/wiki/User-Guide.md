@@ -3894,7 +3894,7 @@ The categories the services are listed under, on the services page and on the pu
 **Good to know**
 
 - A service keeps its category: renaming one changes its name on every service that holds it, and retiring one leaves it on them.
-- In the sheet of a service already kept, **Sale unit** is the unit a line sells it in. Left empty it follows the service's group; the empty choice gives it back to the group.
+- In the sheet of a service, a new one too, **Sale unit** is the unit a line sells it in, and the list of the services shows it. Left empty it follows the service's group; the empty choice gives it back to the group.
 - Two active categories cannot share a name. A category is never deleted, only retired.
 - The service sheet offers only the categories on this list.
 
@@ -4503,7 +4503,7 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 
 1. Open the invoice and choose **More** → **Corrections** → **Issue a credit note**.
 2. Enter, line by line, how much to credit. Each line says how much is still left to credit; **Credit everything left** fills them all.
-3. Choose the **Reason**: **Damaged**, **Wrong item**, **Price agreed later**, or **Other reason** to write it in your own words.
+3. Choose the **Reason**: **Damaged** or **Wrong item** for goods, **Service not provided** or **Service not as agreed** for services, **Price agreed later**, or **Other reason** to write it in your own words. The list offers the reasons that fit what the invoice sold.
 4. If the invoice has goods, choose under **Where do the goods go?**: **Back to their place**, **Another place** or **The customer keeps them**.
 5. Tap **Check the amounts** and read **Net**, **VAT** and **Total**. Below them stands **Still to pay after it** or **To pay back**. **Change the entries** leads back, and what you entered is kept.
 6. Choose **Issue the credit note**. It takes its number from the credit note series and opens in the invoice list.
@@ -5040,7 +5040,7 @@ On a quote and on an invoice without a month, each line can be picked from your 
 
 **Good to know**
 
-- The service brings the unit its price is for: the unit it is sold in, else a day for a service of 8 hours and an hour for one of 60 minutes. A service of any other length counts as one piece, at the price of the whole. A unit you choose afterwards stays. When your business does not offer the unit, the line counts pieces and says so.
+- The service brings the unit its price is for: the unit it is sold in, else the session for a service with a length, whatever the length, at the price of the whole, and the piece for one without. A unit you choose afterwards stays. When your business does not offer the unit, the line counts pieces and says so.
 - **New service**, at the end of the list, makes a service from the line, for whoever may manage the services. You come back to the line with the new service chosen, and what you had typed stays.
 - Everything the service filled in can still be changed on the line. What stays on the line is what you agreed with the customer.
 - Changing or retiring the service in the catalogue afterwards never changes a quote, a draft or an invoice already written. A retired service stays shown on the line that holds it and is no longer offered for a new line.
@@ -10744,7 +10744,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 **Record a payment.** The customer pays at the counter or the money is on your account: tap **Payment received** on the invoice. The **Amount** is what is still due, the **Day** is today; change either when it differs, but the day is never later than today. The payment counts on that day, also in the VAT return, as long as the month is open and its return is not filed; otherwise it counts from today. It never counts before the day of the invoice. Choose **How it was paid**: **Cash**, **Card**, **Bank transfer**, **Cheque** or another way; the way agreed on the invoice, or the one used last, is already chosen. **Add a note** if you need one, then tap **Save**. The invoice of an order is paid in the same way, on its own page.
 
-**A part of it, or more than is due.** Before you save, the form says what the amount leads to: **The invoice is paid**, how much stays due, or how much stays as a credit of the customer. After a part, **Payment received** stays on the page for the rest. A credit pays another invoice once you match it.
+**A part of it, or more than is due.** Before you save, the form says what the amount leads to: **This invoice will be paid in full**, how much stays due, or how much stays as a credit of the customer. After a part, **Payment received** stays on the page for the rest. A credit pays another invoice once you match it.
 
 **When the payment waits.** Without a validation rule for payments, a payment you record for a customer counts at once. With one, it can wait: the page then says **Waiting for the customer to confirm**, or **Waits for a second approval** when the customer has no login. The second person finds it under **Waiting for your confirmation**, see [Accept or decline a request](#accept-or-decline-a-request). A payment on your own invoice waits for somebody else, who taps **Confirm payment** or **Not received** on the invoice; if you are an owner and the rule says **The owner may validate their own** and asks one person only, or nobody else can decide, it counts at once. While a payment waits, no other one can be recorded on that invoice.
 

@@ -1192,7 +1192,7 @@ Die Kategorien, unter denen die Leistungen auf der Leistungsseite und auf der ö
 **Gut zu wissen**
 
 - Eine Leistung behält ihre Kategorie: Umbenennen ändert den Namen an allen Leistungen, die sie tragen, und Stilllegen lässt sie an ihnen.
-- Im Blatt einer bereits geführten Leistung ist **Verkaufseinheit** die Einheit, in der eine Zeile sie verkauft. Leer folgt sie der Gruppe der Leistung; die leere Auswahl gibt sie an die Gruppe zurück.
+- Im Blatt einer Leistung, auch einer neuen, ist **Verkaufseinheit** die Einheit, in der eine Zeile sie verkauft, und die Liste der Leistungen zeigt sie. Leer folgt sie der Gruppe der Leistung; die leere Auswahl gibt sie an die Gruppe zurück.
 - Zwei aktive Kategorien können nicht denselben Namen tragen. Eine Kategorie wird nie gelöscht, nur stillgelegt.
 - Das Blatt einer Leistung bietet nur die Kategorien dieser Liste an.
 
@@ -1801,7 +1801,7 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 
 1. Öffnen Sie die Rechnung und wählen Sie **Mehr** → **Korrekturen** → **Gutschrift ausstellen**.
 2. Geben Sie Position für Position an, wie viel gutgeschrieben wird. Jede Position nennt, wie viel noch gutgeschrieben werden kann; **Alles Verbleibende gutschreiben** füllt alle aus.
-3. Wählen Sie den **Grund**: **Beschädigt**, **Falscher Artikel**, **Preis nachträglich vereinbart** oder **Anderer Grund**, um ihn in eigenen Worten zu schreiben.
+3. Wählen Sie den **Grund**: **Beschädigt** oder **Falscher Artikel** für Waren, **Leistung nicht erbracht** oder **Leistung nicht wie vereinbart** für Leistungen, **Preis nachträglich vereinbart** oder **Anderer Grund**, um ihn in eigenen Worten zu schreiben. Die Liste bietet die Gründe an, die zum Verkauften passen.
 4. Enthält die Rechnung Waren, wählen Sie unter **Wohin geht die Ware?**: **Zurück an ihren Lagerort**, **Anderer Lagerort** oder **Der Kunde behält sie**.
 5. Tippen Sie auf **Beträge prüfen** und lesen Sie **Netto**, **MwSt.** und **Gesamt**. Darunter steht **Danach noch zu zahlen** oder **Zurückzuzahlen**. **Angaben ändern** führt zurück, und Ihre Eingaben bleiben erhalten.
 6. Wählen Sie **Gutschrift ausstellen**. Sie erhält ihre Nummer aus der Gutschriftenserie und erscheint in der Rechnungsliste.
@@ -2338,7 +2338,7 @@ Auf einem Angebot und auf einer Rechnung ohne Monat kann jede Zeile aus Ihrem Le
 
 **Gut zu wissen**
 
-- Die Leistung bringt die Einheit mit, für die ihr Preis gilt: die Einheit, in der sie verkauft wird, sonst einen Tag bei einer Leistung von 8 Stunden und eine Stunde bei einer von 60 Minuten. Eine Leistung jeder anderen Dauer zählt als ein Stück, zum Preis des Ganzen. Eine Einheit, die Sie danach wählen, bleibt. Bietet Ihr Betrieb die Einheit nicht an, zählt die Zeile Stück und sagt es.
+- Die Leistung bringt die Einheit mit, für die ihr Preis gilt: die Einheit, in der sie verkauft wird, sonst bei einer Leistung mit Dauer, gleich welcher, den **Termin**, zum Preis des Ganzen, und bei einer ohne Dauer das Stück. Eine Einheit, die Sie danach wählen, bleibt. Bietet Ihr Betrieb die Einheit nicht an, zählt die Zeile Stück und sagt es.
 - **Neue Leistung** am Ende der Liste legt eine Leistung aus der Zeile heraus an, für alle, die die Leistungen verwalten dürfen. Sie kommen zur Zeile zurück, die neue Leistung ist gewählt, und was Sie getippt hatten, bleibt.
 - Alles, was die Leistung eingetragen hat, bleibt in der Zeile änderbar. In der Zeile steht, was Sie mit dem Kunden vereinbart haben.
 - Eine spätere Änderung oder Stilllegung der Leistung im Katalog ändert kein bereits geschriebenes Angebot, keinen Entwurf und keine Rechnung. Eine stillgelegte Leistung bleibt in der Zeile sichtbar, die sie enthält, und wird für neue Zeilen nicht mehr angeboten.

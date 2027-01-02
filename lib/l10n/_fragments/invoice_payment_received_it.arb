@@ -7,6 +7,7 @@
   "invoicePaymentWay": "Modalità di pagamento",
   "invoicePaymentNote": "Nota (facoltativa)",
   "invoicePaymentPaysAll": "La fattura è pagata",
+  "invoicePaymentWillPayAll": "Questa fattura sarà pagata per intero",
   "invoicePaymentLeaves": "Restano da pagare {amount}",
   "invoicePaymentCredit": "{amount} resta come credito del cliente",
   "invoicePaymentRecorded": "Pagamento registrato",

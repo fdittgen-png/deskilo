@@ -115,6 +115,8 @@
   "@measureReasonInUse": {
     "description": "#4442 refusal: a unit in use keeps its factor"
   },
+  "measureReasonArchiveInUse": "Questa unità è in uso, quindi non può essere archiviata. Assegni prima un’altra unità a ciò che si vende, si acquista o si conserva con essa.",
+  "measureReasonFactorMissing": "Indichi a quanto equivale un’unità.",
   "measureReasonFixed": "Questa unità è fissa e non può essere modificata né rimossa.",
   "@measureReasonFixed": {
     "description": "#4442 refusal: a fixed unit"

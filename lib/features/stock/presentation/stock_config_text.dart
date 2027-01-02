@@ -31,6 +31,9 @@ enum StockSubject {
 
   /// A unit of measure of the business.
   measureUnit,
+
+  /// A unit of measure of the business that is archived.
+  archivedUnit,
 }
 
 /// The sentence of [reason] under its field. [notDone] says what did not happen, for a reason this build does not know;
@@ -39,6 +42,7 @@ String stockRefusalText(AppLocalizations l10n, StockRefusal reason, {StockSubjec
     switch ((subject, reason)) {
       (StockSubject.group, StockRefusal.nameDuplicate) => l10n.stockReasonGroupNameDuplicate,
       (StockSubject.measureUnit, StockRefusal.unitInUse) => l10n.measureReasonInUse,
+      (StockSubject.archivedUnit, StockRefusal.unitInUse) => l10n.measureReasonArchiveInUse,
       (_, StockRefusal.notChanged || StockRefusal.seenMissing || StockRefusal.unknown || StockRefusal.other) when notDone != null => causeUnknown(l10n, notDone),
       _ => _reasonText(l10n, reason),
     };

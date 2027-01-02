@@ -113,7 +113,7 @@ void main() {
 
   testWidgets('whole: the form proposes what is due, today, and Save pays the invoice', (tester) async {
     await open(tester);
-    expect(_outcome(tester), 'The invoice is paid');
+    expect(_outcome(tester), 'This invoice will be paid in full');
     await _tap(tester, 'invoice-payment-way-cheque');
     await save(tester);
     final sent = commands.sent.single;
@@ -133,7 +133,7 @@ void main() {
     await save(tester);
     expect(find.text('Payment recorded · €60.00 stays due'), findsOneWidget);
     await _tap(tester, 'invoice-page-receive');
-    expect(_outcome(tester), 'The invoice is paid');
+    expect(_outcome(tester), 'This invoice will be paid in full');
     expect(find.descendant(of: _k('invoice-payment-amount'), matching: find.text('60.00')), findsOneWidget);
   });
 
