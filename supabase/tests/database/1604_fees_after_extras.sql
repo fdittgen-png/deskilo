@@ -5,7 +5,7 @@
 -- Worked out by hand: a plan of 100 % costs 100.00 and one of 50 % costs 50.00. Person 2 (100 %) has 74.70 of extras. Person 3
 -- (50 %) has 87.50 of an approved expense. The owner (no plan) has 87.50 of their own. 100.00 + 50.00 = 150.00 of fees.
 begin;
-select plan(36);
+select plan(42);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005943' || lpad(n::text, 4, '0'))::uuid;
 $$;
@@ -25,7 +25,7 @@ begin
 end $f$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-       'fees-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 5) n;
+       'fees-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, street, city, postal_code,
                                vat_regime, legal_id, vat_regime_confirmed_at, billing_rules, feature_flags, vat_id)
 values (pg_temp.u(101), 'Atelier', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '1 Synthetic Street', 'Capital', '1000',
@@ -40,11 +40,11 @@ insert into public.fee_bands (workspace_id, from_pct, to_pct, fee_cents, overage
 values (pg_temp.u(101), 0, 50, 5000, 1000), (pg_temp.u(101), 50, 100, 10000, 1000);
 update public.profiles set display_name = 'Person ' || right(id::text, 1), first_name = 'Synthetic', last_name = 'Person ' || right(id::text, 1),
        country_code = 'FR', street = '2 Synthetic Street', city = 'Capital', postal_code = '1000', legal_id = 'REG-C'
- where id in (select pg_temp.u(n) from generate_series(1, 5) n);
+ where id in (select pg_temp.u(n) from generate_series(1, 6) n);
 delete from public.members where workspace_id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, subscription_pct, overage_policy, joined_at, customer_capacity)
 select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', pct, 'blocked', '2020-01-01', 'business'
-  from (values (1, 0), (2, 100), (3, 50), (4, 100), (5, 0)) as s(n, pct);
+  from (values (1, 0), (2, 100), (3, 50), (4, 100), (5, 0), (6, 50)) as s(n, pct);
 create function pg_temp.first(p_months int) returns date language sql as $f$
   select (date_trunc('month', public.workspace_today(pg_temp.u(101))) + make_interval(months => p_months))::date $f$;
 create function pg_temp.month() returns text language sql as $f$ select to_char(pg_temp.first(-1), 'YYYY-MM') $f$;
@@ -52,6 +52,9 @@ insert into public.ledger_entries (workspace_id, member_id, kind, category, desc
 values (pg_temp.u(101), pg_temp.u(202), 'charge', 'service', 'Day pass', 7470, pg_temp.month(), 20),
        (pg_temp.u(101), pg_temp.u(203), 'credit', 'expense', 'Train ticket', 8750, pg_temp.month(), 0),
        (pg_temp.u(101), pg_temp.u(201), 'credit', 'expense', 'Train ticket', 8750, pg_temp.month(), 0);
+-- a transfer that came before any invoice of its month
+insert into public.ledger_entries (workspace_id, member_id, kind, category, description, amount_cents, period, vat_percent, created_at)
+values (pg_temp.u(101), pg_temp.u(206), 'credit', 'payment', 'Transfer', 20000, pg_temp.month(), 0, now() - interval '1 hour');
 
 create function pg_temp.issue(p_by int, p_member int, p_kind text, p_replaces uuid default null) returns text language sql as $f$
   select pg_temp.run_as(p_by, format('select public.create_invoice(%L, %L, %L, %L, false, %L)', pg_temp.u(101), pg_temp.u(p_member), pg_temp.month(), p_replaces, p_kind)) $f$;
@@ -125,6 +128,27 @@ select is((select issuer_member_id from public.invoices where member_id = pg_tem
 select is((select string_agg(public.invoice_issued_by(pg_temp.u(101), m, c.id, 'Atelier'), ', ' order by m.id, c.id) from public.members m, public.members c
             where m.id in (pg_temp.u(201), pg_temp.u(202)) and c.id in (pg_temp.u(202), pg_temp.u(203))),
   'Person 1, Person 1, Atelier, Atelier', 'a person is named only where they may issue and are not the customer');
+
+-- ── a credit larger than the fee ──
+-- Worked out by hand: a payment of 200.00 and a fee of 50.00 leave 150.00 to the customer, an expense of 87.50 and a fee of 50.00
+-- leave 37.50. The account takes a payment made before an invoice of its month as used up by that invoice, whatever its amount, and
+-- it does not count an expense. What is left over comes back through the credit note of the month alone: an invoice of the fee
+-- without it would use up the whole 200.00 or the whole 87.50, and the customer would owe 50.00.
+create function pg_temp.net(p_member int) returns text language sql as $f$
+  select pg_temp.run_as(1, format('select public.member_account(%L) ->> ''net_position_cents''', pg_temp.u(p_member))) $f$;
+do $$ begin
+  perform pg_temp.try(203, 'subscription');
+  perform pg_temp.try(206, 'subscription');
+  -- the business had started before the month, so its night run invoices the use of the month
+  update public.billing_runs set started_on = pg_temp.first(-3) where workspace_id = pg_temp.u(101);
+end $$;
+select is(public.billing_business_run(pg_temp.u(101)), 2, 'the whole night run issues the two credit notes');
+select is(pg_temp.net(206), '15000', 'of 200.00 paid and a fee of 50.00 the customer keeps 150.00');
+select is(pg_temp.net(203), '3750', 'of an expense of 87.50 and a fee of 50.00 they keep 37.50');
+select is(pg_temp.standing(206) || ', ' || pg_temp.standing(203), 'subscription 5000 Person 1, usage -20000 Person 1, subscription 5000 Person 1, usage -8750 Person 1',
+  'each fee stands beside its credit note');
+select is(public.billing_business_run(pg_temp.u(101)), 0, 'a second night invoices nothing');
+select is(pg_temp.net(206) || ' ' || pg_temp.net(203), '15000 3750', 'and changes neither account');
 
 -- ── who closed a period ──
 select is(pg_temp.run_as(1, format('select public.close_book_period_v1(%L, %L, %L) ->> ''closed_by''', pg_temp.u(101), pg_temp.first(-3), pg_temp.first(-2) - 1)),
