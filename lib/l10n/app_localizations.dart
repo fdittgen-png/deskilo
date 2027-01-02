@@ -63736,6 +63736,12 @@ abstract class AppLocalizations {
   /// **'Members & plans'**
   String get membersTitle;
 
+  /// Name of the field a message of a conversation is written in, shown in it while it is empty and read by a screen reader
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get messageFieldLabel;
+
   /// workspace groups: rename, description, admins, info
   ///
   /// In en, this message translates to:

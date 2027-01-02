@@ -21502,6 +21502,7 @@
   "membersTabPlan": "Piano",
   "membersTabProfile": "Profilo",
   "membersTitle": "Membri e piani",
+  "messageFieldLabel": "Scrivere un messaggio",
   "messageInfo": "Info messaggio",
   "@messageInfo": {
     "description": "workspace groups: rename, description, admins, info"
