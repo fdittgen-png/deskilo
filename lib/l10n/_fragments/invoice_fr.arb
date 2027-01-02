@@ -136,6 +136,7 @@
   },
   "eventTypeInvoicePayment": "Paiement de facture",
   "eventInvoicePaid": "Facture {number} payée — {amount}",
+  "eventInvoicePartPaid": "Paiement partiel de {amount} pour la facture {number}, reste {left} à payer",
   "@eventInvoicePaid": {
     "placeholders": {
       "number": {
@@ -157,7 +158,7 @@
       }
     }
   },
-  "invoiceMatchCreditNote": "Créer un avoir pour l'excédent",
+  "invoiceMatchCreditNote": "Garder l'excédent en crédit sur le compte du client",
   "invoiceMatchForce": "Accepter quand même (justifier)",
   "invoiceMatchUnder": "Le client a payé {missing} de moins — accepter exige une note.",
   "@invoiceMatchUnder": {
@@ -823,7 +824,7 @@
       }
     }
   },
-  "journeyIssuerMatches": "Un paiement de {amount} est enregistré — rapprochez-le de cette facture",
+  "journeyIssuerMatches": "{amount} de ses paiements ne sont affectés à aucune facture — rapprochez-les de cette facture",
   "@journeyIssuerMatches": {
     "placeholders": {
       "amount": {
@@ -893,7 +894,7 @@
       }
     }
   },
-  "journeyMemberRegistered": "Votre paiement de {amount} est enregistré — l'espace le rapproche de cette facture",
+  "journeyMemberRegistered": "{amount} de vos paiements ne sont encore affectés à aucune facture — l'espace les rapproche de cette facture",
   "@journeyMemberRegistered": {
     "placeholders": {
       "amount": {

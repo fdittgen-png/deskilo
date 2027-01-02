@@ -136,6 +136,7 @@
   },
   "eventTypeInvoicePayment": "Rechnungszahlung",
   "eventInvoicePaid": "Rechnung {number} bezahlt — {amount}",
+  "eventInvoicePartPaid": "Teilzahlung von {amount} für Rechnung {number}, es bleiben {left} zu zahlen",
   "@eventInvoicePaid": {
     "placeholders": {
       "number": {
@@ -157,7 +158,7 @@
       }
     }
   },
-  "invoiceMatchCreditNote": "Gutschrift über den Überschuss erstellen",
+  "invoiceMatchCreditNote": "Den Überschuss als Guthaben auf dem Kundenkonto behalten",
   "invoiceMatchForce": "Trotzdem akzeptieren (mit Begründung)",
   "invoiceMatchUnder": "Der Kunde hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
   "@invoiceMatchUnder": {
@@ -823,7 +824,7 @@
       }
     }
   },
-  "journeyIssuerMatches": "Eine Zahlung von {amount} ist verbucht — ordnen Sie sie dieser Rechnung zu",
+  "journeyIssuerMatches": "{amount} aus seinen Zahlungen sind keiner Rechnung zugeordnet — ordnen Sie sie dieser Rechnung zu",
   "@journeyIssuerMatches": {
     "placeholders": {
       "amount": {
@@ -893,7 +894,7 @@
       }
     }
   },
-  "journeyMemberRegistered": "Ihre Zahlung von {amount} ist verbucht — der Space ordnet sie dieser Rechnung zu",
+  "journeyMemberRegistered": "{amount} aus Ihren Zahlungen sind noch keiner Rechnung zugeordnet — der Space ordnet sie dieser Rechnung zu",
   "@journeyMemberRegistered": {
     "placeholders": {
       "amount": {

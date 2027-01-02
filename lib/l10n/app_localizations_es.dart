@@ -5520,6 +5520,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bankReviewRestNewCredit =>
+      'Usar todo el pago y anotar el exceso como un saldo a favor aparte del cliente';
+
+  @override
   String bankReviewRestOpen(String amount) {
     return 'El resto queda pendiente: $amount';
   }
@@ -21950,6 +21954,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventInvoicePartPaid(String amount, String number, String left) {
+    return 'Pago parcial de $amount de la factura $number, quedan $left por pagar';
+  }
+
+  @override
   String eventInvoiceReminderLine(String number, int level, String amount) {
     return 'Recordatorio $level: factura $number — $amount pendientes';
   }
@@ -33002,7 +33011,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditNote =>
-      'Crear una nota de crédito por el exceso';
+      'Conservar el exceso como saldo a favor en la cuenta del cliente';
 
   @override
   String get invoiceMatchForce => 'Aceptar de todos modos (justificar)';
@@ -33636,8 +33645,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicePagePaidInFull => 'Pagada por completo';
 
   @override
-  String invoicePagePartSettled(String settled, String open) {
-    return '$settled ya liquidados, $open aún pendientes';
+  String invoicePagePartCredited(String credited, String open) {
+    return '$credited abonados, $open aún pendientes';
+  }
+
+  @override
+  String invoicePagePartPaid(String paid, String open) {
+    return '$paid pagados, $open aún pendientes';
+  }
+
+  @override
+  String invoicePagePartPaidAndCredited(
+    String paid,
+    String credited,
+    String open,
+  ) {
+    return '$paid pagados, $credited abonados, $open aún pendientes';
   }
 
   @override
@@ -34297,6 +34320,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicingActionRemind => 'Recordar';
 
   @override
+  String get invoicingAllPaid => 'Todas las facturas están pagadas.';
+
+  @override
   String invoicingAwaitingVerification(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -34534,6 +34560,9 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingShowPaid => 'Ver las facturas pagadas';
 
   @override
   String get invoicingSourceCredits => 'Saldos a favor de los clientes';
@@ -35393,7 +35422,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String journeyIssuerMatches(String amount) {
-    return 'Hay un pago de $amount registrado — concílielo con esta factura';
+    return '$amount de sus pagos no están asignados a ninguna factura — concílielos con esta factura';
   }
 
   @override
@@ -35478,7 +35507,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String journeyMemberRegistered(String amount) {
-    return 'Su pago de $amount está registrado — el espacio lo concilia con esta factura';
+    return '$amount de sus pagos aún no están asignados a ninguna factura — el espacio los concilia con esta factura';
   }
 
   @override

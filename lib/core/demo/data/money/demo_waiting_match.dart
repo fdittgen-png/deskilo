@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
+import 'demo_payment_apply.dart' show demoStillDue;
 import 'demo_payment_day.dart';
 
 /// The payments matched to invoice [invoiceId]: its one match, and a row for each payment where rows are kept.
@@ -77,7 +78,10 @@ String? demoAskForMatch(DemoMoney m, Invoice invoice, int paidCents, MatchResolu
       subjectMemberId: invoice.memberId,
       payload: {
         'invoice_id': invoice.id,
+        'number': invoice.number,
+        'due_cents': demoStillDue(m, invoice),
         'paid_cents': paidCents,
+        'amount_cents': paidCents,
         'resolution': resolution.wire,
         // beside a payment that stands already it is a further part, as the server says it
         'additional': m.invoiceMatchesStore.containsKey(invoice.id),

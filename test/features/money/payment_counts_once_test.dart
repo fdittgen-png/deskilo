@@ -134,7 +134,7 @@ class _NoMoves implements CreditMoveRepository {
 
 /// The accounts with the answer of the ledger handed in.
 class _Ledger extends DemoMemberAccountQueries {
-  _Ledger(DemoMoney money, this._answer) : super(money);
+  _Ledger(super._m, this._answer);
   final Future<List<LedgerEntry>> _answer;
 
   @override

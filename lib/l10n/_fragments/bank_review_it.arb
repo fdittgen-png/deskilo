@@ -79,6 +79,7 @@
     }
   },
   "bankReviewRestCredit": "{amount} restano come credito del cliente",
+  "bankReviewRestNewCredit": "Usare tutto il pagamento e registrare l'eccedenza come un credito separato del cliente",
   "@bankReviewRestCredit": {
     "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
     "placeholders": {

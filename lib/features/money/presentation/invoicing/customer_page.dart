@@ -8,6 +8,8 @@
 // bottom bar. Everything comes in as data, and nothing here is decided by a
 // window width: the same page is a screen on a phone and, later, a panel beside
 // the list.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -290,8 +292,8 @@ class CustomerPage extends StatelessWidget {
   /// Where each open document of [c] stands: money on its way (the invoice
   /// is declared or to match, or its match waits for a second approval) is
   /// to confirm whatever the due date; the rest is late from the day after
-  /// its due day, or not yet due. A credit note is not owed by the customer, nor is what
-  /// credit notes cover of an invoice: no bucket.
+  /// its due day, or not yet due. A credit note is not owed by the customer, nor is what credit notes cover of an
+  /// invoice: no bucket holds it, so the buckets add up to what the customer owes.
   Map<OwedBucket, ({int count, int minor})> _bucketsOf(
     StatementCurrency c,
     List<Receivable> mine,
@@ -300,16 +302,19 @@ class CustomerPage extends StatelessWidget {
     final buckets = <OwedBucket, ({int count, int minor})>{};
     for (final line in c.lines) {
       if (line.state == StatementLineState.creditNote || line.credited) continue;
-      final due = line.dueOn;
+      final invoice = byId[line.invoiceId];
+      // The statement keeps the credit note on a line of its own beside the invoice it corrects.
+      final due = (invoice?.creditedMinor ?? 0) > 0 ? math.min(invoice!.openMinor, line.stillDueCents) : line.stillDueCents;
+      if (due <= 0) continue;
+      final dueOn = line.dueOn;
       final bucket =
-          line.state == StatementLineState.awaitingApproval ||
-              (byId[line.invoiceId]?.paymentPending ?? false)
+          line.state == StatementLineState.awaitingApproval || (invoice?.paymentPending ?? false)
           ? OwedBucket.toConfirm
-          : due != null && isOverdueOn(due, today)
+          : dueOn != null && isOverdueOn(dueOn, today)
           ? OwedBucket.overdue
           : OwedBucket.notYetDue;
       final b = buckets[bucket] ?? (count: 0, minor: 0);
-      buckets[bucket] = (count: b.count + 1, minor: b.minor + line.stillDueCents);
+      buckets[bucket] = (count: b.count + 1, minor: b.minor + due);
     }
     return buckets;
   }

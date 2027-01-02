@@ -232,6 +232,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
                   _view == InvoicingView.customers &&
                   !filter.documentsOnly,
               onView: (v) => setState(() => _view = v),
+              onShowPaid: () => _choose(InvoicingFilter.paid),
             );
           }
           return CustomScrollView(

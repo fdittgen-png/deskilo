@@ -22,6 +22,7 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/view_toggle.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
+import 'invoicing_all_paid.dart';
 import 'invoicing_customers_table.dart';
 import 'invoicing_home.dart';
 import 'invoicing_home_parts.dart';
@@ -282,6 +283,7 @@ class InvoicingDeskHome extends StatelessWidget {
     required this.filter,
     required this.cards,
     required this.onView,
+    required this.onShowPaid,
     this.todo,
     this.onClearTodo,
     this.onShown,
@@ -294,6 +296,9 @@ class InvoicingDeskHome extends StatelessWidget {
 
   /// Switches between the customers and the invoices.
   final ValueChanged<InvoicingView> onView;
+
+  /// Opens the list of the paid invoices.
+  final VoidCallback onShowPaid;
 
   final InvoicingHomeData data;
   final InvoicingHomeActions actions;
@@ -424,6 +429,9 @@ class InvoicingDeskHome extends StatelessWidget {
     chip: kind == null ? filter : null,
     remindersKnown: data.creditsKnown,
     counted: data.listRead,
+    whenEmpty: kind == null && everyInvoicePaid(data.receivables, read: data.listRead)
+        ? InvoicingAllPaid(onShowPaid: onShowPaid)
+        : null,
     onOpenCustomer: actions.onOpenCustomer,
     onCustomerAction: actions.onCustomerAction,
   );

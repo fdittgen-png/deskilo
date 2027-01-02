@@ -391,6 +391,21 @@
       }
     }
   },
+  "eventInvoicePartPaid": "Part payment of {amount} for invoice {number}, {left} left to pay",
+  "@eventInvoicePartPaid": {
+    "description": "Activity line for a payment that covers only a part of an invoice: the amount paid, the number of the invoice and what is left to pay. Amounts arrive formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "invoiceMatchAction": "Mark as paid",
   "@invoiceMatchAction": {
     "description": "Open card button + match dialog title/confirm (0067)"
@@ -412,9 +427,9 @@
       }
     }
   },
-  "invoiceMatchCreditNote": "Create a credit note for the excess",
+  "invoiceMatchCreditNote": "Keep the excess as credit on the customer's account",
   "@invoiceMatchCreditNote": {
-    "description": "Overpayment resolution: credit note"
+    "description": "Overpayment resolution: what was paid too much stays as credit of the customer. It is no credit note."
   },
   "invoiceMatchForce": "Accept anyway (note why)",
   "@invoiceMatchForce": {
@@ -1680,7 +1695,7 @@
       }
     }
   },
-  "journeyIssuerMatches": "A payment of {amount} is registered — match it to this invoice",
+  "journeyIssuerMatches": "{amount} from their payments is not assigned to any invoice — match it to this invoice",
   "@journeyIssuerMatches": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {amount} (String).",
     "placeholders": {
@@ -1782,7 +1797,7 @@
       }
     }
   },
-  "journeyMemberRegistered": "Your payment of {amount} is registered — the workspace matches it to this invoice",
+  "journeyMemberRegistered": "{amount} from your payments is not assigned to any invoice yet — the workspace matches it to this invoice",
   "@journeyMemberRegistered": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {amount} (String).",
     "placeholders": {

@@ -15,6 +15,7 @@ import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 import 'event_booking_changed_line.dart';
 import 'event_credential_change_line.dart';
+import 'event_invoice_payment_line.dart';
 import 'event_join_line.dart';
 import 'event_pass_ending_line.dart';
 import 'event_person_name.dart';
@@ -135,10 +136,7 @@ String eventLine(
           event.payload['number'] as String? ?? '',
           amount,
         ),
-    (EventType.invoicePayment, _) => l10n.eventInvoicePaid(
-          event.payload['number'] as String? ?? '',
-          amount,
-        ),
+    (EventType.invoicePayment, _) => invoicePaymentLine(l10n, event, amount, currency),
     (EventType.invoiceReminder, _) => l10n.eventInvoiceReminderLine(
           event.payload['number'] as String? ?? '',
           (event.payload['level'] as num?)?.toInt() ?? 1,

@@ -25,6 +25,7 @@ import '../../../../core/ui/view_toggle.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
+import 'invoicing_all_paid.dart';
 import 'invoicing_customers_table.dart';
 import 'invoicing_words.dart';
 
@@ -206,7 +207,9 @@ class InvoicingList extends StatelessWidget {
               bottom: AppSpacing.xl,
             ),
             sliver: SliverToBoxAdapter(
-              child: shown.isEmpty
+              child: shown.isEmpty && _allPaid(value.text)
+                  ? KitCard(child: InvoicingAllPaid(onShowPaid: () => onFilter(InvoicingFilter.paid)))
+                  : shown.isEmpty
                   ? KitCard(
                       child: QuietLine(
                         _nothing(context.l10n, value.text.trim().toLowerCase()),
@@ -224,6 +227,12 @@ class InvoicingList extends StatelessWidget {
     },
   );
 
+  /// Whether the list of the open invoices is empty because every invoice is paid: nothing was looked for in it with
+  /// [text], and no "To do" entry narrows it.
+  bool _allPaid(String text) =>
+      text.trim().isEmpty && todo == null && !filter.documentsOnly && everyInvoicePaid(receivables, read: counted);
+
+  /// What an empty list says, for the search [q] or the filter chosen.
   String _nothing(AppLocalizations l, String q) {
     if (q.isNotEmpty) return l.invoicingNothingMatches(query.text.trim());
     return switch (filter) {

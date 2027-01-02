@@ -87,6 +87,10 @@
       }
     }
   },
+  "bankReviewRestNewCredit": "Use the whole payment and write the excess as a separate credit of the customer",
+  "@bankReviewRestNewCredit": {
+    "description": "Review of a bank movement, when more was paid than the invoice asks: the whole payment goes to the invoice and the excess becomes a credit entry of its own. The other choice leaves the excess on the payment."
+  },
   "bankReviewAdd": "Add another invoice",
   "@bankReviewAdd": {
     "description": "Adds an invoice to the payment."

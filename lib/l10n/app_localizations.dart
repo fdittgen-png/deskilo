@@ -7820,6 +7820,12 @@ abstract class AppLocalizations {
   /// **'{amount} stays as credit of the customer'**
   String bankReviewRestCredit(String amount);
 
+  /// Review of a bank movement, when more was paid than the invoice asks: the whole payment goes to the invoice and the excess becomes a credit entry of its own. The other choice leaves the excess on the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the whole payment and write the excess as a separate credit of the customer'**
+  String get bankReviewRestNewCredit;
+
   /// What the invoice still owes after this payment. Every amount arrives formatted.
   ///
   /// In en, this message translates to:
@@ -32502,6 +32508,12 @@ abstract class AppLocalizations {
   /// **'Invoice {number} paid — {amount}'**
   String eventInvoicePaid(String number, String amount);
 
+  /// Activity line for a payment that covers only a part of an invoice: the amount paid, the number of the invoice and what is left to pay. Amounts arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Part payment of {amount} for invoice {number}, {left} left to pay'**
+  String eventInvoicePartPaid(String amount, String number, String left);
+
   /// Shown as a text in event lines (events). Placeholders: {number} (String), {level} (int), {amount} (String). The number is not a count: it is a reminder level, a position in the escalation. [not a count: level]
   ///
   /// In en, this message translates to:
@@ -49154,10 +49166,10 @@ abstract class AppLocalizations {
   /// **'This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.'**
   String get invoiceMatchCreditMoved;
 
-  /// Overpayment resolution: credit note
+  /// Overpayment resolution: what was paid too much stays as credit of the customer. It is no credit note.
   ///
   /// In en, this message translates to:
-  /// **'Create a credit note for the excess'**
+  /// **'Keep the excess as credit on the customer\'s account'**
   String get invoiceMatchCreditNote;
 
   /// Overpayment resolution: forced accept
@@ -50042,11 +50054,27 @@ abstract class AppLocalizations {
   /// **'Paid in full'**
   String get invoicePagePaidInFull;
 
-  /// #4737 under an invoice partly settled: settled and open arrive formatted in the invoice's currency
+  /// Under an open invoice of which a credit note took a part and nothing was paid: the amount credited and the amount still owed, formatted in the currency of the invoice.
   ///
   /// In en, this message translates to:
-  /// **'{settled} already settled, {open} still owed'**
-  String invoicePagePartSettled(String settled, String open);
+  /// **'{credited} credited, {open} still owed'**
+  String invoicePagePartCredited(String credited, String open);
+
+  /// Under an open invoice of which a part was paid: the amount paid and the amount still owed, formatted in the currency of the invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid, {open} still owed'**
+  String invoicePagePartPaid(String paid, String open);
+
+  /// Under an open invoice partly paid and partly credited: the two amounts apart and the amount still owed, formatted in the currency of the invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid, {credited} credited, {open} still owed'**
+  String invoicePagePartPaidAndCredited(
+    String paid,
+    String credited,
+    String open,
+  );
 
   /// #3587 R1-d the document card
   ///
@@ -51104,6 +51132,12 @@ abstract class AppLocalizations {
   /// **'Remind'**
   String get invoicingActionRemind;
 
+  /// The page Invoices, in the place of the open ones, when every invoice is paid. A button to the paid ones stands under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Every invoice is paid.'**
+  String get invoicingAllPaid;
+
   /// Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)
   ///
   /// In en, this message translates to:
@@ -51403,6 +51437,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Share {count} reminder} other{Share {count} reminders}}'**
   String invoicingShareRemindersSelected(int count);
+
+  /// Button under "Every invoice is paid.": opens the list of the paid invoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the paid invoices'**
+  String get invoicingShowPaid;
 
   /// #3587 a source name: what customers paid that no invoice has taken
   ///
@@ -52623,7 +52663,7 @@ abstract class AppLocalizations {
   /// Shown as a text in invoice journey view (money). Placeholders: {amount} (String).
   ///
   /// In en, this message translates to:
-  /// **'A payment of {amount} is registered — match it to this invoice'**
+  /// **'{amount} from their payments is not assigned to any invoice — match it to this invoice'**
   String journeyIssuerMatches(String amount);
 
   /// Shown as a text in invoice journey view (money). Placeholders: {name} (String), {amount} (String).
@@ -52713,7 +52753,7 @@ abstract class AppLocalizations {
   /// Shown as a text in invoice journey view (money). Placeholders: {amount} (String).
   ///
   /// In en, this message translates to:
-  /// **'Your payment of {amount} is registered — the workspace matches it to this invoice'**
+  /// **'{amount} from your payments is not assigned to any invoice yet — the workspace matches it to this invoice'**
   String journeyMemberRegistered(String amount);
 
   /// Shown as a text in invoice journey view (money).

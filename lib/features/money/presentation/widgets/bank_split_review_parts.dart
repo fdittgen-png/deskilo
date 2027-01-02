@@ -199,7 +199,7 @@ class BankRestChoice extends StatelessWidget {
           child: Column(
             children: [
               RadioRow<BankRest>(key: const ValueKey('bank-match-keep-credit'), value: BankRest.credit, title: credit),
-              RadioRow<BankRest>(key: const ValueKey('bank-match-credit-note'), value: BankRest.creditNote, title: Text(l10n.invoiceMatchCreditNote)),
+              RadioRow<BankRest>(key: const ValueKey('bank-match-credit-note'), value: BankRest.creditNote, title: Text(l10n.bankReviewRestNewCredit)),
               RadioRow<BankRest>(key: const ValueKey('bank-match-force'), value: BankRest.forced, title: Text(l10n.invoiceMatchForce)),
             ],
           ),

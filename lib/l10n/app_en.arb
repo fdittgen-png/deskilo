@@ -7335,6 +7335,10 @@
       }
     }
   },
+  "bankReviewRestNewCredit": "Use the whole payment and write the excess as a separate credit of the customer",
+  "@bankReviewRestNewCredit": {
+    "description": "Review of a bank movement, when more was paid than the invoice asks: the whole payment goes to the invoice and the excess becomes a credit entry of its own. The other choice leaves the excess on the payment."
+  },
   "bankReviewRestOpen": "The rest stays open: {amount}",
   "@bankReviewRestOpen": {
     "description": "What the invoice still owes after this payment. Every amount arrives formatted.",
@@ -29246,6 +29250,21 @@
       }
     }
   },
+  "eventInvoicePartPaid": "Part payment of {amount} for invoice {number}, {left} left to pay",
+  "@eventInvoicePartPaid": {
+    "description": "Activity line for a payment that covers only a part of an invoice: the amount paid, the number of the invoice and what is left to pay. Amounts arrive formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "eventInvoiceReminderLine": "Reminder {level}: invoice {number} — {amount} still due",
   "@eventInvoiceReminderLine": {
     "description": "Shown as a text in event lines (events). Placeholders: {number} (String), {level} (int), {amount} (String). The number is not a count: it is a reminder level, a position in the escalation. [not a count: level]",
@@ -43469,9 +43488,9 @@
   "@invoiceMatchCreditMoved": {
     "description": "#3349 - matching a payment that was moved to another member"
   },
-  "invoiceMatchCreditNote": "Create a credit note for the excess",
+  "invoiceMatchCreditNote": "Keep the excess as credit on the customer's account",
   "@invoiceMatchCreditNote": {
-    "description": "Overpayment resolution: credit note"
+    "description": "Overpayment resolution: what was paid too much stays as credit of the customer. It is no credit note."
   },
   "invoiceMatchForce": "Accept anyway (note why)",
   "@invoiceMatchForce": {
@@ -44224,11 +44243,38 @@
   "@invoicePagePaidInFull": {
     "description": "#3587 R1-d under the amount of a paid invoice"
   },
-  "invoicePagePartSettled": "{settled} already settled, {open} still owed",
-  "@invoicePagePartSettled": {
-    "description": "#4737 under an invoice partly settled: settled and open arrive formatted in the invoice's currency",
+  "invoicePagePartCredited": "{credited} credited, {open} still owed",
+  "@invoicePagePartCredited": {
+    "description": "Under an open invoice of which a credit note took a part and nothing was paid: the amount credited and the amount still owed, formatted in the currency of the invoice.",
     "placeholders": {
-      "settled": {
+      "credited": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePagePartPaid": "{paid} paid, {open} still owed",
+  "@invoicePagePartPaid": {
+    "description": "Under an open invoice of which a part was paid: the amount paid and the amount still owed, formatted in the currency of the invoice.",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePagePartPaidAndCredited": "{paid} paid, {credited} credited, {open} still owed",
+  "@invoicePagePartPaidAndCredited": {
+    "description": "Under an open invoice partly paid and partly credited: the two amounts apart and the amount still owed, formatted in the currency of the invoice.",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "credited": {
         "type": "String"
       },
       "open": {
@@ -45194,6 +45240,10 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAllPaid": "Every invoice is paid.",
+  "@invoicingAllPaid": {
+    "description": "The page Invoices, in the place of the open ones, when every invoice is paid. A button to the paid ones stands under it."
+  },
   "invoicingAwaitingVerification": "{count, plural, one{{count} invoice awaits verification: what it still owes is not in these amounts.} other{{count} invoices await verification: what they still owe is not in these amounts.}}",
   "@invoicingAwaitingVerification": {
     "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
@@ -45482,6 +45532,10 @@
         "type": "int"
       }
     }
+  },
+  "invoicingShowPaid": "Show the paid invoices",
+  "@invoicingShowPaid": {
+    "description": "Button under \"Every invoice is paid.\": opens the list of the paid invoices."
   },
   "invoicingSourceCredits": "Customer credits",
   "@invoicingSourceCredits": {
@@ -46599,7 +46653,7 @@
       }
     }
   },
-  "journeyIssuerMatches": "A payment of {amount} is registered — match it to this invoice",
+  "journeyIssuerMatches": "{amount} from their payments is not assigned to any invoice — match it to this invoice",
   "@journeyIssuerMatches": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {amount} (String).",
     "placeholders": {
@@ -46759,7 +46813,7 @@
       }
     }
   },
-  "journeyMemberRegistered": "Your payment of {amount} is registered — the workspace matches it to this invoice",
+  "journeyMemberRegistered": "{amount} from your payments is not assigned to any invoice yet — the workspace matches it to this invoice",
   "@journeyMemberRegistered": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {amount} (String).",
     "placeholders": {

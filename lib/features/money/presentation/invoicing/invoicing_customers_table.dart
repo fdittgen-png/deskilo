@@ -127,6 +127,7 @@ class InvoicingCustomersTable extends StatelessWidget {
     required this.chip,
     required this.remindersKnown,
     this.counted = true,
+    this.whenEmpty,
     required this.onOpenCustomer,
     required this.onCustomerAction,
   });
@@ -143,6 +144,9 @@ class InvoicingCustomersTable extends StatelessWidget {
 
   /// False while the list is not read completely: the customers are not counted.
   final bool counted;
+
+  /// What stands in the place of the table when no customer owes anything; null: "Nothing here."
+  final Widget? whenEmpty;
   final ValueChanged<String> onOpenCustomer;
   final void Function(String customerId, InvoiceAction action) onCustomerAction;
 
@@ -166,7 +170,7 @@ class InvoicingCustomersTable extends StatelessWidget {
       searchText: (c) =>
           '${c.customerName} ${[for (final r in c.invoices) r.number].join(' ')}',
       onOpen: (c) => onOpenCustomer(c.customerId),
-      empty: Center(child: Text(l.invoicingNothingHere)),
+      empty: whenEmpty ?? Center(child: Text(l.invoicingNothingHere)),
       chips: [
         for (final f in _chips)
           RecordChip(

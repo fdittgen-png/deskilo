@@ -295,7 +295,9 @@
   "invoicingTodoKeep": "Les conserver",
   "invoiceOriginalsCouldNotKeep": "{count, plural, one{L’original de {count} facture n’a pas pu être conservé. Ouvrez-la pour voir pourquoi.} other{Les originaux de {count} factures n’ont pas pu être conservés. Ouvrez-en une pour voir pourquoi.}}",
   "invoiceOriginalsKeeping": "{total, plural, one{Conservation de l’original : {done} sur {total}} other{Conservation des originaux : {done} sur {total}}}",
-  "invoicePagePartSettled": "{settled} déjà réglés, {open} restant dus",
+  "invoicePagePartPaid": "{paid} payés, {open} restant dus",
+  "invoicePagePartCredited": "{credited} déduits par avoir, {open} restant dus",
+  "invoicePagePartPaidAndCredited": "{paid} payés, {credited} déduits par avoir, {open} restant dus",
   "@invoicePagePartSettled": {
     "description": "#4737 under an invoice partly settled: settled and open arrive formatted in the invoice's currency",
     "placeholders": {

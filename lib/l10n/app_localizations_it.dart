@@ -5528,6 +5528,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bankReviewRestNewCredit =>
+      'Usare tutto il pagamento e registrare l\'eccedenza come un credito separato del cliente';
+
+  @override
   String bankReviewRestOpen(String amount) {
     return 'Il resto rimane da pagare: $amount';
   }
@@ -21988,6 +21992,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventInvoicePartPaid(String amount, String number, String left) {
+    return 'Pagamento parziale di $amount per la fattura $number, restano $left da pagare';
+  }
+
+  @override
   String eventInvoiceReminderLine(String number, int level, String amount) {
     return 'Sollecito $level: fattura $number — $amount ancora dovuti';
   }
@@ -33045,7 +33054,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditNote =>
-      'Crea una nota di credito per l\'eccedenza';
+      'Tenere l\'eccedenza come credito sul conto del cliente';
 
   @override
   String get invoiceMatchForce => 'Accetta comunque (motivare)';
@@ -33685,8 +33694,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicePagePaidInFull => 'Pagata per intero';
 
   @override
-  String invoicePagePartSettled(String settled, String open) {
-    return '$settled già saldati, $open ancora dovuti';
+  String invoicePagePartCredited(String credited, String open) {
+    return '$credited stornati con nota di credito, $open ancora dovuti';
+  }
+
+  @override
+  String invoicePagePartPaid(String paid, String open) {
+    return '$paid pagati, $open ancora dovuti';
+  }
+
+  @override
+  String invoicePagePartPaidAndCredited(
+    String paid,
+    String credited,
+    String open,
+  ) {
+    return '$paid pagati, $credited stornati con nota di credito, $open ancora dovuti';
   }
 
   @override
@@ -34348,6 +34371,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicingActionRemind => 'Sollecita';
 
   @override
+  String get invoicingAllPaid => 'Tutte le fatture sono pagate.';
+
+  @override
   String invoicingAwaitingVerification(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -34585,6 +34611,9 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingShowPaid => 'Mostra le fatture pagate';
 
   @override
   String get invoicingSourceCredits => 'Crediti dei clienti';
@@ -35446,7 +35475,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String journeyIssuerMatches(String amount) {
-    return 'Un pagamento di $amount è registrato — lo abbini a questa fattura';
+    return '$amount dei suoi pagamenti non sono assegnati a nessuna fattura — li abbini a questa fattura';
   }
 
   @override
@@ -35532,7 +35561,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String journeyMemberRegistered(String amount) {
-    return 'Il suo pagamento di $amount è registrato — lo spazio lo abbina a questa fattura';
+    return '$amount dei suoi pagamenti non sono ancora assegnati a nessuna fattura — lo spazio li abbina a questa fattura';
   }
 
   @override

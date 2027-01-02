@@ -2276,6 +2276,7 @@
       }
     }
   },
+  "bankReviewRestNewCredit": "Usar todo el pago y anotar el exceso como un saldo a favor aparte del cliente",
   "bankReviewRestOpen": "El resto queda pendiente: {amount}",
   "@bankReviewRestOpen": {
     "description": "What the invoice still owes after this payment. Every amount arrives formatted.",
@@ -10926,6 +10927,7 @@
       }
     }
   },
+  "eventInvoicePartPaid": "Pago parcial de {amount} de la factura {number}, quedan {left} por pagar",
   "eventInvoiceReminderLine": "Recordatorio {level}: factura {number} — {amount} pendientes",
   "eventInvoiceWriteoffLine": "{actor} pide anular el saldo de {number} — {amount}",
   "@eventInvoiceWriteoffLine": {
@@ -16274,7 +16276,7 @@
   },
   "invoiceMatchAction": "Marcar como pagada",
   "invoiceMatchCreditMoved": "Este pago se movió a otro cliente, así que no puede pagar esta factura. Recargue y elija otro.",
-  "invoiceMatchCreditNote": "Crear una nota de crédito por el exceso",
+  "invoiceMatchCreditNote": "Conservar el exceso como saldo a favor en la cuenta del cliente",
   "invoiceMatchForce": "Aceptar de todos modos (justificar)",
   "invoiceMatchNoPayments": "No hay pago registrado que conciliar — regístrelo o confírmelo primero.",
   "invoiceMatchNoteLabel": "Nota",
@@ -16711,7 +16713,9 @@
   "@invoicePagePaidInFull": {
     "description": "#3587 R1-d under the amount of a paid invoice"
   },
-  "invoicePagePartSettled": "{settled} ya liquidados, {open} aún pendientes",
+  "invoicePagePartCredited": "{credited} abonados, {open} aún pendientes",
+  "invoicePagePartPaid": "{paid} pagados, {open} aún pendientes",
+  "invoicePagePartPaidAndCredited": "{paid} pagados, {credited} abonados, {open} aún pendientes",
   "@invoicePagePartSettled": {
     "description": "#4737 under an invoice partly settled: settled and open arrive formatted in the invoice's currency",
     "placeholders": {
@@ -17159,6 +17163,7 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAllPaid": "Todas las facturas están pagadas.",
   "invoicingAwaitingVerification": "{count, plural, one{{count} factura pendiente de verificación: lo que queda por pagar no está incluido en estos importes.} other{{count} facturas pendientes de verificación: lo que queda por pagar no está incluido en estos importes.}}",
   "@invoicingAwaitingVerification": {
     "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
@@ -17399,6 +17404,7 @@
     "description": "#3587 search field hint"
   },
   "invoicingShareRemindersSelected": "{count, plural, one{Compartir {count} recordatorio} other{Compartir {count} recordatorios}}",
+  "invoicingShowPaid": "Ver las facturas pagadas",
   "invoicingSourceCredits": "Saldos a favor de los clientes",
   "@invoicingSourceCredits": {
     "description": "#3587 a source name: what customers paid that no invoice has taken"
@@ -17907,7 +17913,7 @@
       }
     }
   },
-  "journeyIssuerMatches": "Hay un pago de {amount} registrado — concílielo con esta factura",
+  "journeyIssuerMatches": "{amount} de sus pagos no están asignados a ninguna factura — concílielos con esta factura",
   "@journeyIssuerMatches": {
     "placeholders": {
       "amount": {
@@ -18033,7 +18039,7 @@
       }
     }
   },
-  "journeyMemberRegistered": "Su pago de {amount} está registrado — el espacio lo concilia con esta factura",
+  "journeyMemberRegistered": "{amount} de sus pagos aún no están asignados a ninguna factura — el espacio los concilia con esta factura",
   "@journeyMemberRegistered": {
     "placeholders": {
       "amount": {

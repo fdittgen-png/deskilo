@@ -79,6 +79,7 @@
     }
   },
   "bankReviewRestCredit": "{amount} bleiben als Guthaben des Kunden",
+  "bankReviewRestNewCredit": "Die ganze Zahlung verwenden und den Überschuss als eigenes Guthaben des Kunden eintragen",
   "@bankReviewRestCredit": {
     "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
     "placeholders": {

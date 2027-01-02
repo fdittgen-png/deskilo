@@ -90,7 +90,7 @@ void main() {
     expect(find.descendant(of: summary, matching: find.text('€113.28')), findsOneWidget);
     expect(find.descendant(of: summary, matching: find.text('open of €226.55 · due 8 May')), findsOneWidget);
     expect(
-      find.descendant(of: summary, matching: find.text('€113.27 already settled, €113.28 still owed')),
+      find.descendant(of: summary, matching: find.text('€113.27 paid, €113.28 still owed')),
       findsOneWidget,
       reason: 'her payment, said on the invoice (#4737)',
     );

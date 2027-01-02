@@ -133,6 +133,14 @@
   "@invoicingNothingHere": {
     "description": "#3587 empty filter"
   },
+  "invoicingAllPaid": "Every invoice is paid.",
+  "@invoicingAllPaid": {
+    "description": "The page Invoices, in the place of the open ones, when every invoice is paid. A button to the paid ones stands under it."
+  },
+  "invoicingShowPaid": "Show the paid invoices",
+  "@invoicingShowPaid": {
+    "description": "Button under \"Every invoice is paid.\": opens the list of the paid invoices."
+  },
   "invoicingNothingMatches": "Nothing matches “{query}”.",
   "@invoicingNothingMatches": {
     "description": "#3587 empty search",

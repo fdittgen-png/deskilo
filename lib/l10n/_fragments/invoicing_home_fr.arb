@@ -130,6 +130,8 @@
     "description": "#3587 empty filter"
   },
   "invoicingNothingHere": "Rien ici.",
+  "invoicingAllPaid": "Toutes les factures sont payées.",
+  "invoicingShowPaid": "Voir les factures payées",
   "@invoicingNothingHere": {
     "description": "#3587 empty filter"
   },

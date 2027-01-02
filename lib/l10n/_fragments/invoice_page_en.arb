@@ -390,11 +390,38 @@
       }
     }
   },
-  "invoicePagePartSettled": "{settled} already settled, {open} still owed",
-  "@invoicePagePartSettled": {
-    "description": "#4737 under an invoice partly settled: settled and open arrive formatted in the invoice's currency",
+  "invoicePagePartPaid": "{paid} paid, {open} still owed",
+  "@invoicePagePartPaid": {
+    "description": "Under an open invoice of which a part was paid: the amount paid and the amount still owed, formatted in the currency of the invoice.",
     "placeholders": {
-      "settled": {
+      "paid": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePagePartCredited": "{credited} credited, {open} still owed",
+  "@invoicePagePartCredited": {
+    "description": "Under an open invoice of which a credit note took a part and nothing was paid: the amount credited and the amount still owed, formatted in the currency of the invoice.",
+    "placeholders": {
+      "credited": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePagePartPaidAndCredited": "{paid} paid, {credited} credited, {open} still owed",
+  "@invoicePagePartPaidAndCredited": {
+    "description": "Under an open invoice partly paid and partly credited: the two amounts apart and the amount still owed, formatted in the currency of the invoice.",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "credited": {
         "type": "String"
       },
       "open": {

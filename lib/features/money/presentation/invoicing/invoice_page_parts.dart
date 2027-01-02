@@ -92,6 +92,19 @@ class InvoiceSummaryCard extends StatelessWidget {
           );
   }
 
+  /// What was paid of an open invoice and what a credit note took off it, each named for itself, with what is still
+  /// owed; null while nothing of it is settled.
+  String? _partSettled(AppLocalizations l, String Function(int minor) text) {
+    final r = receivable;
+    if (!r.isOutstanding || r.openMinor <= 0 || r.openMinor >= r.totalMinor) return null;
+    final open = text(r.openMinor);
+    return switch ((r.totalMinor - r.openMinor - r.creditedMinor, r.creditedMinor)) {
+      (final paid, 0) => l.invoicePagePartPaid(text(paid), open),
+      (<= 0, final credited) => l.invoicePagePartCredited(text(credited), open),
+      (final paid, final credited) => l.invoicePagePartPaidAndCredited(text(paid), text(credited), open),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -138,12 +151,8 @@ class InvoiceSummaryCard extends StatelessWidget {
                 under,
                 style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
               ),
-          // #4737 -- part of it already settled: what was, and what is still owed
-          if (r.isOutstanding && r.openMinor > 0 && r.openMinor < r.totalMinor)
-            Text(
-              l.invoicePagePartSettled(money.formatMinor(r.totalMinor - r.openMinor), money.formatMinor(r.openMinor)),
-              key: const ValueKey('invoice-page-part-settled'),
-            ),
+          if (_partSettled(l, money.formatMinor) case final settled?)
+            Text(settled, key: const ValueKey('invoice-page-part-settled')),
           if (termNote case final note?)
             Text(
               note,

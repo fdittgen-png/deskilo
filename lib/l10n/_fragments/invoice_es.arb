@@ -136,6 +136,7 @@
   },
   "eventTypeInvoicePayment": "Pago de factura",
   "eventInvoicePaid": "Factura {number} pagada — {amount}",
+  "eventInvoicePartPaid": "Pago parcial de {amount} de la factura {number}, quedan {left} por pagar",
   "@eventInvoicePaid": {
     "placeholders": {
       "number": {
@@ -157,7 +158,7 @@
       }
     }
   },
-  "invoiceMatchCreditNote": "Crear una nota de crédito por el exceso",
+  "invoiceMatchCreditNote": "Conservar el exceso como saldo a favor en la cuenta del cliente",
   "invoiceMatchForce": "Aceptar de todos modos (justificar)",
   "invoiceMatchUnder": "El cliente pagó {missing} de menos — aceptar requiere una nota.",
   "@invoiceMatchUnder": {
@@ -823,7 +824,7 @@
       }
     }
   },
-  "journeyIssuerMatches": "Hay un pago de {amount} registrado — concílielo con esta factura",
+  "journeyIssuerMatches": "{amount} de sus pagos no están asignados a ninguna factura — concílielos con esta factura",
   "@journeyIssuerMatches": {
     "placeholders": {
       "amount": {
@@ -893,7 +894,7 @@
       }
     }
   },
-  "journeyMemberRegistered": "Su pago de {amount} está registrado — el espacio lo concilia con esta factura",
+  "journeyMemberRegistered": "{amount} de sus pagos aún no están asignados a ninguna factura — el espacio los concilia con esta factura",
   "@journeyMemberRegistered": {
     "placeholders": {
       "amount": {

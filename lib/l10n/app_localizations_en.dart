@@ -5476,6 +5476,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankReviewRestNewCredit =>
+      'Use the whole payment and write the excess as a separate credit of the customer';
+
+  @override
   String bankReviewRestOpen(String amount) {
     return 'The rest stays open: $amount';
   }
@@ -21815,6 +21819,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventInvoicePartPaid(String amount, String number, String left) {
+    return 'Part payment of $amount for invoice $number, $left left to pay';
+  }
+
+  @override
   String eventInvoiceReminderLine(String number, int level, String amount) {
     return 'Reminder $level: invoice $number — $amount still due';
   }
@@ -32774,7 +32783,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.';
 
   @override
-  String get invoiceMatchCreditNote => 'Create a credit note for the excess';
+  String get invoiceMatchCreditNote =>
+      'Keep the excess as credit on the customer\'s account';
 
   @override
   String get invoiceMatchForce => 'Accept anyway (note why)';
@@ -33407,8 +33417,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicePagePaidInFull => 'Paid in full';
 
   @override
-  String invoicePagePartSettled(String settled, String open) {
-    return '$settled already settled, $open still owed';
+  String invoicePagePartCredited(String credited, String open) {
+    return '$credited credited, $open still owed';
+  }
+
+  @override
+  String invoicePagePartPaid(String paid, String open) {
+    return '$paid paid, $open still owed';
+  }
+
+  @override
+  String invoicePagePartPaidAndCredited(
+    String paid,
+    String credited,
+    String open,
+  ) {
+    return '$paid paid, $credited credited, $open still owed';
   }
 
   @override
@@ -34066,6 +34090,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingActionRemind => 'Remind';
 
   @override
+  String get invoicingAllPaid => 'Every invoice is paid.';
+
+  @override
   String invoicingAwaitingVerification(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -34303,6 +34330,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingShowPaid => 'Show the paid invoices';
 
   @override
   String get invoicingSourceCredits => 'Customer credits';
@@ -35157,7 +35187,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journeyIssuerMatches(String amount) {
-    return 'A payment of $amount is registered — match it to this invoice';
+    return '$amount from their payments is not assigned to any invoice — match it to this invoice';
   }
 
   @override
@@ -35242,7 +35272,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journeyMemberRegistered(String amount) {
-    return 'Your payment of $amount is registered — the workspace matches it to this invoice';
+    return '$amount from your payments is not assigned to any invoice yet — the workspace matches it to this invoice';
   }
 
   @override

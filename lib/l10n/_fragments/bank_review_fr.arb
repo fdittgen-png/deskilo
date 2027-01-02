@@ -78,7 +78,8 @@
       }
     }
   },
-  "bankReviewRestCredit": "{amount} restent en avoir du client",
+  "bankReviewRestCredit": "{amount} restent en crédit sur le compte du client",
+  "bankReviewRestNewCredit": "Utiliser tout le paiement et inscrire l'excédent comme un crédit séparé du client",
   "@bankReviewRestCredit": {
     "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
     "placeholders": {

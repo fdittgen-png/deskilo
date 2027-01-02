@@ -5541,8 +5541,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bankReviewRestCredit(String amount) {
-    return '$amount restent en avoir du client';
+    return '$amount restent en crédit sur le compte du client';
   }
+
+  @override
+  String get bankReviewRestNewCredit =>
+      'Utiliser tout le paiement et inscrire l\'excédent comme un crédit séparé du client';
 
   @override
   String bankReviewRestOpen(String amount) {
@@ -16840,7 +16844,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String customerPageCredit(String amount) {
-    return 'Avoir : $amount';
+    return 'Crédit : $amount';
   }
 
   @override
@@ -22058,6 +22062,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String eventInvoicePaid(String number, String amount) {
     return 'Facture $number payée — $amount';
+  }
+
+  @override
+  String eventInvoicePartPaid(String amount, String number, String left) {
+    return 'Paiement partiel de $amount pour la facture $number, reste $left à payer';
   }
 
   @override
@@ -33153,7 +33162,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce paiement a été déplacé vers un autre client : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.';
 
   @override
-  String get invoiceMatchCreditNote => 'Créer un avoir pour l\'excédent';
+  String get invoiceMatchCreditNote =>
+      'Garder l\'excédent en crédit sur le compte du client';
 
   @override
   String get invoiceMatchForce => 'Accepter quand même (justifier)';
@@ -33795,8 +33805,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicePagePaidInFull => 'Payée en totalité';
 
   @override
-  String invoicePagePartSettled(String settled, String open) {
-    return '$settled déjà réglés, $open restant dus';
+  String invoicePagePartCredited(String credited, String open) {
+    return '$credited déduits par avoir, $open restant dus';
+  }
+
+  @override
+  String invoicePagePartPaid(String paid, String open) {
+    return '$paid payés, $open restant dus';
+  }
+
+  @override
+  String invoicePagePartPaidAndCredited(
+    String paid,
+    String credited,
+    String open,
+  ) {
+    return '$paid payés, $credited déduits par avoir, $open restant dus';
   }
 
   @override
@@ -34457,6 +34481,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicingActionRemind => 'Relancer';
 
   @override
+  String get invoicingAllPaid => 'Toutes les factures sont payées.';
+
+  @override
   String invoicingAwaitingVerification(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -34694,6 +34721,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingShowPaid => 'Voir les factures payées';
 
   @override
   String get invoicingSourceCredits => 'Avoirs des clients';
@@ -35554,7 +35584,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String journeyIssuerMatches(String amount) {
-    return 'Un paiement de $amount est enregistré — rapprochez-le de cette facture';
+    return '$amount de ses paiements ne sont affectés à aucune facture — rapprochez-les de cette facture';
   }
 
   @override
@@ -35640,7 +35670,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String journeyMemberRegistered(String amount) {
-    return 'Votre paiement de $amount est enregistré — l\'espace le rapproche de cette facture';
+    return '$amount de vos paiements ne sont encore affectés à aucune facture — l\'espace les rapproche de cette facture';
   }
 
   @override

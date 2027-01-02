@@ -335,7 +335,7 @@ void main() {
     });
   }
 
-  testWidgets('more than the one invoice owes is given back by credit note', (tester) async {
+  testWidgets('more than the one invoice owes is written as a separate credit', (tester) async {
     await open(tester, [_invoice('A', 10000)]);
     await tapLine(tester);
     await tap(tester, key('bank-match-invoice-id-A'));

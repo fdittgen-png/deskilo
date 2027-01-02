@@ -2267,7 +2267,7 @@
       }
     }
   },
-  "bankReviewRestCredit": "{amount} restent en avoir du client",
+  "bankReviewRestCredit": "{amount} restent en crédit sur le compte du client",
   "@bankReviewRestCredit": {
     "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
     "placeholders": {
@@ -2276,6 +2276,7 @@
       }
     }
   },
+  "bankReviewRestNewCredit": "Utiliser tout le paiement et inscrire l'excédent comme un crédit séparé du client",
   "bankReviewRestOpen": "Le reste demeure dû : {amount}",
   "@bankReviewRestOpen": {
     "description": "What the invoice still owes after this payment. Every amount arrives formatted.",
@@ -7798,7 +7799,7 @@
   "customerLinksColumnCode": "Code de liaison",
   "customerLinksColumnRequest": "Demande",
   "customerPageBalance": "Solde : {amount}",
-  "customerPageCredit": "Avoir : {amount}",
+  "customerPageCredit": "Crédit : {amount}",
   "customerPageCreditHint": "Paiements qu'aucune facture n'a encore pris.",
   "customerPageInvoices": "Factures",
   "customerPageMatch": "Rapprocher le paiement",
@@ -10926,6 +10927,7 @@
       }
     }
   },
+  "eventInvoicePartPaid": "Paiement partiel de {amount} pour la facture {number}, reste {left} à payer",
   "eventInvoiceReminderLine": "Relance {level} : facture {number} — {amount} restent dus",
   "eventInvoiceWriteoffLine": "{actor} demande l'annulation du solde de {number} — {amount}",
   "@eventInvoiceWriteoffLine": {
@@ -16274,7 +16276,7 @@
   },
   "invoiceMatchAction": "Marquer comme payée",
   "invoiceMatchCreditMoved": "Ce paiement a été déplacé vers un autre client : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.",
-  "invoiceMatchCreditNote": "Créer un avoir pour l'excédent",
+  "invoiceMatchCreditNote": "Garder l'excédent en crédit sur le compte du client",
   "invoiceMatchForce": "Accepter quand même (justifier)",
   "invoiceMatchNoPayments": "Aucun paiement enregistré à rapprocher — enregistrez-le ou confirmez-le d'abord.",
   "invoiceMatchNoteLabel": "Note",
@@ -16711,7 +16713,9 @@
   "@invoicePagePaidInFull": {
     "description": "#3587 R1-d under the amount of a paid invoice"
   },
-  "invoicePagePartSettled": "{settled} déjà réglés, {open} restant dus",
+  "invoicePagePartCredited": "{credited} déduits par avoir, {open} restant dus",
+  "invoicePagePartPaid": "{paid} payés, {open} restant dus",
+  "invoicePagePartPaidAndCredited": "{paid} payés, {credited} déduits par avoir, {open} restant dus",
   "@invoicePagePartSettled": {
     "description": "#4737 under an invoice partly settled: settled and open arrive formatted in the invoice's currency",
     "placeholders": {
@@ -17159,6 +17163,7 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAllPaid": "Toutes les factures sont payées.",
   "invoicingAwaitingVerification": "{count, plural, one{{count} facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.} other{{count} factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.}}",
   "@invoicingAwaitingVerification": {
     "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
@@ -17399,6 +17404,7 @@
     "description": "#3587 search field hint"
   },
   "invoicingShareRemindersSelected": "{count, plural, one{Partager {count} relance} other{Partager {count} relances}}",
+  "invoicingShowPaid": "Voir les factures payées",
   "invoicingSourceCredits": "Avoirs des clients",
   "@invoicingSourceCredits": {
     "description": "#3587 a source name: what customers paid that no invoice has taken"
@@ -17907,7 +17913,7 @@
       }
     }
   },
-  "journeyIssuerMatches": "Un paiement de {amount} est enregistré — rapprochez-le de cette facture",
+  "journeyIssuerMatches": "{amount} de ses paiements ne sont affectés à aucune facture — rapprochez-les de cette facture",
   "@journeyIssuerMatches": {
     "placeholders": {
       "amount": {
@@ -18033,7 +18039,7 @@
       }
     }
   },
-  "journeyMemberRegistered": "Votre paiement de {amount} est enregistré — l'espace le rapproche de cette facture",
+  "journeyMemberRegistered": "{amount} de vos paiements ne sont encore affectés à aucune facture — l'espace les rapproche de cette facture",
   "@journeyMemberRegistered": {
     "placeholders": {
       "amount": {

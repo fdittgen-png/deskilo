@@ -1514,7 +1514,7 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 
 **Bon à savoir**
 
-- Ce qui reste du paiement reste en avoir pour le client, et la feuille dit combien.
+- Ce qui reste du paiement reste en crédit sur le compte du client, et la feuille dit combien.
 - Une facture payée en partie demande une note.
 - Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un avoir gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend cet avoir et rouvre la facture.
 - Une fois l'approbation donnée, une personne affecte cet avoir à une facture ; aucune facture mensuelle ne le déduit d'elle-même. Un paiement dont l'avoir paie déjà une facture ne peut pas être rejeté tant que cela n'est pas annulé.

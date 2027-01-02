@@ -79,6 +79,7 @@
     }
   },
   "bankReviewRestCredit": "{amount} quedan como saldo a favor del cliente",
+  "bankReviewRestNewCredit": "Usar todo el pago y anotar el exceso como un saldo a favor aparte del cliente",
   "@bankReviewRestCredit": {
     "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
     "placeholders": {

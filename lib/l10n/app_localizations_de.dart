@@ -5545,6 +5545,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get bankReviewRestNewCredit =>
+      'Die ganze Zahlung verwenden und den Überschuss als eigenes Guthaben des Kunden eintragen';
+
+  @override
   String bankReviewRestOpen(String amount) {
     return 'Der Rest bleibt offen: $amount';
   }
@@ -22025,6 +22029,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventInvoicePartPaid(String amount, String number, String left) {
+    return 'Teilzahlung von $amount für Rechnung $number, es bleiben $left zu zahlen';
+  }
+
+  @override
   String eventInvoiceReminderLine(String number, int level, String amount) {
     return 'Mahnstufe $level: Rechnung $number — $amount noch offen';
   }
@@ -33116,7 +33125,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditNote =>
-      'Gutschrift über den Überschuss erstellen';
+      'Den Überschuss als Guthaben auf dem Kundenkonto behalten';
 
   @override
   String get invoiceMatchForce => 'Trotzdem akzeptieren (mit Begründung)';
@@ -33754,8 +33763,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicePagePaidInFull => 'Vollständig bezahlt';
 
   @override
-  String invoicePagePartSettled(String settled, String open) {
-    return '$settled bereits beglichen, $open noch offen';
+  String invoicePagePartCredited(String credited, String open) {
+    return '$credited gutgeschrieben, $open noch offen';
+  }
+
+  @override
+  String invoicePagePartPaid(String paid, String open) {
+    return '$paid bezahlt, $open noch offen';
+  }
+
+  @override
+  String invoicePagePartPaidAndCredited(
+    String paid,
+    String credited,
+    String open,
+  ) {
+    return '$paid bezahlt, $credited gutgeschrieben, $open noch offen';
   }
 
   @override
@@ -34417,6 +34440,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicingActionRemind => 'Mahnen';
 
   @override
+  String get invoicingAllPaid => 'Alle Rechnungen sind bezahlt.';
+
+  @override
   String invoicingAwaitingVerification(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -34655,6 +34681,9 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingShowPaid => 'Bezahlte Rechnungen zeigen';
 
   @override
   String get invoicingSourceCredits => 'Guthaben der Kunden';
@@ -35514,7 +35543,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String journeyIssuerMatches(String amount) {
-    return 'Eine Zahlung von $amount ist verbucht — ordnen Sie sie dieser Rechnung zu';
+    return '$amount aus seinen Zahlungen sind keiner Rechnung zugeordnet — ordnen Sie sie dieser Rechnung zu';
   }
 
   @override
@@ -35599,7 +35628,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String journeyMemberRegistered(String amount) {
-    return 'Ihre Zahlung von $amount ist verbucht — der Space ordnet sie dieser Rechnung zu';
+    return '$amount aus Ihren Zahlungen sind noch keiner Rechnung zugeordnet — der Space ordnet sie dieser Rechnung zu';
   }
 
   @override
