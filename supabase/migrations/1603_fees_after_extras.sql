@@ -55,7 +55,7 @@ begin
       v_out := v_out || v_line;
     end if;
   end loop;
-  -- Credits alone make no document: they stay on the account, for a reimbursement or the next month.
+  -- Credits alone make no document: they stay on the account, for a reimbursement or another invoice.
   if not exists (select 1 from jsonb_array_elements(v_out) l where (l ->> 'amount_cents')::int > 0) then
     return '[]'::jsonb;
   end if;

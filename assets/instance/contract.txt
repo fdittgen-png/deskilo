@@ -7354,7 +7354,7 @@ routine public.invoice_line_net_cents(p_line jsonb) -> bigint | function | invok
 routine public.invoice_line_tracks_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:080930b693d8
 routine public.invoice_line_vat_settled(p_line jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:7eb2ec71a26a
 routine public.invoice_lines_for(p_member_id uuid, p_period text) -> jsonb | function | definer | stable | exec:service_role | body:fe9fedf07f51
-routine public.invoice_lines_for(p_member_id uuid, p_period text, p_kind text) -> jsonb | function | definer | stable | exec:service_role | body:916c90b97a51
+routine public.invoice_lines_for(p_member_id uuid, p_period text, p_kind text) -> jsonb | function | definer | stable | exec:service_role | body:694072b52fc9
 routine public.invoice_link_deliveries_v1(p_workspace_id uuid) -> TABLE(invoice_id uuid, delivered_at timestamp with time zone, business_id uuid, business text, state text, refused_on date, refused_reason text) | function | definer | stable | exec:authenticated,service_role | body:aecea4d956a4
 routine public.invoice_link_refusal_unsigned() -> trigger | function | invoker | volatile | exec:service_role | body:0260f4f0487a
 routine public.invoice_match_blocker(p_invoice uuid) -> text | function | definer | stable | exec:service_role | body:6002dc9d4b2e
