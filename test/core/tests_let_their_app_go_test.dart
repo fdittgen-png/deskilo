@@ -6,7 +6,7 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
-import 'package:flutter/material.dart' show EditableText, Scaffold, ScaffoldMessenger, Size, SnackBar;
+import 'package:flutter/material.dart' show EditableText, MaterialApp, Scaffold, ScaffoldMessenger, Size, SnackBar, TextField;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -26,6 +26,19 @@ void main() {
     addTearDown(container.dispose);
     expect(container.read(_number), 1);
     _built['the container'] = WeakReference(container);
+  });
+
+  // Most tests of a page say nothing of the device. Each field for text asks it a question all the same.
+  testWidgets('a test that does not think of the device shows a field for text and ends', (tester) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container,
+      // what somebody types goes to the page, so the field holds the page
+      child: MaterialApp(home: Scaffold(body: TextField(onChanged: (_) => container.read(_number)))),
+    ));
+    expect(find.byType(EditableText), findsOneWidget);
+    _built['the page with a field'] = WeakReference(container);
   });
 
   /// The bare start of the app, the [time] time in this file; the parts of the first one are followed as well.

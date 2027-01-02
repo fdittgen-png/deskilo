@@ -18,7 +18,9 @@ import 'package:deskilo/features/task_recorder/presentation/recorder_gate.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers/device_answers.dart';
 import 'helpers/memory_steps.dart';
 import 'helpers/provider_log.dart';
 
@@ -44,6 +46,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   }
   // #4413 — the features' refusal words, as main.dart registers them.
   registerFeatureRefusals();
+  // A question to the device that stays open holds the whole app that asked it, so each test has a device that answers.
+  SharedPreferences.setMockInitialValues(const {});
+  setUp(answerForTheDeviceOfAnyTest);
   // Without this the app of every test stays in memory until the last test of the process has ended.
   final log = ProviderLog.open();
   final memory = MemorySteps();
