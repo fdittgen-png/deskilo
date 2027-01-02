@@ -9,10 +9,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+const _folders = 'plugins.flutter.io/path_provider';
+
 /// What each of these channels answers with: nothing, or an empty list of actions, in its own encoding.
 final Map<String, ByteData?> _nothing = {
   SystemChannels.platform.name: SystemChannels.platform.codec.encodeSuccessEnvelope(null),
-  for (final name in const [SwitcherCover.channelName, 'plugins.flutter.io/path_provider'])
+  for (final name in const [SwitcherCover.channelName, _folders])
     name: const StandardMethodCodec().encodeSuccessEnvelope(null),
   // every field for text asks which actions the device offers on a text
   SystemChannels.processText.name: SystemChannels.processText.codec.encodeSuccessEnvelope(const <Object?, Object?>{}),
@@ -25,18 +27,19 @@ void answerForTheDevice() {
   _answerQuestions();
 }
 
-/// The same answers for every test of a file, also one that does not think of the device: flutter_test_config.dart calls it
-/// before each test. What the device has kept stays as the test file set it. A test without widgets has no device to ask, and
-/// none is made for it: that would take the real clock and the network from it.
+/// The same answers for a test that does not think of the device: flutter_test_config.dart calls it before each test, so none
+/// finds the settings another one has kept. A question for a folder stays open there, because a map that is told there is none
+/// fails the test. A test without widgets gets no device: that would take the real clock and the network from it.
 void answerForTheDeviceOfAnyTest() {
-  if (BindingBase.debugBindingType() != null) _answerQuestions();
+  SharedPreferences.setMockInitialValues(const {});
+  if (BindingBase.debugBindingType() != null) _answerQuestions(except: _folders);
 }
 
-void _answerQuestions() {
+void _answerQuestions({String? except}) {
   final messenger = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
   messenger.allMessagesHandler = (channel, handler, message) {
     if (handler != null) return handler(message);
-    if (_nothing.containsKey(channel)) return Future.value(_nothing[channel]);
+    if (channel != except && _nothing.containsKey(channel)) return Future.value(_nothing[channel]);
     return messenger.delegate.send(channel, message);
   };
 }
