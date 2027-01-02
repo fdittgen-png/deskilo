@@ -373,6 +373,7 @@ void main() {
     expect(invitation.isAdmin, isFalse);
     final message = shared.single;
     expect(message, contains(invitation.code));
+    await _until(tester, _key('invite-copy-code'));
     await _tap(tester, _key('sheet-close'));
     await _backToGuide(tester);
     SetupStepState firstBooking(SetupStatus status) =>

@@ -96,6 +96,16 @@ void main() {
     expect(shared, hasLength(2));
   });
 
+  testWidgets('once the code is made, the window closes without asking about what was typed', (tester) async {
+    await open(tester);
+    await tester.enterText(_key('invite-first-name'), 'Ben');
+    await press(tester, 'invite-share');
+    await press(tester, 'sheet-close');
+    expect(_key('invite-copy-code'), findsNothing);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(shared, hasLength(1));
+  });
+
   testWidgets('sharing the person closed leaves the invitation as it was', (tester) async {
     answer = TextShareOutcome.closed;
     await open(tester);
