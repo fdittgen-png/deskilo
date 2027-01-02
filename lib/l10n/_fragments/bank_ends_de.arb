@@ -3,7 +3,7 @@
   "bankLineCustomerPayment": "Zahlung von {name}, in Rechnungen zuzuordnen",
   "bankMatchAsPayment": "Noch keine Rechnung: Zahlung eines Kunden",
   "bankPayerTitle": "Wessen Zahlung ist das?",
-  "bankPayerBody": "Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es wartet dann in Rechnungen unter Zu tun, wo es einer oder mehreren Rechnungen zugeordnet wird.",
+  "bankPayerBody": "Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es steht als Guthaben auf der Seite des Kunden. Sobald der Kunde eine offene Rechnung hat, fordert Sie Rechnungen unter Zu tun auf, es zuzuordnen.",
   "bankPayerRequired": "Wählen Sie den Kunden.",
   "bankPayerConfirm": "Zahlung erfassen",
   "bankRecordedBody": "{amount} von {name} wartet in Rechnungen unter Zu tun. Ordnen Sie den Betrag dort zu, gleichen Sie ihn hier mit einer Rechnung ab oder nehmen Sie ihn zurück, wenn es nicht das Geld dieses Kunden ist.",

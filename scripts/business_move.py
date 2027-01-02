@@ -3,8 +3,8 @@
 """Copies one business to a folder, says whether that copy fits on another server, and writes it in there, at rest.
 
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py out BUSINESS_ID FOLDER
-  BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py look FOLDER [--owner USER_ID]
-  BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py in FOLDER --owner USER_ID
+  BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py look FOLDER [--owner USER_ID] [--example-people FILE]
+  BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py in FOLDER --owner USER_ID [--example-people FILE]
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py clear MOVE_ID [--folder FOLDER | --leave-files]
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py clear-files FOLDER
 
@@ -36,6 +36,10 @@ to it and nothing is sent in its name. The old server is not touched and goes on
 again it compares and writes nothing. The files go first and the rows last: a run that breaks off leaves at most files that no business
 owns, and the next one goes on with them. clear takes such a business away again, after its name was typed, and no other; then its
 files. A copy that was made for a place is handed back by that, and the place is closed for good. clear-files takes away the files of a copy whose rows never came.
+
+--example-people is for a made-up business that is only looked at: a file with one line for each invented member, the old user id and the
+new one. Every one of these accounts must end in .invalid, .test or .example, and the copy must be one for no place. The members of a real
+business confirm with their own codes instead.
 
 out and in each write a sheet for the owner into the folder, a page of counts, sums and last numbers without a name of a person:
 owner-sheet-old-server.txt and owner-sheet-new-server.txt. in stops when a figure on it is not that of the old server.
@@ -70,6 +74,8 @@ def main():
     third = steps.add_parser('in', help='write a copy into the server, at rest')
     third.add_argument('folder')
     third.add_argument('--owner', type=uuid.UUID, required=True, help="the user id of the owner's sign-in there")
+    for step in (second, third):
+        step.add_argument('--example-people', metavar='FILE', help='the sign-ins of made-up members, old and new, one pair in a line')
     fourth = steps.add_parser('clear', help='take away a business that came in and never started')
     fourth.add_argument('move', type=uuid.UUID)
     way = fourth.add_mutually_exclusive_group()
@@ -115,12 +121,12 @@ def do(args):
          'start': lambda: start(db, str(args.place)), 'wake': lambda: wake(db, str(args.business), str(args.place))}[args.step]()
         return 0
     if args.step == 'in':
-        return bring(db, args.folder, str(args.owner))
+        return bring(db, args.folder, str(args.owner), args.example_people)
     if args.step == 'clear':
         return clear(db, str(args.move), args.folder, args.leave_files)
     if args.step == 'clear-files':
         return files_away(db, args.folder)
-    return look(db, args.folder, args.owner and str(args.owner))
+    return look(db, args.folder, args.owner and str(args.owner), args.example_people)
 
 
 if __name__ == '__main__':
