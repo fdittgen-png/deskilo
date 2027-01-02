@@ -333,7 +333,7 @@ void main() {
       testWidgets('opening a till whose settings are not read says so, and opens nothing', (tester) async {
         await _open(tester, DemoTillDrawer(), size, settingsFail: true);
         await _tap(tester, 'drawer-open-demo-till-front');
-        expect(find.descendant(of: find.byType(SnackBar), matching: find.text(_en.readStateFailed)), findsOneWidget);
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.textContaining(_en.readStateFailed)), findsOneWidget);
         expect(find.descendant(of: find.byType(SnackBar), matching: find.text(_en.commonRetry)), findsOneWidget);
         expect(find.byKey(const ValueKey('drawer-float')), findsNothing);
       });
@@ -343,12 +343,12 @@ void main() {
         await drawer.openSession('ws-1', requestId: 'seed', tillId: 'demo-till-front', floatMinor: 10000);
         await _open(tester, drawer, size);
         await _tap(tester, 'drawer-entry-demo-till-front');
-        expect(find.descendant(of: find.byType(SnackBar), matching: find.text(_en.readStateFailed)), findsOneWidget);
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.textContaining(_en.readStateFailed)), findsOneWidget);
         expect(find.byKey(const ValueKey('drawer-entry-submit')), findsNothing);
         ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first)).clearSnackBars();
         await _settle(tester);
         await _tap(tester, 'drawer-close-demo-till-front');
-        expect(find.descendant(of: find.byType(SnackBar), matching: find.text(_en.readStateFailed)), findsOneWidget);
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.textContaining(_en.readStateFailed)), findsOneWidget);
       });
 
       testWidgets('two quick taps on Open the till open one sheet', (tester) async {

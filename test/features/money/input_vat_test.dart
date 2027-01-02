@@ -192,7 +192,7 @@ void main() {
     );
     await openExpenseSheet(tester);
     // Not a form without VAT fields: no form, and the reason.
-    expect(find.text('This could not be loaded. Try again.'), findsOneWidget);
+    expect(find.textContaining('This could not be loaded. Try again.'), findsOneWidget);
     expect(find.byKey(const ValueKey('expense-vat-kind')), findsNothing);
     expect(find.byKey(const ValueKey('expense-amount')), findsNothing);
 

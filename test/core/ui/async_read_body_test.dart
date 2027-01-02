@@ -94,7 +94,7 @@ void main() {
           ),
         );
         expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
-        expect(find.text(_en.readStateFailed), findsOneWidget);
+        expect(find.textContaining(_en.readStateFailed), findsOneWidget);
         expect(find.byKey(const ValueKey('empty')), findsNothing);
         await tester.tap(find.byKey(const ValueKey('inline-banner-action')));
         expect(retried, 1);
@@ -117,7 +117,7 @@ void main() {
           ),
         );
         expect(find.text('Not yours to see.'), findsOneWidget);
-        expect(find.text(_en.readStateFailed), findsNothing);
+        expect(find.textContaining(_en.readStateFailed), findsNothing);
         await tester.tap(find.byKey(const ValueKey('own-retry')));
         expect(retried, 1);
 
@@ -130,7 +130,7 @@ void main() {
           ),
         );
         expect(find.text('Not yours to see.'), findsNothing);
-        expect(find.text(_en.readStateFailed), findsOneWidget);
+        expect(find.textContaining(_en.readStateFailed), findsOneWidget);
       });
 
       testWidgets('an answer is the content, an empty one included', (
