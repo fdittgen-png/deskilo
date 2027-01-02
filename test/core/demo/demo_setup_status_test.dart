@@ -48,7 +48,7 @@ void main() {
           x.step: x.value,
     }, isEmpty, reason: 'its owner set up everything it holds');
     expect(s.firstGoal?.goal, SetupGoal.placeBooking);
-    expect(s.firstGoal?.done, 2);
+    expect(s.firstGoal?.done, 3, reason: 'the places, the prices and what members may do');
     expect(s.firstGoal?.reached, isTrue);
     expect(s.nextMilestone, isNull);
     expect(s.milestones.where((m) => m.applies), hasLength(4));

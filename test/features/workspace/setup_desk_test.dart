@@ -247,6 +247,7 @@ void main() {
     await _typeDraft(tester);
 
     // The steps beside it: Stay keeps the step; Leave opens the other.
+    await tester.ensureVisible(find.byKey(const ValueKey('setup-guide-done')));
     await tester.tap(find.byKey(const ValueKey('setup-guide-done')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
