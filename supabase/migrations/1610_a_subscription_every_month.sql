@@ -470,6 +470,7 @@ create trigger session_subscriptions_end_with_member after update of status on p
 do $do$
 declare
   v_def text;
+  v_buy regprocedure := 'public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb)'::regprocedure;
 begin
   -- the night run credits what an ended subscription was billed for after its end, once it can
   v_def := pg_temp.place_replace(
@@ -496,15 +497,16 @@ begin
 
   -- a client's purchase says whether the app showed the monthly terms; without that a membership is bought for one month
   v_def := pg_temp.place_replace(
-    pg_get_functiondef('public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb)'::regprocedure),
+    pg_get_functiondef(v_buy),
     'p_buyer\s+jsonb\s+default\s+null(::jsonb)?\)', 'p_buyer jsonb default null, p_monthly boolean default false)');
   v_def := pg_temp.place_replace(v_def, 'md5\(v_buyer::text\)\)\)', $new$md5(v_buyer::text), case when p_monthly then 'monthly' end))$new$);
   v_def := pg_temp.place_replace(v_def, 'public\.session_entitlement_sell_core\(', 'public.session_entitlement_sell_from(');
   v_def := pg_temp.place_replace(v_def, 'v_p\.id,\s*null,\s*v_who\);', 'v_p.id, null, v_who, null, p_monthly);');
   if v_def is null then
     raise exception '1610: the purchase of a class is not as expected' using errcode = 'DKG11';
+  else
+    execute 'drop function ' || v_buy;
   end if;
-  drop function public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb);
   execute v_def;
 end
 $do$;
