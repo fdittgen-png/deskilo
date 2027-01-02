@@ -5,10 +5,13 @@
 // creates, that nothing is sent and that it can be cleared; with a batch,
 // its counts and the way to clear it. A clear that did not happen says
 // "not cleared" and offers to try again — never "done".
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -51,6 +54,10 @@ class _SampleDataBody extends ConsumerStatefulWidget {
   ConsumerState<_SampleDataBody> createState() => _SampleDataBodyState();
 }
 
+/// The tables the sample data stands in. Their rows come and go by the hundred, and a row that is gone is not reported by
+/// the live feed, so the card itself has everything that shows them read again.
+const _sampleTables = ['members', 'reservations', 'events', 'ledger_entries'];
+
 class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
   bool _busy = false;
   _Failure _failure = _Failure.none;
@@ -83,6 +90,8 @@ class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
     _settle(ok ? _Failure.none : _Failure.clear);
   }
 
+  /// Ends a fill or a clear: the card says how it went, and the open pages and the badges of the menu are read again, also
+  /// after a failure, which may have come after the work was done.
   void _settle(_Failure failure) {
     if (!mounted) return;
     setState(() {
@@ -90,6 +99,7 @@ class _SampleDataBodyState extends ConsumerState<_SampleDataBody> {
       _failure = failure;
     });
     ref.invalidate(sampleDataStatusProvider(widget.workspaceId));
+    unawaited(savedTo(ref, _sampleTables));
   }
 
   @override

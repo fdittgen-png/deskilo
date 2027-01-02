@@ -8,9 +8,11 @@ import 'package:deskilo/core/realtime/invalidation_map.dart';
 import 'package:deskilo/core/realtime/realtime_sync.dart';
 import 'package:deskilo/core/realtime/resume_resync.dart';
 import 'package:deskilo/features/members/providers/client_record_providers.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/period_check_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
+import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -56,9 +58,19 @@ void main() {
             reason: 'after a break $provider would show $table as it was before');
       }
     }
-    // what the feed reports on is current while a page is open: its age asks nothing
+    // what the feed reports on is current while a page is open: its age asks nothing. The bills and the customers are named
+    // apart: an expense and a new customer come with the feed, a correction of either does not.
+    expect(readsFedInPart, {
+      purchasesProvider,
+      payablesProvider,
+      toPayProvider,
+      billingCustomersProvider,
+      billingCustomersWithOneTimeProvider,
+      billingCustomersAsSentProvider,
+    });
     for (final table in realtimeTables) {
-      expect(readsWithoutFeed.intersection(invalidationFor(table).providers.toSet()), isEmpty, reason: table);
+      final byAge = readsWithoutFeed.intersection(invalidationFor(table).providers.toSet());
+      expect(byAge.difference(readsFedInPart), isEmpty, reason: table);
     }
   });
 

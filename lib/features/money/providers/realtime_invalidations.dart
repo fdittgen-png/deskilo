@@ -183,6 +183,8 @@ final moneyInvalidations = [
       supplierCreditsProvider,
     ],
   ),
+  // An expense a member hands in is filed as a bill in the same step in which its event is written, and a decision on it too.
+  InvalidationContribution(const ['events'], [purchasesProvider, payablesProvider, toPayProvider]),
   // What a movement has become changes the work list, what an equal movement is offered, and the counts of its statement.
   InvalidationContribution(
     const ['bank_statement_lines'],
