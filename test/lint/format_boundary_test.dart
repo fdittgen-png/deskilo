@@ -114,8 +114,13 @@ const _allowed = <String, Map<String, Allowed>>{
       'server writes on the document (quote_deposit_subject, deposit_rate_label)',
     ),
     'lib/features/money/domain/accountant_csv.dart': (2, _machineMoney),
+    // the body of the invoice left report_letter_layouts.dart for this file, with its tables
+    'lib/features/money/domain/report_letter_invoice_body.dart': (
+      14,
+      'layout geometry: column widths in percent units of a stored layout file, not a displayed rate',
+    ),
     'lib/features/money/domain/report_letter_layouts.dart': (
-      29,
+      24,
       'layout geometry: column widths in percent units of a stored layout file, not a displayed rate',
     ),
     'lib/features/money/domain/report_till_layouts.dart': (

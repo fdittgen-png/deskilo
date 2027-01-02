@@ -88,9 +88,8 @@ void main() {
     expect(_field(tester, 'legal-identity-city'), 'Berlin');
     expect(_field(tester, 'setup-legal-legal-id'), 'HRB 4711');
 
-    // The header band as the invoice prints it: name, form, address, VAT.
-    expect(_inPreview(find.text('Test Space')), findsWidgets);
-    expect(_inPreview(find.text('GmbH')), findsOneWidget);
+    // The header band as the invoice prints it: the name with its form beside it, the address, the VAT number.
+    expect(_inPreview(find.text('Test Space GmbH')), findsOneWidget);
     expect(
       _inPreview(find.text('Hauptstraße 1, 10115 Berlin')),
       findsOneWidget,
@@ -107,7 +106,7 @@ void main() {
     );
     await tester.pump();
     expect(
-      _inPreview(find.text('GmbH, Stammkapital 25.000 €')),
+      _inPreview(find.text('Test Space GmbH, Stammkapital 25.000 €')),
       findsOneWidget,
     );
     expect(

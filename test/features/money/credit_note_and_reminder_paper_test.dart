@@ -45,10 +45,11 @@ final _credit = _invoice.copyWith(
   lines: const [InvoiceLine(kind: 'adjustment', label: 'Bureau', amountCents: -6000)], totalCents: -6000,
 );
 
-/// The French business with an account to be paid into, and the page its papers are made from.
-Future<(BuildContext, WidgetRef)> _business(WidgetTester tester) async {
+/// The French business with an account to be paid into, and the page its papers are made from. Its papers are the
+/// letter of the [standard], drawn to the millimetre, or the shipped bands.
+Future<(BuildContext, WidgetRef)> _business(WidgetTester tester, {required bool standard}) async {
   final page = await pumpLetterBusiness(tester,
-      invoices: [_credit, _invoice], payment: const {'iban': 'FR7630006000011234567890189', 'bic': 'AGRIFRPP'});
+      standard: standard, invoices: [_credit, _invoice], payment: const {'iban': 'FR7630006000011234567890189', 'bic': 'AGRIFRPP'});
   await page.ref.read(invoicesProvider.future);
   return (page.context, page.ref);
 }
@@ -58,41 +59,44 @@ Future<(BuildContext, WidgetRef)> _business(WidgetTester tester) async {
     (_bare(pdfPageLines(Uint8List.fromList(file.bytes)).join(' ')), file.fileName);
 
 void main() {
-  testWidgets('a credit note names the invoice it corrects, its day and the reason, and asks for no payment', (tester) async {
-    final (context, ref) = await _business(tester);
-    late (String, String) read;
-    await tester.runAsync(() async {
-      final words = await l10nForLanguage('fr');
-      if (!context.mounted) return;
-      final made = await buildInvoicePdfFile(context, _credit, invoiceShareOptions(context, ref, _credit, const [], words: words));
-      read = _read((bytes: made.bytes, fileName: await invoiceFileName(ref, _credit)));
+  for (final standard in [false, true]) {
+    final drawn = standard ? 'as the standard letter' : 'as the shipped bands';
+    testWidgets('a credit note $drawn names the invoice it corrects, its day and the reason, and asks for no payment', (tester) async {
+      final (context, ref) = await _business(tester, standard: standard);
+      late (String, String) read;
+      await tester.runAsync(() async {
+        final words = await l10nForLanguage('fr');
+        if (!context.mounted) return;
+        final made = await buildInvoicePdfFile(context, _credit, invoiceShareOptions(context, ref, _credit, const [], words: words));
+        read = _read((bytes: made.bytes, fileName: await invoiceFileName(ref, _credit)));
+      });
+      final (paper, name) = read;
+      for (final said in ['Avoir', 'A-2026-1', 'Avoir sur la facture F-2026-1 du ${_day(-42)}', 'Bureau jamais occupé']) {
+        expect(paper, contains(_bare(said)), reason: said);
+      }
+      for (final gone in ['Échéance', 'Règlement à réception', 'Pénalités de retard', 'Indemnité forfaitaire', 'escompte', 'IBAN']) {
+        expect(paper, isNot(contains(_bare(gone))), reason: gone);
+      }
+      expect(name, matches(r'^avoir-a-2026-1-zoe-lumiere-\d{4}-\d\d-\d\d\.pdf$'));
     });
-    final (paper, name) = read;
-    for (final said in ['Avoir', 'A-2026-1', 'Avoir sur la facture F-2026-1 du ${_day(-42)}', 'Bureau jamais occupé']) {
-      expect(paper, contains(_bare(said)), reason: said);
-    }
-    for (final gone in ['Échéance', 'Règlement à réception', 'Pénalités de retard', 'Indemnité forfaitaire', 'escompte', 'IBAN']) {
-      expect(paper, isNot(contains(_bare(gone))), reason: gone);
-    }
-    expect(name, matches(r'^avoir-a-2026-1-zoe-lumiere-\d{4}-\d\d-\d\d\.pdf$'));
-  });
 
-  testWidgets('a reminder says the due day, the days late, the new deadline and the account', (tester) async {
-    final (context, ref) = await _business(tester);
-    late (String, String) read;
-    await tester.runAsync(() async {
-      final made = await buildReminderPdfFile(context, ref, _invoice, level: 2, reference: requireWorkspaceTaxReference(ref));
-      read = _read((bytes: made.bytes, fileName: made.fileName));
+    testWidgets('a reminder $drawn says the due day, the days late, the new deadline and the account', (tester) async {
+      final (context, ref) = await _business(tester, standard: standard);
+      late (String, String) read;
+      await tester.runAsync(() async {
+        final made = await buildReminderPdfFile(context, ref, _invoice, level: 2, reference: requireWorkspaceTaxReference(ref));
+        read = _read((bytes: made.bytes, fileName: made.fileName));
+      });
+      final (paper, name) = read;
+      for (final said in [
+        'Échéance ${_day(-12)}', 'En retard de 12 jours', 'Merci de régler au plus tard le ${_day(14)}.',
+        'IBAN FR7630006000011234567890189', 'BIC AGRIFRPP', '60,00 €',
+      ]) {
+        expect(paper, contains(_bare(said)), reason: said);
+      }
+      expect(name, matches(r'^relance-2-f-2026-1-zoe-lumiere-\d{4}-\d\d-\d\d\.pdf$'));
     });
-    final (paper, name) = read;
-    for (final said in [
-      'Échéance ${_day(-12)}', 'En retard de 12 jours', 'Merci de régler au plus tard le ${_day(14)}.',
-      'IBAN FR7630006000011234567890189', 'BIC AGRIFRPP', '60,00 €',
-    ]) {
-      expect(paper, contains(_bare(said)), reason: said);
-    }
-    expect(name, matches(r'^relance-2-f-2026-1-zoe-lumiere-\d{4}-\d\d-\d\d\.pdf$'));
-  });
+  }
 
   test('every form of the reminder asks for the same: the due day, the delay, the deadline and the account', () async {
     final words = await l10nForLanguage('fr');

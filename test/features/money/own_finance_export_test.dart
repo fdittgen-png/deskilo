@@ -170,7 +170,7 @@ void main() {
     test('the file name is the workspace and the day, path-safe', () {
       expect(
         ownFinanceCsvName('Café / ../Hall', DateTime(2026, 10, 24)),
-        'deskilo-my-documents-caf-hall-2026-10-24.csv',
+        'deskilo-my-documents-cafe-hall-2026-10-24.csv',
       );
     });
   });

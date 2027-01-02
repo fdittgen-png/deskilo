@@ -119,6 +119,8 @@ Map<String, Object?> _data(String recipient) => {
         'label': 'Desk, half day $i',
         'qty': '1',
         'unit_price': '100.00',
+        'unit_net': '100.00',
+        'net': '100.00',
         'amount': '100.00',
       },
   ],

@@ -92,7 +92,7 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
           'amount': '-20,00 €',
           'negative': true,
           'qty': '1',
-          'unit_price': '-20,00 €',
+          'unit_price': '-20,00 €', 'unit_net': '-20,00 €',
           'vat_rate': '',
           'net': '-20,00 €',
         },

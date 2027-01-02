@@ -226,7 +226,7 @@ void main() {
       final said = plainSheetMentions(data, l10n: l10n, printed: _complete(), creditReason: '').join('\n');
       const inTheHeadOrTheTotals = {
         'number', 'workspace_address', 'client_address', 'period', 'issued', 'issued_by', 'replaces',
-        'total', 'charges', 'payments', 'net_total', 'vat_total', 'paid_so_far', 'credited', 'remaining_to_pay',
+        'total', 'charges', 'net_total', 'vat_total', 'paid_so_far', 'credited', 'remaining_to_pay',
       };
       // How to pay and where the customer sat: a service of the design, which no law asks of an invoice.
       const notRequired = {
