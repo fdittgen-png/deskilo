@@ -40,6 +40,7 @@ import 'country_coverage_notice.dart';
 import 'legal_form_field.dart';
 import 'legal_identity_hints.dart';
 import 'legal_identity_sections.dart';
+import 'seller_kind_here.dart';
 import 'setup_sample_invoice.dart';
 import 'usual_vat_rates.dart';
 import 'vat_answer_fields.dart';
@@ -129,6 +130,15 @@ class _SetupLegalIdentityStepState
   InvoiceLegal get _legal =>
       InvoiceLegal.fromJson(_stored?.invoiceLegal ?? const {});
 
+  /// Company or association, as the legal form in the field and the kind of the business say it while nothing is stored.
+  String _sellerKind({bool watch = true}) => sellerKindHere(ref, legalFormCode: _form.code, watch: watch);
+
+  /// [build] with whether the business sells as an association, again when another legal form is picked.
+  Widget _asAssociation(Widget Function({required bool association}) build) => ListenableBuilder(
+    listenable: _fields['legalFormCode'],
+    builder: (_, _) => build(association: InvoiceLegal.isAssociationKind(_sellerKind())),
+  );
+
   SellerDraft get _draft => (
     vatRegime: vatRegimeWire(_regime.value),
     vatId: _fields.text('vatId'),
@@ -182,7 +192,7 @@ class _SetupLegalIdentityStepState
         postalCode: _fields.text('postalCode'),
         vatAccount: stored.vatAccount,
         invoiceLegal: withSellerLines(
-          withFlatRateRegime(stored.invoiceLegal, _flatRate.value),
+          withSellerKind(withFlatRateRegime(stored.invoiceLegal, _flatRate.value), _sellerKind(watch: false)),
           legalForm: _draft.legalForm,
           registration: _draft.registration,
           legalFormCode: _form.code,
@@ -235,7 +245,7 @@ class _SetupLegalIdentityStepState
             ),
             const FormGap.large(),
             ListenableBuilder(
-              listenable: Listenable.merge([_regime, _flatRate]),
+              listenable: Listenable.merge([_regime, _flatRate, _fields['legalFormCode']]),
               builder: (context, _) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -246,6 +256,7 @@ class _SetupLegalIdentityStepState
                     onChanged: (value) => _regime.value = value,
                     flatRate: _flatRate.value,
                     onFlatRate: (value) => _flatRate.value = value,
+                    association: InvoiceLegal.isAssociationKind(_sellerKind()),
                     country: _stored?.countryCode ?? '',
                     reference: watchWorkspaceTaxReference(ref),
                   ),
@@ -260,24 +271,30 @@ class _SetupLegalIdentityStepState
               ),
             ),
             const FormGap(),
-            LegalFormField(
-              state: _form,
-              country: _stored?.countryCode ?? '',
-              currency: _stored?.currencyCode ?? '',
-              association: _legal.isAssociation,
-              textField: AppTextField(
-                key: const ValueKey('setup-legal-form-own'),
-                controller: _fields['legalFormOwn'],
-                label: l10n.invoiceLegalFormField,
-                helper: l10n.invoiceLegalFormHint,
+            _asAssociation(
+              ({required association}) => LegalFormField(
+                state: _form,
+                country: _stored?.countryCode ?? '',
+                currency: _stored?.currencyCode ?? '',
+                association: association,
+                textField: AppTextField(
+                  key: const ValueKey('setup-legal-form-own'),
+                  controller: _fields['legalFormOwn'],
+                  label: l10n.invoiceLegalFormField,
+                  helper: association ? l10n.invoiceLegalFormHintAssociation : l10n.invoiceLegalFormHint,
+                ),
               ),
             ),
             const FormGap(),
-            AppTextField(
-              key: const ValueKey('setup-legal-registration'),
-              controller: _fields['registration'],
-              label: l10n.invoiceLegalRegistrationField,
-              helper: registrationHintOf(l10n, _stored?.countryCode ?? ''),
+            _asAssociation(
+              ({required association}) => AppTextField(
+                key: const ValueKey('setup-legal-registration'),
+                controller: _fields['registration'],
+                label: l10n.invoiceLegalRegistrationField,
+                helper: association
+                    ? l10n.invoiceLegalRegistrationHintAssociation
+                    : registrationHintOf(l10n, _stored?.countryCode ?? ''),
+              ),
             ),
             const FormGap(),
             LegalAddressFields(

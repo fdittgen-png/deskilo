@@ -18,6 +18,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/seller_identity.dart';
+import 'seller_kind_here.dart';
 
 /// How a business stands towards VAT, in the words of the person who answers.
 String vatAnswerLabel(AppLocalizations l10n, VatRegime regime) => switch (regime) {
@@ -38,6 +39,7 @@ class VatAnswerFields extends ConsumerStatefulWidget {
     required this.reference,
     required this.flatRate,
     required this.onFlatRate,
+    this.association,
     this.reason,
     this.reasonHelper,
   });
@@ -56,6 +58,9 @@ class VatAnswerFields extends ConsumerStatefulWidget {
   /// The flat-rate regime the business says it is under; empty for the ordinary one. Asked only where its country has another.
   final String flatRate;
   final ValueChanged<String> onFlatRate;
+
+  /// Whether the business is an association, as the page says it; null where the page does not ask, and the business says it.
+  final bool? association;
 
   /// The person's own text instead of the legal one; null where it cannot be changed.
   final TextEditingController? reason;
@@ -99,6 +104,7 @@ class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
       widget.country,
       value,
       flatRate: widget.flatRate,
+      association: widget.association ?? InvoiceLegal.isAssociationKind(sellerKindHere(ref)),
       asOf: _today,
       reference: reference,
     ),

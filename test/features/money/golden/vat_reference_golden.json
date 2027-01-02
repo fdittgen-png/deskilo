@@ -405,7 +405,7 @@
   ],
   "FR": [
    {
-    "label": "Standard 20 %",
+    "label": "Taux normal 20 %",
     "percent": 20.0,
     "isDefault": true,
     "category": "S",
@@ -1441,7 +1441,7 @@
   "FR": [
    {
     "group": "standard",
-    "example": "Prestations, boissons alcoolisées, sodas (taxe soda en sus)"
+    "example": "Prestations, boissons alcoolisées"
    },
    {
     "group": "intermediate",
@@ -1469,7 +1469,7 @@
    },
    {
     "group": "not_subject",
-    "example": "Association non assujettie (art. 293 B CGI)"
+    "example": "Association à but non lucratif (art. 261, 7-1° du CGI)"
    }
   ],
   "GB": [

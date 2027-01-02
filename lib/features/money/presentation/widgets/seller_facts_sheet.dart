@@ -16,6 +16,7 @@ import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference, workspaceTaxReference;
 import '../screens/money_view_data.dart';
 import 'legal_identity_sections.dart';
+import 'seller_kind_here.dart';
 import 'usual_vat_rates.dart';
 import 'vat_answer_fields.dart';
 
@@ -126,7 +127,7 @@ class _SellerFactsForm {
       city: address ? draft.city : seller.city,
       postalCode: address ? draft.postalCode : seller.postalCode,
       vatAccount: seller.vatAccount,
-      invoiceLegal: withFlatRateRegime(seller.invoiceLegal, flatRate),
+      invoiceLegal: withSellerKind(withFlatRateRegime(seller.invoiceLegal, flatRate), sellerKindHere(ref, watch: false)),
       addressWindow: template.addressWindow,
     ), currentTemplate: template, usualRates: usualVatRatesOf(ref, seller.country));
     MoneyViewData.legalIdentitySaved(ref);

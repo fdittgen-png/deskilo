@@ -468,6 +468,7 @@ Map<String, Object?> statutoryMentionData(
                           regime,
                           vatId: c.seller?.vatId ?? c.workspace?.vatId ?? '',
                           flatRate: c.flatRate,
+                          association: InvoiceLegal.isAssociationKind(c.frozen?.sellerKind ?? legal.sellerKind),
                           asOf: asOf,
                           reference: reference,
                         );

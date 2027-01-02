@@ -94,8 +94,10 @@ class InvoiceLegal {
   bool get isAssociation => isAssociationKind(sellerKind);
 
   /// #4418 -- whether the seller kind [kind] (`invoice_legal.seller_kind`) is an association.
-  static bool isAssociationKind(String kind) => kind == _association;
-  static const _association = 'association';
+  static bool isAssociationKind(String kind) => kind == associationKind;
+
+  /// The seller kind of a non-profit association.
+  static const associationKind = 'association';
 
   /// Whether a Swiss letting is bare (`letting_kind`), not a package (art. 21 / 22 MWSTG).
   bool get isBareLetting => lettingKind == _bareLetting;
@@ -429,6 +431,13 @@ Map<String, Object?> withSellerLines(
       if (lines.containsKey(k)) k: lines[k],
   };
 }
+
+/// [stored] (`workspaces.invoice_legal`) with the seller kind [kind], empty for a company, and every other key kept as it is.
+Map<String, Object?> withSellerKind(Map<String, Object?> stored, String kind) => {
+  for (final e in stored.entries)
+    if (e.key != 'seller_kind') e.key: e.value,
+  if (kind.isNotEmpty) 'seller_kind': kind,
+};
 
 /// [stored] (`workspaces.invoice_legal`) with the flat-rate regime [regime], empty for the ordinary one, and every other key
 /// kept as it is.
