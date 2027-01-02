@@ -3,10 +3,13 @@
 // What a test builds is let go once the test has ended. One process runs hundreds of tests, one after another, and an app that
 // stays takes its memory from all that follow. flutter_test_config.dart, answerForTheDevice and the Demo's
 // FakeAuthRepository see to it. This file notices when something holds an app again, for example after an upgrade of Riverpod.
+import 'dart:async' show unawaited;
+
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
-import 'package:flutter/material.dart' show EditableText, Scaffold, ScaffoldMessenger, Size, SnackBar;
+import 'package:flutter/material.dart' show EditableText, MaterialApp, Scaffold, ScaffoldMessenger, Size, SnackBar, TextField;
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -26,6 +29,28 @@ void main() {
     addTearDown(container.dispose);
     expect(container.read(_number), 1);
     _built['the container'] = WeakReference(container);
+  });
+
+  // Most tests of a page say nothing of the device. Each field for text asks it a question all the same.
+  testWidgets('a test that does not think of the device shows a field for text and ends', (tester) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container,
+      // what somebody types goes to the page, so the field holds the page
+      child: MaterialApp(home: Scaffold(body: TextField(onChanged: (_) => container.read(_number)))),
+    ));
+    expect(find.byType(EditableText), findsOneWidget);
+    _built['the page with a field'] = WeakReference(container);
+  });
+
+  // The Demo asks for a folder when it starts, and most tests that start it say nothing of the device.
+  testWidgets('a test that does not think of the device asks for a folder and ends', (tester) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    const folders = MethodChannel('plugins.flutter.io/path_provider');
+    unawaited(folders.invokeMethod<String>('getApplicationCacheDirectory').then((_) => container.read(_number)));
+    _built['what waits for a folder'] = WeakReference(container);
   });
 
   /// The bare start of the app, the [time] time in this file; the parts of the first one are followed as well.
