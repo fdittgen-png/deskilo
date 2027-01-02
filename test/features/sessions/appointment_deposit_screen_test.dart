@@ -7,6 +7,11 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/account_activity_repository.dart';
+import 'package:deskilo/features/money/domain/finance_overview.dart';
+import 'package:deskilo/features/money/presentation/screens/my_finances_screen.dart';
+import 'package:deskilo/features/money/presentation/widgets/finance_invoice_peek.dart';
+import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
@@ -63,14 +68,14 @@ class _Port implements AppointmentPort {
       String? practitionerId, required DateTime startsAt}) => throw UnimplementedError('this page books, it moves nothing');
 }
 
-Future<void> _book(WidgetTester tester, _Port port) async {
+Future<void> _book(WidgetTester tester, _Port port, {FakeAccountActivityRepository? finances}) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(accountActivity: finances),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
         appointmentPortProvider.overrideWithValue(port),
       ],
@@ -99,6 +104,28 @@ void main() {
     expect(find.textContaining('F-ACPT-7'), findsOneWidget);
     expect(find.textContaining('15'), findsWidgets);
     expect(find.byKey(const ValueKey('appointment-pay-deposit')), findsOneWidget);
+  });
+
+  testWidgets('paying the deposit opens that invoice, with the id of the server in front of the business\'s own',
+      (tester) async {
+    final finances = FakeAccountActivityRepository();
+    await _book(tester, _Port(), finances: finances);
+    final here = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).read(financeCurrentTargetProvider)!;
+    expect(here.financeKey, isNot(here.workspaceId));
+    // made by the booking: what my finances read before it does not hold it
+    finances.financeOverview = FinanceOverview(invoices: [
+      FinanceInvoice(
+        id: 'i-1', workspaceId: here.workspaceId, workspaceName: 'Studio', number: 'F-ACPT-7',
+        issuedAt: kTestNow, totalCents: 1500, paidCents: 0, currency: 'EUR', state: FinanceState.open,
+      ).onInstallation(here.installationId),
+    ]);
+    // the notice has come up to its place
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const ValueKey('appointment-pay-deposit')));
+    await tester.pumpAndSettle();
+    final peek = tester.widget<FinanceInvoicePeek>(find.byType(FinanceInvoicePeek));
+    expect(peek.invoice.number, 'F-ACPT-7');
+    expect(tester.widget<MyFinancesScreen>(find.byType(MyFinancesScreen)).workspaceId, here.financeKey);
   });
 
   testWidgets('a person at the business\'s limit of unpaid deposits is told the limit', (tester) async {

@@ -42,9 +42,8 @@ import '../../features/me/presentation/public_person_screen.dart';
 import '../../features/me/providers/me_calendar_providers.dart';
 import '../../features/me/providers/personal_return_providers.dart';
 import '../../features/me/providers/personal_shell_providers.dart';
-import '../../features/money/presentation/my_finances_route.dart';
+import '../../features/money/presentation/pay_in_my_finances.dart';
 import '../../features/money/presentation/screens/my_finances_screen.dart';
-import '../../features/money/providers/asked_invoice_provider.dart';
 import '../../features/profile/presentation/screens/personal_info_screen.dart';
 import '../../features/profile/presentation/screens/privacy_screen.dart';
 import '../../features/profile/presentation/screens/profiles_screen.dart';
@@ -89,10 +88,13 @@ Future<void> _openMeBusiness(BuildContext context, WidgetRef ref, String busines
 /// them on their page Time, anything else in the business it is a date of.
 Future<void> _openMeRecord(BuildContext context, WidgetRef ref, MeCalendarItem item) async {
   if (item.kind.received) {
-    if (item.opensInvoice case final invoice?) {
-      ref.read(askedInvoiceProvider.notifier).ask((workspaceId: item.businessId, invoiceId: invoice));
-    }
-    return unawaited(context.push(myFinancesRoute(workspaceId: item.businessId)));
+    return payInMyFinances(
+      ProviderScope.containerOf(context, listen: false),
+      GoRouter.of(context),
+      workspaceId: item.businessId,
+      invoiceId: item.opensInvoice,
+      atHome: true,
+    );
   }
   final location = switch (item.kind) {
     MeCalendarKind.booking => Routes.reservation(Uri.encodeComponent(item.id)),

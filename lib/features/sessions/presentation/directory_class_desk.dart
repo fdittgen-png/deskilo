@@ -26,6 +26,7 @@ import '../../../core/ui/board/board_preferences.dart' show CalendarColour;
 import '../../../core/ui/board/board_words.dart';
 import '../../../core/ui/board/board_zones.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../money/presentation/pay_in_my_finances.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/session_join_request_commands.dart' show refusedForRequest;
 import '../application/session_refusal_reads.dart' show courseToBookOf;
@@ -247,6 +248,7 @@ class _DirectoryActs implements ClassActs {
   /// closes, so the classes are read again; one booked there is confirmed as one booked here.
   Future<void> _buy(ClassListing row) async {
     final router = GoRouter.maybeOf(context), directory = _directory, format = _format;
+    final container = ProviderScope.containerOf(context, listen: false);
     final nowOf = ref.read(nowOfProvider);
     final outcome = await showAppDialog<ClassBuyOutcome>(
       context: context,
@@ -256,7 +258,13 @@ class _DirectoryActs implements ClassActs {
         format: format,
         now: () => nowOf(row.workspace),
         // the person's invoices of that business, where the purchase is paid
-        onPay: (_) => router?.push('${Routes.accountActivity}?workspace=${row.workspace}'),
+        onPay: (purchase) => payInMyFinances(
+          container,
+          router,
+          workspaceId: row.workspace,
+          invoiceId: purchase.invoiceId,
+          atHome: true,
+        ),
       ),
     );
     if (!context.mounted) return;

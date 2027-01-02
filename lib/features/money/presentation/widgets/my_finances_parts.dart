@@ -105,21 +105,25 @@ class FinancesCoverage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    // #4492 — by the workspace's own id, the one the sources answer with
-    // and the documents are counted by; keyed by the network id the line
-    // printed a raw id for a document read from another installation.
+    // A source answers with the workspaces' own ids: its installation makes
+    // them whole, as the documents carry them, so that two servers' equal
+    // ids are neither named nor counted as one.
     final names = overview.workspaceNames;
     final counts = <String, int>{};
     for (final i in overview.invoices) {
-      counts[i.workspaceId] = (counts[i.workspaceId] ?? 0) + 1;
+      counts[i.networkId] = (counts[i.networkId] ?? 0) + 1;
     }
-    String answered(String host, Set<String> workspaceIds) => [
+    String wholeId(String? installation, String id) => installation == null ? id : '$installation:$id';
+    String answered(String host, String? installation, Set<String> workspaceIds) => [
           l10n.financesCoverageAnswered(host),
           if (workspaceIds.isEmpty)
             l10n.financesCoverageNoDocuments
           else
             for (final id in workspaceIds)
-              l10n.financesCoverageWorkspace(names[id] ?? id, counts[id] ?? 0),
+              l10n.financesCoverageWorkspace(
+                names[wholeId(installation, id)] ?? id,
+                counts[wholeId(installation, id)] ?? 0,
+              ),
         ].join(' · ');
     Widget line(String key, IconData icon, String text) =>
         MeSignLine(icon, key: ValueKey<String>(key), child: Text(text));
@@ -139,6 +143,7 @@ class FinancesCoverage extends StatelessWidget {
                 Icons.cloud_done_outlined,
                 answered(
                   _hostOf(source.origin) ?? l10n.financesCoverageHome,
+                  source.installationId,
                   source.workspaceIds,
                 ),
               ),
@@ -147,7 +152,7 @@ class FinancesCoverage extends StatelessWidget {
                 line(
                   'finances-coverage-host-${read.host.installationId}',
                   Icons.cloud_done_outlined,
-                  answered(read.host.name, read.workspaceIds),
+                  answered(read.host.name, read.host.installationId, read.workspaceIds),
                 )
               else if (read.status == FinanceHostStatus.reading)
                 line(
