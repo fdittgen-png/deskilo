@@ -387,7 +387,7 @@ void main() {
           final text = (await _print(tester, invoice, balance, positioned: positioned))
               .replaceAll(RegExp('[  ]'), ' ');
           for (final word in [
-            if (positioned) _en.billInvoiceTotal else _en.reportColTotal,
+            _en.reportColTotal,
             _en.billInvoiceRemaining,
             if (balance.paidCents != 0) _en.billInvoicePaid,
             if (balance.creditedCents != 0) _en.billInvoiceCredited,
@@ -399,11 +399,11 @@ void main() {
         });
       }
 
-      testWidgets('an unpaid invoice, $engine: the total is the balance due',
+      testWidgets('an unpaid invoice, $engine: prints its total and no balance',
           (tester) async {
         final text = await _print(tester, _invoice120, null, positioned: positioned);
-        // The letter says it once, over the total; the sheet names its total as what it is.
-        expect(_en.invoiceBalance.allMatches(text), hasLength(positioned ? 1 : 0));
+        // The letter and the sheet both name their total as what it is.
+        expect(text, isNot(contains(_en.invoiceBalance)));
         expect(text, contains(_en.reportColTotal));
         expect(text, isNot(contains(_en.billInvoiceRemaining)));
       });
