@@ -23,6 +23,7 @@ class SupabaseAppointmentClients implements AppointmentClientsPort {
   Future<Map<String, AppointmentClient>> clientsOf(String workspaceId, List<String> sessionIds) async {
     final rows = await retryTransient(
       'session_appointment_clients',
+      // consumer-contract: session_bookings
       () => _client
           .from(sessionBookingsTable)
           .select('session_id, member_id')
