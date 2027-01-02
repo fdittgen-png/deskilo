@@ -869,7 +869,8 @@ begin
     ms := round(extract(epoch from clock_timestamp() - t0) * 1000);
     v_orders := greatest(v_orders, ms); v_said := v_said || q || ' ' || ms || ' ms, ';
     if q = '{}' then
-      perform set_config('deskilo.scale.orders', concat_ws(' ', v -> 'matched', jsonb_array_length(v -> 'orders'), v #> '{counts,draft}', v #> '{counts,confirmed}',
+      -- a page holds 200 rows at most, whatever is asked
+      perform set_config('deskilo.scale.orders', concat_ws(' ', v -> 'matched', jsonb_array_length(v -> 'orders'), jsonb_array_length(public.customer_orders_page_v1(ws, '{}', 500) -> 'orders'), v #> '{counts,draft}', v #> '{counts,confirmed}',
         v #> '{counts,invoiced}', v #> '{counts,cancelled}', jsonb_array_length(v -> 'totals')), false);
     end if;
   end loop;
@@ -884,7 +885,7 @@ begin
           set_config('deskilo.scale.lists_said', v_said, false);
 end;
 $lists$;
-select is(current_setting('deskilo.scale.orders'), '2000 50 199 601 1100 100 2', 'the first page of 2 000 orders: 50 rows, each state counted over all of them, a total in each of two currencies');
+select is(current_setting('deskilo.scale.orders'), '2000 50 200 199 601 1100 100 2', 'the first page of 2 000 orders: 50 rows, 200 at most, each state counted over all of them, a total in each of two currencies');
 -- The whole list took 59 seconds on a machine of ours, its first page takes 0.2, the first question of a connection: four times that is the ceiling, and a
 -- second is what the page promises.
 select cmp_ok(current_setting('deskilo.scale.orders_ms')::int, '<', 1000,
