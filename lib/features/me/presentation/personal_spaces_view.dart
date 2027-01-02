@@ -108,23 +108,12 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     final linked = ref.watch(linkedServerSpacesProvider).value ?? const <LinkedServerSpaces>[]; // empty-ok: a server that did not answer says so among them
     // a place on a linked server is one of the person's like any other
     final some = loaded != null && !noSpaceAtAll(loaded, local, linked);
-    final every = loaded == null ? const <PersonalSpaceRow>[] : personalSpaceRows(loaded, local);
-    // the page says how many places the person has; one they left is found when looking, so a search counts among all
-    final count = _narrowed
-        ? _countOf(every, linked)
-        : _countOf([for (final row in every) if (!row.left) row], linkedPlaces(linked, present: true));
-    final shown = loaded == null || !_narrowed
-        ? count
-        : _countOf(
-            personalSpaceRows(loaded, local, query: _query, filter: _filter),
-            linkedPlaces(linked, query: _query, filter: _filter),
-          );
     return MePage(
       title: l10n.meMySpaces,
       about: loaded == null
           ? null
           : Text(
-              some && _narrowed ? l10n.mySpacesCountOf(shown, count) : l10n.mySpacesCount(count),
+              _counted(l10n, loaded, local, linked, narrowed: some && _narrowed),
               key: const ValueKey('my-spaces-count'),
             ),
       moreKey: const ValueKey('my-spaces-more'),
@@ -199,6 +188,28 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
         }),
       ],
     ];
+  }
+
+  /// How many places the person has; while the page is [narrowed], how many of all are shown. A place they have left is none
+  /// of theirs, but it is found when looking, so the narrowed page counts among all.
+  String _counted(
+    AppLocalizations l10n,
+    PersonalWorkspaceRefs loaded,
+    List<Workspace> local,
+    List<LinkedServerSpaces> linked, {
+    required bool narrowed,
+  }) {
+    final every = personalSpaceRows(loaded, local);
+    if (!narrowed) {
+      return l10n.mySpacesCount(
+        _countOf([for (final row in every) if (!row.left) row], linkedPlaces(linked, present: true)),
+      );
+    }
+    final shown = _countOf(
+      personalSpaceRows(loaded, local, query: _query, filter: _filter),
+      linkedPlaces(linked, query: _query, filter: _filter),
+    );
+    return l10n.mySpacesCountOf(shown, _countOf(every, linked));
   }
 
   /// How many places [rows] and those on linked servers are: a business and its test side are one.

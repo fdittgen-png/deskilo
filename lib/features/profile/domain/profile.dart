@@ -230,8 +230,7 @@ class Profile implements SystemStamped {
     address: address ?? this.address,
     countryCode: countryCode ?? this.countryCode,
     vatId: vatId ?? this.vatId,
-    lastSeenAt: lastSeenAt ?? this.lastSeenAt,
-    neverSeen: neverSeen && lastSeenAt == null,
+    lastSeenAt: lastSeenAt ?? this.lastSeenAt, neverSeen: neverSeen,
     birthday: birthday,
     avatarPath: avatarPath ?? this.avatarPath,
     // copyWith used to DROP these two: a status edit reset the

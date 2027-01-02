@@ -427,7 +427,7 @@ Vous appartenez à plusieurs entreprises et voulez votre propre ordre. Les cœur
 - Tant que vous n'avez déplacé aucun lieu, les lieux utilisés en dernier sont en tête. Votre premier déplacement garde l'ordre que vous voyez et en fait **Mon ordre**.
 - Dans **Mon ordre**, maintenez un lieu appuyé une seconde pour le faire glisser, ou utilisez **Monter** et **Descendre** dans son menu.
 - Touchez le nom d'un groupe pour le replier. Les groupes que vous avez créés peuvent être renommés ou supprimés depuis leur menu ; **Favoris** et **Autres** sont toujours là.
-- **Quitter ce lieu** se trouve à la fin du menu d'un lieu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'entreprise. Les propriétaires transmettent d'abord l'entreprise.
+- **Quitter ce lieu** se trouve à la fin du menu d'un lieu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'entreprise. Les personnes qui gèrent les membres lisent que vous êtes parti et combien de réservations sont encore à venir ; les réservations restent jusqu'à ce que quelqu'un les libère. Les propriétaires transmettent d'abord l'entreprise.
 
 **Voir aussi:** [Profils : un compte, plusieurs espaces](#profils--un-compte-plusieurs-espaces) · [Effacer mes données](#effacer-mes-données)
 

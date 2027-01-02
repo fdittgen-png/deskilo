@@ -1,15 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Invariant: the question before leaving names the day of the last booking that was found, not the end of the period searched.
+import 'package:deskilo/core/data/host_read.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/time/clock.dart';
-import 'package:deskilo/core/data/host_read.dart';
 import 'package:deskilo/features/me/providers/me_money_ports.dart';
 import 'package:deskilo/features/me/providers/open_at_business_provider.dart';
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
-import 'package:deskilo/features/reservations/providers/my_reservations_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/domain/my_sessions.dart';
 import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
@@ -45,7 +44,7 @@ class _Bookings extends Fake implements MyReservationsRepository {
 
   @override
   Future<MyReservationsPage> page(MyReservationsSource source, MyReservationsQuery query) async =>
-      MyReservationsPage(source: source, items: [for (final d in days) _Booking(d)], next: null, hasMore: false);
+      MyReservationsPage(source: source.installationId, items: [for (final d in days) _Booking(d)], next: null, hasMore: false);
 }
 
 /// A host that holds no class of the person.

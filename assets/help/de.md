@@ -405,7 +405,7 @@ Sie gehören mehreren Betrieben an und möchten Ihre eigene Reihenfolge. Herzen,
 - Solange Sie keinen Ort selbst verschoben haben, stehen die zuletzt genutzten Orte oben. Ihr erstes Verschieben behält die Reihenfolge, die Sie sehen, und macht sie zu **Meine Reihenfolge**.
 - Halten Sie in **Meine Reihenfolge** einen Ort eine Sekunde lang gedrückt, um ihn zu ziehen, oder nutzen Sie **Nach oben** und **Nach unten** in seinem Menü.
 - Tippen Sie auf den Namen einer Gruppe, um sie einzuklappen. Selbst angelegte Gruppen lassen sich über ihr Menü umbenennen oder löschen; **Favoriten** und **Andere** sind immer da.
-- **Diesen Ort verlassen** steht im Menü eines Ortes ganz unten. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Inhaber übergeben den Betrieb zuerst.
+- **Diesen Ort verlassen** steht im Menü eines Ortes ganz unten. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Wer die Mitglieder verwaltet, liest, dass Sie gegangen sind und wie viele Buchungen noch bevorstehen; die Buchungen bleiben, bis dort jemand sie freigibt. Inhaber übergeben den Betrieb zuerst.
 
 **Siehe auch:** [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles) · [Meine Daten löschen](help:user.privacy.erase)
 

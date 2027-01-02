@@ -405,7 +405,7 @@ Usted pertenece a varios negocios y quiere su propio orden. Los corazones, los g
 - Mientras no mueva usted ningún lugar, la lista muestra primero los que usó más recientemente. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
 - En **Mi orden**, mantenga pulsado un lugar durante un segundo para arrastrarlo, o use **Subir** y **Bajar** en su menú.
 - Toque el nombre de un grupo para plegarlo. Los grupos que haya creado pueden renombrarse o eliminarse desde su menú; **Favoritos** y **Otros** siempre están ahí.
-- **Salir de este lugar** está al final del menú de cada lugar. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el negocio. Los propietarios transmiten antes el negocio.
+- **Salir de este lugar** está al final del menú de cada lugar. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el negocio. Quien gestiona los miembros lee que usted se ha ido y cuántas reservas quedan por delante; las reservas siguen hasta que alguien las libere. Los propietarios transmiten antes el negocio.
 
 **Véase también:** [Perfiles: una cuenta, varios espacios](help:user.profile.profiles) · [Borrar mis datos](help:user.privacy.erase)
 

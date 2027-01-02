@@ -336,7 +336,6 @@ String _otherLine(
   EventType.supplierPartyLink => _supplierPartyLine(l10n, event, actor),
   EventType.memberJoin => memberJoinLine(l10n, event, actor, names),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
-  EventType.memberLeft => l10n.eventMemberLeft(bookingsAheadOnLeaving(event.payload), actor),
   EventType.soleDecision => soleDecisionLine(l10n, event, actor, currency),
   EventType.partyLinkRequested => linkAnswerLine(l10n, event) ?? _untilEnded(event, l10n.eventPartyLinkRequested, l10n.eventBillingPartyLinkEnded),
   EventType.sessionBooked => l10n.eventSessionBooked,
@@ -415,6 +414,7 @@ String _noticeOrFallbackLine(
   WorkspaceEvent event,
   String actor,
 ) => switch (event.type) {
+  EventType.memberLeft => l10n.eventMemberLeft(bookingsAheadOnLeaving(event.payload), actor),
   EventType.badgeSecurityAlert => l10n.eventBadgeSecurityAlert(
     (event.payload['failures'] as num?)?.toInt() ?? 0,
     (event.payload['window_minutes'] as num?)?.toInt() ?? 0,

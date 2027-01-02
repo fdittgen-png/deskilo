@@ -41,6 +41,7 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `editor -> workspace`
 - `events -> money`
 - `events -> plan`
+- `events -> reservations`
 - `events -> workspace`
 - `help -> auth`
 - `help -> workspace`
@@ -115,6 +116,7 @@ Reciprocal:
 - `calendar <-> reservations`
 - `directory <-> workspace`
 - `events <-> money`
+- `events <-> reservations`
 - `events <-> workspace`
 - `money <-> plan`
 - `money <-> workspace`
