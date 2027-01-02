@@ -179,6 +179,22 @@ abstract final class _Editor {
     return minutes == null || minutes > SessionResourceLimits.travelMinutesMax ? null : minutes;
   }
 
+  /// How the sheet holds hours while they are written: by the opening hours of the business and the reader's week.
+  static PractitionerHoursDraft Function(List<WeeklyHours> hours, [List<HoursException> exceptions]) _hoursDraftOf(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final calendar = ref.read(readyWorkspaceContextProvider)?.calendar;
+    final firstDay = weekStartOf(appFormatOf(context));
+    return (hours, [exceptions = const []]) => PractitionerHoursDraft(
+      work: calendar?.workHours ?? WorkHours.defaults,
+      openWeekdays: calendar?.openWeekdays ?? const [1, 2, 3, 4, 5, 6, 7],
+      firstDay: firstDay,
+      hours: hours,
+      exceptions: exceptions,
+    );
+  }
+
   /// The sheet of a practitioner: the name shown, the public lines and the services given; saved as one write. A new one
   /// for a [member] opens with their name and is linked to them after the save. It shows who is here already: a teacher is
   /// opened instead, and a member gets the sheet for themselves, with what was [typed].
@@ -194,10 +210,7 @@ abstract final class _Editor {
     final commands = ref.read(sessionResourceCommandsProvider);
     final fields = _fieldsOf(held, member?.name, typed);
     final given = {...?held?.serviceIds ?? typed?.serviceIds};
-    final work = ref.read(readyWorkspaceContextProvider)?.calendar.workHours ?? WorkHours.defaults;
-    final firstDay = weekStartOf(appFormatOf(context));
-    PractitionerHoursDraft hoursOf(List<WeeklyHours> hours, [List<HoursException> exceptions = const []]) =>
-        PractitionerHoursDraft(work: work, firstDay: firstDay, hours: hours, exceptions: exceptions);
+    final hoursOf = _hoursDraftOf(context, ref);
     final hours = hoursOf(held?.hours ?? typed?.hours ?? const [], held?.exceptions ?? typed?.exceptions ?? const []);
     // the account is written apart from the sheet, which then saves over the revision that left
     var revision = held?.revision;

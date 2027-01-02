@@ -97071,6 +97071,12 @@ abstract class AppLocalizations {
   /// **'Choose the date.'**
   String get sessionHoursDateRequired;
 
+  /// Under a line of a practitioner's weekly hours that holds no day, once a save was tried
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get sessionHoursDayRequired;
+
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursEndNotAfterStart
   ///
   /// In en, this message translates to:
@@ -97124,6 +97130,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No weekly hours yet.'**
   String get sessionHoursNone;
+
+  /// Under a line of a practitioner's weekly hours: days is one or more names of weekdays on which the business does not open
+  ///
+  /// In en, this message translates to:
+  /// **'The business is closed on: {days}. You can still save these hours.'**
+  String sessionHoursOnClosedDay(String days);
 
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursOverlap
   ///

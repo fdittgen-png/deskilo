@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3630 (studio S1) -- a practitioner's hours, in the practitioner's sheet: the spans of their week (a day, from, to) and
-// the dated exceptions to it (a date, from, to, and whether they work then or not). A new span starts on the business's
-// working day, the first on the reader's first day of the week; the rules are PractitionerHours's, shown under the span they hold for.
+// #3630 (studio S1) -- a practitioner's hours, in the practitioner's sheet: the lines of their week (days, from, to) and
+// the dated exceptions to it (a date, from, to, and whether they work then or not). A new line has the business's working
+// day on the first day it opens that has no hours yet; the rules are PractitionerHours's, shown under the line they hold for.
 import 'package:flutter/material.dart';
 
 import '../../../core/help/help_anchors.dart';
@@ -19,6 +19,7 @@ import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_resources.dart';
+import '../domain/worked_week.dart';
 
 /// One dated exception as it is being written: its date may not be chosen yet.
 typedef _ExceptionRow = ({
@@ -30,13 +31,15 @@ typedef _ExceptionRow = ({
 
 /// What the hours fields hold while the sheet is open; the sheet reads [hours] and [exceptions] when it saves.
 class PractitionerHoursDraft extends ChangeNotifier {
-  /// [work] is the business's working day, [firstDay] the reader's first day of the week (1 Monday .. 7 Sunday).
+  /// [work] is the business's working day, [openWeekdays] the days it opens, [firstDay] the reader's first day of the
+  /// week (1 Monday .. 7 Sunday).
   PractitionerHoursDraft({
     required this.work,
+    required this.openWeekdays,
     required this.firstDay,
     List<WeeklyHours> hours = const [],
     List<HoursException> exceptions = const [],
-  }) : _weekly = [...hours],
+  }) : _lines = weekLinesOf(hours),
        _exceptions = [
          for (final e in exceptions)
            (
@@ -48,31 +51,53 @@ class PractitionerHoursDraft extends ChangeNotifier {
        ];
 
   final WorkHours work;
+  final List<int> openWeekdays;
   final int firstDay;
-  final List<WeeklyHours> _weekly;
+  final List<WeekLine> _lines;
   final List<_ExceptionRow> _exceptions;
 
-  List<WeeklyHours> get weekly => List.unmodifiable(_weekly);
+  /// The week as it is saved: one span for each day.
+  List<WeeklyHours> get weekly => weeklyHoursOf(_lines);
+
+  /// The week as it is written: one line for the days with the same hours.
+  List<WeekLine> get lines => List.unmodifiable(_lines);
   List<_ExceptionRow> get _rows => List.unmodifiable(_exceptions);
 
-  /// Adds a span on the day after the last one (the reader's first day for the first), over the business's working day.
+  /// Adds a line over the business's working day, on the first day of the reader's week that the business opens and that
+  /// has no hours yet; on no day once all of them have.
   void addWeekly() {
-    final day = _weekly.isEmpty ? firstDay : _weekly.last.weekday % 7 + 1;
-    _weekly.add((
-      weekday: day,
+    final taken = {for (final line in _lines) ...line.days};
+    final next = [
+      for (var i = 0; i < 7; i++) (firstDay - 1 + i) % 7 + 1,
+    ].where((day) => openWeekdays.contains(day) && !taken.contains(day)).firstOrNull;
+    _lines.add((
+      days: {?next},
       startMinute: work.startMinutes,
       endMinute: work.endMinutes,
     ));
     notifyListeners();
   }
 
-  void setWeekly(int index, WeeklyHours span) {
-    _weekly[index] = span;
+  /// Gives the line [index] other hours.
+  void setTimes(int index, int startMinute, int endMinute) {
+    _lines[index] = (days: _lines[index].days, startMinute: startMinute, endMinute: endMinute);
     notifyListeners();
   }
 
+  /// Puts [weekday] on the line [index], or takes it off.
+  void toggleDay(int index, int weekday) {
+    final (:days, :startMinute, :endMinute) = _lines[index];
+    _lines[index] = (
+      days: days.contains(weekday) ? days.difference({weekday}) : {...days, weekday},
+      startMinute: startMinute,
+      endMinute: endMinute,
+    );
+    notifyListeners();
+  }
+
+  /// Takes the line [index] out of the week.
   void removeWeekly(int index) {
-    _weekly.removeAt(index);
+    _lines.removeAt(index);
     notifyListeners();
   }
 
@@ -109,8 +134,14 @@ class PractitionerHoursDraft extends ChangeNotifier {
         ),
   ];
 
-  Map<int, HoursProblem> get weeklyProblems =>
-      PractitionerHours.weeklyProblems(_weekly);
+  /// The problems of the lines of the week, by their index.
+  Map<int, HoursProblem> get weeklyProblems => weekLineProblems(_lines);
+
+  /// The lines of the week on no day, by index.
+  Set<int> get dayless => {
+    for (final (i, line) in _lines.indexed)
+      if (line.days.isEmpty) i,
+  };
 
   /// The problems of the exceptions, by their index among all of them (one without a date is its own problem).
   Map<int, HoursProblem> get exceptionProblems {
@@ -130,7 +161,7 @@ class PractitionerHoursDraft extends ChangeNotifier {
 
   /// Whether the hours may be saved as they stand.
   bool get valid =>
-      weeklyProblems.isEmpty && exceptionProblems.isEmpty && undated.isEmpty;
+      weeklyProblems.isEmpty && dayless.isEmpty && exceptionProblems.isEmpty && undated.isEmpty;
 
   /// #4804 -- whether a save was tried: an exception just added shows no "date required" before it.
   bool get checked => _checked;
@@ -239,7 +270,7 @@ class PractitionerHoursFields extends StatelessWidget {
   }
 }
 
-/// The spans of a week, each with its day, its from and to: the practitioner's own, or those of one engagement.
+/// The lines of a week, each with its days, its from and to: the practitioner's own, or those of one engagement.
 class WeeklyHoursFields extends StatelessWidget {
   const WeeklyHoursFields({super.key, required this.draft, required this.none, this.keyPrefix = 'practitioner-hours'});
 
@@ -253,26 +284,26 @@ class WeeklyHoursFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    final l10n = context.l10n, days = _days(context);
     return ListenableBuilder(
       listenable: draft,
       builder: (context, _) {
-        final problems = draft.weeklyProblems;
+        final problems = draft.weeklyProblems, dayless = draft.checked ? draft.dayless : const <int>{};
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (draft.weekly.isEmpty)
+            if (draft.lines.isEmpty)
               Text(
                 none,
                 key: ValueKey('$keyPrefix-none'),
               ),
-            for (final (i, span) in draft.weekly.indexed)
+            for (final (i, line) in draft.lines.indexed)
               _SpanRow(
                 keyPrefix: '$keyPrefix-$i',
-                lead: AppChoiceChips<int>(
+                lead: AppFilterChips<int>(
                   key: ValueKey('$keyPrefix-$i-day'),
                   choices: [
-                    for (final day in _days(context))
+                    for (final day in days)
                       AppChoice(
                         value: day.weekday,
                         label: day.name,
@@ -281,24 +312,21 @@ class WeeklyHoursFields extends StatelessWidget {
                         ),
                       ),
                   ],
-                  selected: span.weekday,
-                  onSelected: (d) => draft.setWeekly(i, (
-                    weekday: d,
-                    startMinute: span.startMinute,
-                    endMinute: span.endMinute,
-                  )),
+                  selected: line.days,
+                  onToggled: (day) => draft.toggleDay(i, day),
                 ),
-                startMinute: span.startMinute,
-                endMinute: span.endMinute,
-                onTimes: (start, end) => draft.setWeekly(i, (
-                  weekday: span.weekday,
-                  startMinute: start,
-                  endMinute: end,
-                )),
+                startMinute: line.startMinute,
+                endMinute: line.endMinute,
+                onTimes: (start, end) => draft.setTimes(i, start, end),
                 onRemove: () => draft.removeWeekly(i),
-                error: problems[i] == null
-                    ? null
-                    : _problemText(l10n, problems[i]!),
+                note: _closedNote(l10n, [
+                  for (final day in days)
+                    if (line.days.contains(day.weekday) && !draft.openWeekdays.contains(day.weekday)) day.name,
+                ]),
+                error: switch (problems[i]) {
+                  final problem? => _problemText(l10n, problem),
+                  null => dayless.contains(i) ? l10n.sessionHoursDayRequired : null,
+                },
               ),
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -315,6 +343,10 @@ class WeeklyHoursFields extends StatelessWidget {
     );
   }
 
+  /// What a line says of its days on which the business is [closed]: it is kept as it is written; null for none.
+  static String? _closedNote(AppLocalizations l10n, List<String> closed) =>
+      closed.isEmpty ? null : l10n.sessionHoursOnClosedDay(closed.join(', '));
+
   /// The days of the week in the reader's order, each with its number (1 Monday .. 7 Sunday) and its name.
   static List<({int weekday, String name})> _days(BuildContext context) {
     final format = appFormatOf(context);
@@ -330,7 +362,7 @@ class WeeklyHoursFields extends StatelessWidget {
 const _endOfDay = 24 * 60;
 const _lateEvening = 23 * 60;
 
-/// One span: what leads it (a day or a date), its from and to, what stands below them, and its problem.
+/// One span: what leads it (days or a date), its from and to, what stands below them, a note on it, and its problem.
 class _SpanRow extends StatelessWidget {
   const _SpanRow({
     required this.keyPrefix,
@@ -340,6 +372,7 @@ class _SpanRow extends StatelessWidget {
     required this.onTimes,
     required this.onRemove,
     this.below,
+    this.note,
     this.error,
   });
 
@@ -350,6 +383,9 @@ class _SpanRow extends StatelessWidget {
   final int endMinute;
   final void Function(int start, int end) onTimes;
   final VoidCallback onRemove;
+
+  /// What is worth knowing about the span and keeps nobody from saving it.
+  final String? note;
   final String? error;
 
   @override
@@ -419,6 +455,11 @@ class _SpanRow extends StatelessWidget {
                 title: l10n.sessionHoursUntilEndOfDay,
                 onChanged: (on) => onTimes(startMinute, on ? _endOfDay : _lateEvening),
               ),
+              if (note case final note?)
+                Padding(
+                  padding: AppSpacing.smH,
+                  child: Text(note, key: ValueKey('$keyPrefix-note'), style: Theme.of(context).textTheme.bodySmall),
+                ),
               if (error case final error?) FieldProblem(key: ValueKey('$keyPrefix-problem'), text: error),
             ],
           ),

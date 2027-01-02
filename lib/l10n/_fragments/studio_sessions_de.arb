@@ -71,6 +71,8 @@
   "sessionHoursDateRequired": "Wählen Sie das Datum.",
   "sessionHoursEndNotAfterStart": "Das Ende liegt nach dem Beginn.",
   "sessionHoursOverlap": "Diese Zeiten überschneiden sich mit anderen desselben Tages.",
+  "sessionHoursDayRequired": "Wählen Sie mindestens einen Tag.",
+  "sessionHoursOnClosedDay": "An diesen Tagen ist geschlossen: {days}. Sie können die Zeiten trotzdem speichern.",
   "sessionHoursInvalid": "Einige Zeiten müssen korrigiert werden.",
   "refusalSessionEntryChanged": "Dieser Eintrag des Stundenplans wurde inzwischen geändert: Öffnen Sie ihn erneut.",
   "refusalSessionBookedChangeWaits": "Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.",

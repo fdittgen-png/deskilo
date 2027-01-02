@@ -4274,6 +4274,7 @@ Map<String, _Getter> _part5() => {
   'sessionFeeUnanswered': (l) => l.sessionFeeUnanswered,
   'sessionHeldOpenEnd': (l) => l.sessionHeldOpenEnd,
   'sessionHoursAdd': (l) => l.sessionHoursAdd,
+  'sessionHoursDayRequired': (l) => l.sessionHoursDayRequired,
   'sessionHoursInvalid': (l) => l.sessionHoursInvalid,
   'sessionLeadersLead': (l) => l.sessionLeadersLead,
   'sessionNoteLost': (l) => l.sessionNoteLost,

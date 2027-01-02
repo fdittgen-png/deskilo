@@ -71,6 +71,8 @@
   "sessionHoursDateRequired": "Choisissez la date.",
   "sessionHoursEndNotAfterStart": "La fin vient après le début.",
   "sessionHoursOverlap": "Ces horaires touchent d'autres horaires du même jour.",
+  "sessionHoursDayRequired": "Choisissez au moins un jour.",
+  "sessionHoursOnClosedDay": "L’établissement est fermé ces jours-là : {days}. Vous pouvez quand même enregistrer ces horaires.",
   "sessionHoursInvalid": "Des horaires sont à corriger.",
   "refusalSessionEntryChanged": "Cette ligne de l'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu'elle contient.",
   "refusalSessionBookedChangeWaits": "Les séances réservées restent telles quelles pour l'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.",

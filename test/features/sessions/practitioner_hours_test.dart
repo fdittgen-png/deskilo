@@ -2,8 +2,9 @@
 //
 // #3630 (studio S1) -- a practitioner's week and its dated exceptions: a span starts before it ends and two spans of one day
 // never meet (a span is half-open), an exception meets only one of its own kind; in the sheet a new span starts on the
-// business's working day, a span that meets another or an exception with no date is refused where it stands and nothing is
-// stored, and once corrected the week and the exception are saved -- on a phone.
+// business's working day and on a day it opens, one line holds the days with the same hours, a
+// span that meets another or an exception with no date is refused where it stands and nothing is stored, and once corrected
+// the week and the exception are saved -- on a phone.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -29,7 +30,8 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-Future<InMemorySessionResources> _pump(WidgetTester tester) async {
+/// The page of the practitioners on a phone, in a business open on [openWeekdays].
+Future<InMemorySessionResources> _pump(WidgetTester tester, {List<int>? openWeekdays}) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -52,12 +54,32 @@ Future<InMemorySessionResources> _pump(WidgetTester tester) async {
     ),
   );
   await tester.pumpAndSettle();
+  if (openWeekdays != null) {
+    final app = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+    await app.read(workspaceRepositoryProvider).setOpenWeekdays('ws-1', openWeekdays);
+    app.invalidate(workspaceContextProvider);
+    await tester.pumpAndSettle();
+  }
   unawaited(
     GoRouter.of(tester.element(find.byType(Scaffold).first))
         .push('/sessions/practitioners'),
   );
   await tester.pumpAndSettle();
   return resources;
+}
+
+/// The days chosen on the line [index] of the week, 1 Monday to 7 Sunday.
+Set<int> _daysOf(WidgetTester tester, int index) => {
+  for (var day = 1; day <= 7; day++)
+    if (tester.widget<FilterChip>(_key('practitioner-hours-$index-day-$day')).selected) day,
+};
+
+/// Saves Tom with [hours] and opens his sheet.
+Future<void> _openTom(WidgetTester tester, InMemorySessionResources resources, List<WeeklyHours> hours) async {
+  final saved = await resources.savePractitioner('ws-1', PractitionerDraft(displayName: 'Tom', hours: hours));
+  ProviderScope.containerOf(tester.element(find.byType(Scaffold).last)).invalidate(sessionPractitionersProvider('ws-1'));
+  await tester.pumpAndSettle();
+  await _tap(tester, _key('session-practitioner-open-$saved'));
 }
 
 void main() {
@@ -119,8 +141,7 @@ void main() {
     // two spans, each over the business's working day
     await _tap(tester, _key('practitioner-hours-add'));
     await _tap(tester, _key('practitioner-hours-add'));
-    // both on Monday: they meet
-    await _tap(tester, _key('practitioner-hours-0-day-1'));
+    // the first stands on Monday, the second takes Monday beside its own day: they meet
     await _tap(tester, _key('practitioner-hours-1-day-1'));
     expect(_key('practitioner-hours-0-problem'), findsOneWidget);
     expect(_key('practitioner-hours-1-problem'), findsOneWidget);
@@ -214,11 +235,75 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(_key('session-practitioner-name'), 'Ana');
     await _tap(tester, _key('practitioner-hours-add'));
-    await _tap(tester, _key('practitioner-hours-0-day-1'));
     await _tap(tester, _key('practitioner-hours-0-end-of-day'));
     expect(find.text('To midnight'), findsWidgets);
     await _tap(tester, _key('session-practitioner-save'));
     expect((await resources.practitioners('ws-1')).single.hours.single.endMinute, 24 * 60);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('hours start on the first day the business opens; those on a closed day say so and are saved', (tester) async {
+    final resources = await _pump(tester, openWeekdays: const [2, 3, 4, 5, 6]);
+    await tester.tap(_key('session-practitioner-add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_key('session-practitioner-name'), 'Ana');
+    await _tap(tester, _key('practitioner-hours-add'));
+    expect(_daysOf(tester, 0), {2}, reason: 'the business is closed on Monday');
+    expect(_key('practitioner-hours-0-note'), findsNothing);
+    await _tap(tester, _key('practitioner-hours-0-day-1'));
+    expect(_key('practitioner-hours-0-note'), findsOneWidget);
+    expect(find.textContaining('closed on: Monday.'), findsOneWidget);
+    await _tap(tester, _key('session-practitioner-save'));
+    expect([for (final hours in (await resources.practitioners('ws-1')).single.hours) hours.weekday], [1, 2]);
+  });
+
+  testWidgets('one line holds several days, each saved as its own; a day with other hours gets a second line', (tester) async {
+    final resources = await _pump(tester, openWeekdays: const [1, 2, 3]);
+    await _openTom(tester, resources, const [
+      (weekday: 1, startMinute: 540, endMinute: 720),
+      (weekday: 2, startMinute: 540, endMinute: 720),
+    ]);
+    expect(_daysOf(tester, 0), {1, 2}, reason: 'the same hours on two days are one line');
+    expect(_key('practitioner-hours-1'), findsNothing);
+    // the last day is taken off the line, which then needs one
+    await _tap(tester, _key('practitioner-hours-0-day-1'));
+    await _tap(tester, _key('practitioner-hours-0-day-2'));
+    expect(_key('practitioner-hours-0-problem'), findsNothing);
+    await _tap(tester, _key('session-practitioner-save'));
+    expect(_key('practitioner-hours-0-problem'), findsOneWidget);
+    expect((await resources.practitioners('ws-1')).single.hours, hasLength(2), reason: 'nothing is stored');
+    await _tap(tester, _key('practitioner-hours-0-day-1'));
+    await _tap(tester, _key('practitioner-hours-0-day-2'));
+    await _tap(tester, _key('practitioner-hours-add'));
+    expect(_daysOf(tester, 1), {3}, reason: 'the next day the business opens that has no hours');
+    await _tap(tester, _key('practitioner-hours-1-day-2'));
+    expect(_key('practitioner-hours-0-problem'), findsOneWidget, reason: 'both lines hold Tuesday');
+    await _tap(tester, _key('practitioner-hours-1-day-2'));
+    await _tap(tester, _key('session-practitioner-save'));
+    const work = WorkHours.defaults;
+    expect((await resources.practitioners('ws-1')).single.hours, [
+      (weekday: 1, startMinute: 540, endMinute: 720),
+      (weekday: 2, startMinute: 540, endMinute: 720),
+      (weekday: 3, startMinute: work.startMinutes, endMinute: work.endMinutes),
+    ]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('saved hours opened and saved again are the same hours', (tester) async {
+    final resources = await _pump(tester);
+    final week = <WeeklyHours>[
+      for (var day = 2; day <= 5; day++) ...[
+        (weekday: day, startMinute: 540, endMinute: 720),
+        (weekday: day, startMinute: 780, endMinute: day == 4 ? 1440 : 1080),
+      ],
+      (weekday: 7, startMinute: 600, endMinute: 660),
+    ];
+    await _openTom(tester, resources, week);
+    expect(_daysOf(tester, 0), {2, 3, 4, 5});
+    expect(_daysOf(tester, 1), {2, 3, 5});
+    expect(_daysOf(tester, 2), {4});
+    expect(_daysOf(tester, 3), {7});
+    await _tap(tester, _key('session-practitioner-save'));
+    expect((await resources.practitioners('ws-1')).single.hours, week);
   });
 }

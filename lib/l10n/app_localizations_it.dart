@@ -65151,6 +65151,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionHoursDateRequired => 'Scegli la data.';
 
   @override
+  String get sessionHoursDayRequired => 'Scelga almeno un giorno.';
+
+  @override
   String get sessionHoursEndNotAfterStart => 'La fine viene dopo l\'inizio.';
 
   @override
@@ -65178,6 +65181,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionHoursNone => 'Ancora nessun orario settimanale.';
+
+  @override
+  String sessionHoursOnClosedDay(String days) {
+    return 'L’attività è chiusa in questi giorni: $days. Può salvare comunque questi orari.';
+  }
 
   @override
   String get sessionHoursOverlap =>
