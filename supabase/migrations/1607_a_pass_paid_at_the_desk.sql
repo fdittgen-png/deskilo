@@ -43,7 +43,7 @@ begin
                             (v_taken ->> 'waiting_event_id')::uuid);$new$);
   v_def := pg_temp.place_replace(v_def, 'v_payment\s+uuid;', E'\\&\n  v_taken jsonb;');
   if v_def is null then
-    raise exception '1605: the payment in sell_guest_pass is not found exactly once' using errcode = 'DKG11';
+    raise exception '1607: the payment in sell_guest_pass is not found exactly once' using errcode = 'DKG11';
   end if;
   execute v_def;
 
@@ -53,10 +53,10 @@ begin
     E'\\&\n  -- a customer without an account has no profile: the name the business gave them\n'
     '  v_actor_name := coalesce(v_actor_name, v_actor.managed_name, '''');');
   if v_def is null then
-    raise exception '1605: the name in match_invoice_part is not found exactly once' using errcode = 'DKG11';
+    raise exception '1607: the name in match_invoice_part is not found exactly once' using errcode = 'DKG11';
   end if;
   execute v_def;
 end
 $do$;
 
-select public.set_deskilo_schema_version(1605);
+select public.set_deskilo_schema_version(1607);

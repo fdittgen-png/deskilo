@@ -1,10 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 --
--- A guest pass paid at the desk (1605): the payment settles the invoice in the same step, to the cent, with VAT, without and over
+-- A guest pass paid at the desk (1607): the payment settles the invoice in the same step, to the cent, with VAT, without and over
 -- several days; a pass not paid keeps its open invoice; a repeated request adds nothing; a payment that waits for a second person
 -- settles the invoice when it is approved; a payment that cannot settle it leaves no half sale.
 begin;
-select plan(25);
+select plan(33);
 
 create or replace function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000005946' || p)::uuid
@@ -151,6 +151,42 @@ select lives_ok(format('select public.respond_to_event(%L, true)', pg_temp.got('
 reset role;
 select is(pg_temp.state('c6'), '0 0 confirmed', 'then the invoice is settled, with nothing to match by hand');
 select is((select count(*)::int from public.invoice_match_payments where invoice_id = pg_temp.got('c6', 'invoice_id')::uuid), 1, 'once');
+
+-- 26-33. who sells a paid pass: whoever issues the invoices and books for others, and nobody else
+insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
+values (pg_temp.u('a3'), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'a3@paid-at-the-desk.test', '', now(), now(), now());
+insert into public.members(id, workspace_id, user_id, joined_at) values (pg_temp.u('b3'), pg_temp.ws(), pg_temp.u('a3'), '2026-01-01');
+delete from public.validation_policies where workspace_id = pg_temp.ws();
+create function pg_temp.try_sale(p_req text, p_day int) returns text language sql as $$
+  select public.sell_guest_pass(pg_temp.ws(), current_setting('deskilo.pd.with')::uuid, '{"first_name":"Gina","last_name":"Guest"}',
+    pg_temp.u('5e'), pg_temp.at(p_day, 9), pg_temp.at(p_day, 18), case when p_req is null then null else pg_temp.u(p_req) end, true, 'cash', 1)::text
+$$;
+grant execute on function pg_temp.try_sale(text, int) to authenticated;
+update public.workspaces set role_permissions = '{"member": ["manageReservations", "manageBilling", "viewFinances"]}' where id = pg_temp.ws();
+select pg_temp.act_as(pg_temp.u('a3'));
+select throws_ok($$ select pg_temp.try_sale('c7', 8) $$, '42501', 'not allowed to sell a guest pass',
+  'somebody who keeps the payments but issues no invoices sells no pass, as before');
+reset role;
+update public.workspaces set role_permissions = '{"member": ["manageReservations", "issueInvoices"]}' where id = pg_temp.ws();
+select pg_temp.act_as(pg_temp.u('a3'));
+select lives_ok($$ select set_config('deskilo.pd.c7', pg_temp.try_sale('c7', 8), true) $$,
+  'somebody who issues invoices sells a paid pass without being an administrator, as before');
+reset role;
+select is(pg_temp.state('c7'), '0 0 confirmed', 'and its invoice is settled');
+select pg_temp.act_as(pg_temp.u('a3'));
+select lives_ok($$ select set_config('deskilo.pd.c7', pg_temp.try_sale('c7', 8), true) $$, 'sent again after a lost answer, it is answered');
+reset role;
+select is(pg_temp.got('c7', 'replayed'), 'true', 'as a repeat');
+select is((select concat_ws(' ', (select count(*) from public.guest_passes p where p.client_request_id = pg_temp.u('c7')),
+                            (select count(*) from public.invoices i where i.member_id = pg_temp.got('c7', 'member_id')::uuid),
+                            (select count(*) from public.ledger_entries l where l.member_id = pg_temp.got('c7', 'member_id')::uuid and l.category = 'payment'))),
+  '1 1 1', 'one pass, one invoice, one payment');
+select pg_temp.act_as(pg_temp.u('a1'));
+select throws_ok($$ select pg_temp.try_sale(null, 9) $$, 'P0001', 'a request id is required', 'a sale names its request, as before');
+select set_config('request.jwt.claims', (current_setting('request.jwt.claims')::jsonb || '{"client_id":"assistant"}')::text, true);
+select throws_ok($$ select pg_temp.try_sale('c8', 9) $$, 'P0001', 'guest passes are sold in the Deskilo app',
+  'an assistant is answered as before');
+reset role;
 
 select * from finish();
 rollback;
