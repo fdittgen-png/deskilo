@@ -5,6 +5,8 @@
 // sale writes an invoice: refused while the invoices to customers are switched off, whoever may switch them on is shown
 // the page; refused for what the invoice lacks, it names the facts and where they are entered. Whoever manages the billing may sell it valid at once and paid later, saying why. An answer that was lost is
 // asked for again by the same button, and the pass is sold once.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +15,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -366,6 +369,8 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
     ref
       ..invalidate(deskCustomersProvider(widget.workspaceId))
       ..invalidate(memberSessionHoldingsProvider((workspaceId: widget.workspaceId, memberId: buyer.id)));
+    // the sale is a bill too: the money pages open behind this sheet show it
+    unawaited(savedTo(ref, const ['invoices', 'ledger_entries']));
     AppSnack.success(context, l10n.deskTaskSold(buyer.name), replace: true);
     return null;
   }

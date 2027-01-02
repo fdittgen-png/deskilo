@@ -1,0 +1,5 @@
+{
+  "@@locale": "it",
+  "linkedDetailsWaiting": "{name} ha confermato il collegamento, ma il suo indirizzo non è ancora nella scheda: il documento porterebbe solo il nome. Riprendi prima i suoi dati.",
+  "@linkedDetailsWaiting": {"description":"On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting","placeholders":{"name":{"type":"String"}}}
+}

@@ -74,6 +74,19 @@ class WorkspaceReports extends ConsumerWidget {
 
   /// #2313 — the tab the Reporting menu asked for (`/reports?section=`).
   final String? initialSection;
+  /// At the desk: the section the menu opened, or every report with the tools under it without one.
+  Widget _deskSection({required List<ReportPage> pages, required List<Widget> tools, required List<Widget> templates}) {
+    final section = ReportSection.values.where((s) => s.name == initialSection).firstOrNull;
+    final tiles = {'documents': documents, 'templates': templates}[initialSection] ?? const [];
+    if (tiles.isNotEmpty) {
+      return ListView(key: ValueKey('reports-section-$initialSection'), padding: AppSpacing.gutterAll, children: tiles);
+    }
+    final shown = [for (final p in pages) if (section == null || p.section == section) p];
+    return shown.isEmpty || section == null
+        ? ReportsTable(pages: pages, tools: tools)
+        : ReportsTable(key: ValueKey('reports-section-$initialSection'), pages: shown, tools: const []);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -94,7 +107,7 @@ class WorkspaceReports extends ConsumerWidget {
     final tools = [...documents, if (templates) templateTile];
     // #3617 — at the desk the reports are one records table.
     if (WindowClass.of(context).index >= WindowClass.expanded.index) {
-      return ReportsTable(pages: pages, tools: tools);
+      return _deskSection(pages: pages, tools: tools, templates: [if (templates) templateTile]);
     }
     Widget link(ReportPage p) => ListTile(key: ValueKey('reports-${p.id}'), leading: Icon(p.icon),
       title: Text(p.name(l)), subtitle: Text(p.covers(l)), trailing: const Icon(Icons.chevron_right),

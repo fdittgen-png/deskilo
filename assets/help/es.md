@@ -11856,7 +11856,7 @@ La guía dice también si esa primera reserva o factura es realmente posible. Un
 
 Cuando todo lo necesario está hecho, **Revisar y abrir** tiene el botón **Abrir**. Una empresa de prueba sin lado real se convierte ella misma en la real: DesKilo pregunta **¿Declarar real este espacio?** y, tras su sí, la página dice **Esta empresa está abierta.** Solo puede hacerlo el propietario o un copropietario.
 
-- Los datos de ejemplo tienen que irse antes. Mientras los haya, la página lo dice y tiene **Borrar los datos de ejemplo** en lugar del botón.
+- Los datos de ejemplo tienen que irse antes. Mientras los haya, la página lo dice y tiene **Borrar los datos de ejemplo** en lugar del botón. Antes pregunta, con el número de miembros, reservas y pagos que se van; los suyos se quedan.
 - Una empresa que tuvo alguna vez una fecha elegida sigue siendo de prueba. Empiece de verdad con una nueva.
 - En una pareja, el lado de prueba sigue siendo de prueba. **Abrir** le lleva al lado real, donde elige en [Despliegue](app:/deployment) qué copiar. Si **Despliegues** está desactivado allí, toque antes **Activar**.
 

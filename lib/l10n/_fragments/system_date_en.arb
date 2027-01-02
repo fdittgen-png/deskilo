@@ -384,5 +384,9 @@
   "systemDateResetAsk": "Give this business real time again? What was made on the chosen date stays.",
   "@systemDateResetAsk": {
     "description": "The chosen date of a test business: Give this business real time again? What was made on the chosen date stays."
+  },
+  "systemDateRunsOnActive": "On: the time runs on at normal speed from the date you set.",
+  "@systemDateRunsOnActive": {
+    "description": "business date: under the switch while the date runs on"
   }
 }

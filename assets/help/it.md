@@ -11856,7 +11856,7 @@ La guida dice anche se quella prima prenotazione o fattura è davvero possibile.
 
 Quando tutto il necessario è fatto, **Controlla e apri** ha il pulsante **Aprire**. Un’attività di prova senza lato reale diventa essa stessa quella reale: DesKilo chiede **Dichiarare reale questo spazio?** e, dopo il Suo sì, la pagina dice **Questa attività è aperta.** Può farlo solo il proprietario o un comproprietario.
 
-- I dati di esempio devono sparire prima. Finché ce ne sono, la pagina lo dice e ha **Cancella i dati di esempio** al posto del pulsante.
+- I dati di esempio devono sparire prima. Finché ce ne sono, la pagina lo dice e ha **Cancella i dati di esempio** al posto del pulsante. Prima chiede conferma, con il numero di membri, prenotazioni e pagamenti che spariscono; i Suoi restano.
 - Un’attività che ha avuto una volta una data scelta resta di prova. Inizi davvero con una nuova.
 - In una coppia, il lato di prova resta di prova. **Aprire** La porta al lato reale, dove sceglie in [Distribuzione](app:/deployment) che cosa copiare. Se **Distribuzioni** è disattivata lì, tocchi prima **Attivare**.
 

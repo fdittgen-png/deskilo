@@ -110,7 +110,37 @@ class TaskSessionHost extends StatefulWidget {
   State<TaskSessionHost> createState() => _TaskSessionHostState();
 }
 
-class _TaskSessionHostState extends State<TaskSessionHost> {
+class _TaskSessionHostState extends State<TaskSessionHost> implements UnsavedWork {
+  /// The task's own route: once it is closed, by its Save or its way out, what was typed is no longer at stake.
+  ModalRoute<Object?>? _route;
+
+  /// False while the task is moved in the tree.
+  bool _active = true;
+
+  @override
+  bool get holdsUnsaved =>
+      mounted &&
+      _active &&
+      widget.session.changed &&
+      (_route?.isActive ?? true) &&
+      !UnsavedChangesGuard.around(context);
+
+  /// Nothing is remembered elsewhere: the task goes with its page, and one that stays after all asks anew.
+  @override
+  void discard() {}
+
+  @override
+  void deactivate() {
+    _active = false;
+    super.deactivate();
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    _active = true;
+  }
+
   ProviderSubscription<String>? _context;
 
   /// The text field followed now: the focused one inside this task.
@@ -123,6 +153,7 @@ class _TaskSessionHostState extends State<TaskSessionHost> {
   void initState() {
     super.initState();
     FocusManager.instance.addListener(_focusMoved);
+    LeaveGuards.shown(this);
   }
 
   /// The focus moved: follow the text field it is in, when that field is
@@ -160,6 +191,7 @@ class _TaskSessionHostState extends State<TaskSessionHost> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _route = ModalRoute.of(context);
     if (_context != null) return;
     final ProviderContainer providers;
     try {
@@ -177,6 +209,7 @@ class _TaskSessionHostState extends State<TaskSessionHost> {
   @override
   void dispose() {
     FocusManager.instance.removeListener(_focusMoved);
+    LeaveGuards.gone(this);
     _followed?.removeListener(_textChanged);
     _context?.close();
     super.dispose();
