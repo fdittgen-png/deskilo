@@ -239,10 +239,12 @@ PaymentTerms? memberTermsFor(WidgetRef ref, String memberId, {String? profileId}
 InvoicePrintPeople invoicePrintPeopleOf(WidgetRef ref, Invoice invoice) {
   final members = ref.read(workspaceMembersProvider).value;
   if (members == null) return const InvoicePrintPeople(); // unread: nobody is named
-  // a customer who bought online did not issue the document themselves: the business stands on it
-  final issuer = members.where((m) => m.id == invoice.issuerMemberId && m.id != invoice.memberId).firstOrNull;
+  final issuer = members.where((m) => m.id == invoice.issuerMemberId).firstOrNull;
   return InvoicePrintPeople(
-    issuedBy: ref.read(memberProfilesReadAsSentProvider).value?[issuer?.userId]?.identity.personName ?? '',
+    // a customer who bought online did not issue the document themselves: the business stands on it
+    issuedBy: issuer != null && issuer.id == invoice.memberId
+        ? invoice.workspaceName
+        : ref.read(memberProfilesReadAsSentProvider).value?[issuer?.userId]?.identity.personName ?? '',
     // the members of the business leave out its customers, who are billed only
     customerIsMember: members.withJoined.any((m) => m.id == invoice.memberId && !m.isOnlyCustomer),
   );

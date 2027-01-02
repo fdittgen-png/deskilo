@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
-export 'month_unbilled.dart' show billPartOf;
-
 import 'billing_rules.dart';
 import 'command_receipt.dart';
 import 'reminder_evidence.dart';
+
+export 'month_unbilled.dart' show billPartOf;
 
 /// When a payment was received: the calendar day it states ([occurredOn], no
 /// instant, so no zone moves it), else the instant it was booked.

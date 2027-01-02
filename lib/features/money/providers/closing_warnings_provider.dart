@@ -51,12 +51,11 @@ final closingOpenFeesProvider = FutureProvider.autoDispose
 
 /// The differences the check of a period finds, over the books of every site of the business.
 final closingDifferencesProvider = FutureProvider.autoDispose.family<ClosingDifferences, ClosingDays>((ref, days) async {
-  final reader = ref.watch(periodCheckReaderProvider);
-  final sitesRead = ref.watch(sitesProvider.future);
   var count = 0;
   var known = true;
   try {
-    final sites = await sitesRead;
+    final reader = ref.watch(periodCheckReaderProvider);
+    final sites = await ref.watch(sitesProvider.future);
     known = sites.isNotEmpty;
     for (final site in sites) {
       final check = await reader.read(days.workspaceId, site.id, days.from, days.to);

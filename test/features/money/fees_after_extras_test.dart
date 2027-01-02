@@ -12,7 +12,9 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/month_unbilled.dart';
+import 'package:deskilo/features/money/presentation/invoicing/invoice_details_section.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_month_flow.dart';
+import 'package:deskilo/features/money/presentation/report_facts_of.dart' show invoicePrintPeopleOf;
 import 'package:deskilo/features/money/presentation/widgets/invoice_form_sheet.dart';
 import 'package:deskilo/features/money/providers/invoicing_overview_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -257,6 +259,27 @@ void main() {
   testWidgets('the single invoice offers the extras alone once the fee is invoiced', (tester) async {
     await _openForm(tester, _Money()..invoices.add(_invoice('m-anna', InvoiceKind.subscription)));
     expect(find.descendant(of: _submit, matching: find.textContaining(RegExp(r'(?<!\d)74\.70'))), findsOneWidget);
+  });
+
+  testWidgets('a page and a print of an invoice its customer bought name the business as the issuer', (tester) async {
+    final bought = _invoice('m-anna', InvoiceKind.usage).copyWith(issuerName: 'Anna', issuerMemberId: 'm-anna');
+    late String printed;
+    await _pump(
+      tester,
+      _Money()..invoices.add(bought),
+      Consumer(
+        builder: (context, ref, _) {
+          ref.watch(workspaceMembersProvider);
+          printed = invoicePrintPeopleOf(ref, bought).issuedBy;
+          return SingleChildScrollView(child: InvoiceDetailsSection(invoice: bought));
+        },
+      ),
+    );
+    await tester.tap(find.byType(ExpansionTile).first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('by Atelier'), findsOneWidget);
+    expect(find.textContaining('by Anna'), findsNothing);
+    expect(printed, 'Atelier');
   });
 
   testWidgets('a month all of which is invoiced says so and cannot be issued', (tester) async {
