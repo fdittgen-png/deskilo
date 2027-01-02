@@ -11,16 +11,15 @@ declare
   v_today date;
 begin
   if v_s is null then return null; end if;
-  if new.state = 'revoked' then
-    if exists (select 1 from public.session_withdrawal_notices n where n.entitlement_id = new.id)
-       or not exists (select 1 from public.session_subscription_periods p join public.session_entitlements e on e.id = p.entitlement_id
-                       where p.subscription_id = v_s and e.state <> 'revoked') then
-      v_today := public.workspace_today(new.workspace_id);
-      update public.session_subscriptions s
-         set state = 'cancelled', state_from = v_today, end_date = greatest(s.start_date, v_today), revision = s.revision + 1
-       where s.id = v_s and s.state <> 'cancelled';
+  if public.session_subscription_undone(v_s) then
+    v_today := public.workspace_today(new.workspace_id);
+    update public.session_subscriptions s
+       set state = 'cancelled', state_from = v_today, end_date = greatest(s.start_date, v_today), revision = s.revision + 1
+     where s.id = v_s and s.state <> 'cancelled';
+    if new.state = 'revoked' and exists (select 1 from public.session_withdrawal_notices n where n.entitlement_id = new.id) then
+      perform public.session_subscription_later_months_back(v_s, new.id);
     end if;
-  else
+  elsif new.state <> 'revoked' then
     update public.session_subscriptions s set state = 'active', state_from = null, end_date = null, revision = s.revision + 1
      where s.id = v_s and s.state = 'cancelled'
        and not exists (select 1 from public.session_subscription_changes c where c.subscription_id = s.id);

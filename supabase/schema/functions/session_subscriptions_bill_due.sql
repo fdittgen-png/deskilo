@@ -37,6 +37,8 @@ begin
                                   case when v_today >= v_next - v_advance then array[v_next] else '{}'::date[] end) loop
       continue when (v_period + make_interval(months => 1))::date - 1 < s.start_date;
       continue when s.end_date < (v_period + make_interval(months => 1))::date - 1;
+      -- a further month counts on a first one that was paid, or sold on credit
+      continue when public.session_subscription_waits(s.id);
       continue when s.state <> 'active' and s.state_from <= v_period;
       -- each month of each subscription on its own: one that cannot be billed stops no other
       begin

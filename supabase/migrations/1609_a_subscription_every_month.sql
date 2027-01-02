@@ -8,9 +8,11 @@
 -- subscription and bills its first month in the same step; the night run bills each further month once.
 --   * Calendar months of the business. Whoever buys on the 20th pays the whole month; the desk may start on the first of
 --     the next month instead, and its invoice is written at the sale.
---   * The first month waits for its money like every sale. A further month may be used at once and pays for no new booking
---     while a month of the subscription up to it is past its due date and unpaid; what was booked stays.
---   * A subscription whose sale is undone (every month cancelled, or the client withdrew) ends with it.
+--   * The first month waits for its money like every sale, and no further month is billed before it is paid or sold on
+--     credit. A further month may be used at once and pays for no new booking while a month of the subscription up to it is
+--     past its due date and unpaid; what was booked stays.
+--   * A subscription ends with its sale: when the first month was given back or released without a payment, or the client
+--     withdrew. A withdrawal also takes back the later months billed in advance and not used, and credits their invoices.
 -- No existing row is touched: a membership sold before stays as it is.
 
 create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text) returns text language plpgsql as $fn$
@@ -32,27 +34,67 @@ $fn$;
 revoke execute on function public.session_month_renewed(uuid) from public, anon, authenticated;
 comment on function public.session_month_renewed(uuid) is 'Whether a holding is a further month of a monthly subscription.';
 
--- Whether the further month [p_entitlement] pays for no new booking now: a month of its subscription up to it still waits
--- for its first money, or is past its due date and unpaid. The first month itself follows its own state, and sold on credit
--- it holds nobody back. Nothing is kept about it, so a payment opens the bookings again at once.
+-- Whether the sale of the subscription [p_subscription] was undone: the client withdrew, its first month was given back or
+-- released without a payment, or none of its months counts any more.
+create function public.session_subscription_undone(p_subscription uuid) returns boolean
+language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.session_subscription_periods p
+                   join public.session_withdrawal_notices n on n.entitlement_id = p.entitlement_id
+                   join public.session_entitlements e on e.id = p.entitlement_id
+                  where p.subscription_id = p_subscription and e.state = 'revoked')
+      or exists (select 1 from public.session_subscription_periods p
+                   join public.session_entitlements e on e.id = p.entitlement_id
+                  where p.subscription_id = p_subscription and e.state = 'revoked' and not public.session_month_renewed(e.id)
+                    and not exists (select 1 from public.invoice_paid_answer(p.invoice_id) a where a.whole or a.given_up))
+      or (exists (select 1 from public.session_subscription_periods p where p.subscription_id = p_subscription)
+          and not exists (select 1 from public.session_subscription_periods p
+                            join public.session_entitlements e on e.id = p.entitlement_id
+                           where p.subscription_id = p_subscription and e.state <> 'revoked'))
+$fn$;
+revoke execute on function public.session_subscription_undone(uuid) from public, anon, authenticated;
+comment on function public.session_subscription_undone(uuid) is 'Whether the sale of a monthly subscription was undone, so that it ends.';
+
+-- Whether the first month of [p_subscription] still waits for its money, a place that is only held included.
+create function public.session_subscription_waits(p_subscription uuid) returns boolean
+language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.session_subscription_periods p
+                   join public.session_entitlements e on e.id = p.entitlement_id
+                  where p.subscription_id = p_subscription and e.state = 'pending' and not public.session_month_renewed(e.id))
+$fn$;
+revoke execute on function public.session_subscription_waits(uuid) from public, anon, authenticated;
+comment on function public.session_subscription_waits(uuid) is 'Whether the first month of a monthly subscription is not paid yet.';
+
+-- Whether the further month [p_entitlement] pays for no new booking now: the first month still waits for its money, the
+-- subscription ended before the month began or with its sale, or a month up to this one is past its due date and unpaid. The
+-- first month itself follows its own state, and sold on credit it holds nobody back. Nothing is kept about it, so a payment
+-- opens the bookings again at once.
 create function public.session_month_held_back(p_workspace_id uuid, p_entitlement uuid) returns boolean
 language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_me public.session_subscription_periods;
+  v_s public.session_subscriptions;
 begin
   if not public.session_month_renewed(p_entitlement) then return false; end if;
+  select * into v_me from public.session_subscription_periods p where p.entitlement_id = p_entitlement;
+  select * into v_s from public.session_subscriptions s where s.id = v_me.subscription_id;
+  if to_date(v_me.period || '-01', 'YYYY-MM-DD') > v_s.end_date or public.session_subscription_waits(v_s.id)
+     or public.session_subscription_undone(v_s.id)
+     -- ended by nobody's change, so with its sale: money that comes afterwards opens nothing
+     or (v_s.state = 'cancelled' and not exists (select 1 from public.session_subscription_changes c where c.subscription_id = v_s.id)) then
+    return true;
+  end if;
   return exists (
-    select 1 from public.session_subscription_periods me
-      join public.session_subscription_periods p on p.subscription_id = me.subscription_id and p.period <= me.period
+    select 1 from public.session_subscription_periods p
       join public.session_entitlements e on e.id = p.entitlement_id
       join public.invoices i on i.id = p.invoice_id
-     where me.entitlement_id = p_entitlement and e.state <> 'revoked'
-       and case when e.state = 'pending' then true
-                when i.due_on >= public.workspace_today(p_workspace_id) then false
-                when e.credit_by_member_id is not null and not public.session_month_renewed(e.id) then false
-                else not exists (select 1 from public.invoice_paid_answer(i.id) a where a.whole or a.given_up) end);
+     where p.subscription_id = v_s.id and p.period <= v_me.period and e.state <> 'revoked'
+       and i.due_on < public.workspace_today(p_workspace_id)
+       and (e.credit_by_member_id is null or public.session_month_renewed(e.id))
+       and not exists (select 1 from public.invoice_paid_answer(i.id) a where a.whole or a.given_up));
 end;
 $fn$;
 revoke execute on function public.session_month_held_back(uuid, uuid) from public, anon, authenticated;
-comment on function public.session_month_held_back(uuid, uuid) is 'Whether a further month pays for no new booking because the subscription is behind with its payments.';
+comment on function public.session_month_held_back(uuid, uuid) is 'Whether a further month pays for no new booking: the subscription is unpaid, behind or over.';
 
 -- Bills the month [p_period] of [p_sub] and answers what it gives; null when the month is billed already. [p_due] is the
 -- day the invoice is due, null by the payment terms; [p_request_id] is the sale the month belongs to, null for the night run.
@@ -108,7 +150,7 @@ revoke execute on function public.session_subscription_month(public.session_subs
 comment on function public.session_subscription_month(public.session_subscriptions, text, date, uuid) is 'Bills one month of a subscription, once, and gives what it pays for.';
 
 -- The month of the night run: true when it was billed now.
--- restates 1418
+-- restates 1079
 create or replace function public.session_subscription_bill(p_sub public.session_subscriptions, p_period text)
 returns boolean language plpgsql security definer set search_path = public as $fn$
 begin
@@ -161,7 +203,8 @@ begin
   -- the sale of a pass hands a membership with a price over to the subscription, from the day asked for
   v_def := pg_temp.place_replace(
     pg_get_functiondef('public.session_entitlement_sell_core(uuid, uuid, uuid, uuid, text, public.members)'::regprocedure),
-    'p_actor\s+(public\.)?members\)', 'p_actor public.members, p_start date default null)');
+    'session_entitlement_sell_core\(', 'session_entitlement_sell_from(');
+  v_def := pg_temp.place_replace(v_def, 'p_actor\s+(public\.)?members\)', 'p_actor public.members, p_start date)');
   v_def := pg_temp.place_replace(v_def, 'v_today\s*:=\s*public\.workspace_today\(p_workspace_id\);', $new$\&
   if p_start is not null and (v_p.kind <> 'membership' or v_p.price_minor = 0
                               or p_start not in (v_today, (date_trunc('month', v_today) + interval '1 month')::date)) then
@@ -177,7 +220,6 @@ begin
   if v_def is null then
     raise exception '1609: the sale of a pass is not as expected' using errcode = 'DKG11';
   end if;
-  drop function public.session_entitlement_sell_core(uuid, uuid, uuid, uuid, text, public.members);
   execute v_def;
 
   -- a further month pays for no new booking while the subscription is behind
@@ -212,7 +254,9 @@ begin
   v_def := pg_temp.place_replace(
     pg_get_functiondef('public.session_subscriptions_bill_due(uuid)'::regprocedure),
     'continue\s+when\s+s\.end_date\s+is\s+not\s+null\s+and\s+v_period\s*>\s*s\.end_date;',
-    'continue when s.end_date < (v_period + make_interval(months => 1))::date - 1;');
+    $new$continue when s.end_date < (v_period + make_interval(months => 1))::date - 1;
+      -- a further month counts on a first one that was paid, or sold on credit
+      continue when public.session_subscription_waits(s.id);$new$);
   if v_def is null then
     raise exception '1609: the months of the night run are not as expected' using errcode = 'DKG11';
   end if;
@@ -233,7 +277,19 @@ begin
   execute v_def;
 end
 $do$;
-revoke execute on function public.session_entitlement_sell_core(uuid, uuid, uuid, uuid, text, public.members, date)
+revoke execute on function public.session_entitlement_sell_from(uuid, uuid, uuid, uuid, text, public.members, date)
+  from public, anon, authenticated;
+comment on function public.session_entitlement_sell_from(uuid, uuid, uuid, uuid, text, public.members, date)
+  is 'The sale of a pass or a membership; a monthly subscription starts on the day asked for, null is today.';
+
+-- The sale that names no start, as the client's purchase makes it: from today.
+-- restates 1559
+create or replace function public.session_entitlement_sell_core(p_workspace_id uuid, p_request_id uuid, p_holder uuid,
+                                                                p_product_id uuid, p_credit_reason text, p_actor public.members)
+returns jsonb language sql security definer set search_path = public as $fn$
+  select public.session_entitlement_sell_from(p_workspace_id, p_request_id, p_holder, p_product_id, p_credit_reason, p_actor, null)
+$fn$;
+revoke execute on function public.session_entitlement_sell_core(uuid, uuid, uuid, uuid, text, public.members)
   from public, anon, authenticated;
 
 -- The sale at the desk, with the day a monthly subscription starts: null is today.
@@ -251,7 +307,7 @@ begin
     perform public.refuse('DKO07', '{"reason": "sale_shape"}'::jsonb, 'a sale names its request and its policy');
   end if;
   -- the reason travels only with a sale on credit, empty when none was given, so the core refuses it as before
-  return public.session_entitlement_sell_core(p_workspace_id, p_request_id, p_holder, p_product_id,
+  return public.session_entitlement_sell_from(p_workspace_id, p_request_id, p_holder, p_product_id,
                                               case when v_policy = 'credit' then coalesce(p_reason, '') end, null, p_start);
 end;
 $fn$;
@@ -259,8 +315,38 @@ revoke execute on function public.session_entitlement_sell_v1(uuid, uuid, uuid, 
 grant execute on function public.session_entitlement_sell_v1(uuid, uuid, uuid, uuid, text, text, date) to authenticated;
 
 -- ── a sale undone ─────────────────────────────────────────────────────
--- A subscription ends with its sale: when none of its months counts any more (the hold of an unpaid purchase ran out, the
--- invoice was cancelled), or the client withdrew. A cancellation taken back opens it again, unless somebody had changed it.
+-- Takes back the months of [p_subscription] after the withdrawn one that were billed in advance and not used: what they give
+-- ends, and their invoices are credited whole by the core that credits an unpaid purchase. An invoice somebody credited
+-- before is left to them.
+create function public.session_subscription_later_months_back(p_subscription uuid, p_withdrawn uuid) returns void
+language plpgsql security definer set search_path = public as $fn$
+declare
+  r record;
+  v_actor public.members;
+begin
+  for r in select p.id, p.workspace_id, p.invoice_id, p.entitlement_id
+             from public.session_subscription_periods p
+             join public.session_entitlements e on e.id = p.entitlement_id
+            where p.subscription_id = p_subscription and e.state <> 'revoked'
+              and p.period > (select w.period from public.session_subscription_periods w where w.entitlement_id = p_withdrawn)
+              and not exists (select 1 from public.session_entitlement_uses u where u.entitlement_id = e.id and u.state = 'used')
+            order by p.period
+  loop
+    update public.session_entitlements e set state = 'revoked', revision = e.revision + 1
+     where e.id = r.entitlement_id and e.state <> 'revoked';
+    if not exists (select 1 from public.invoices c where c.credit_of_invoice_id = r.invoice_id and c.voided_at is null) then
+      select m.* into v_actor from public.invoices i join public.members m on m.id = i.issuer_member_id where i.id = r.invoice_id;
+      perform public.invoice_credit_note_whole_core(r.workspace_id, r.invoice_id, v_actor,
+                                                    md5('session_subscription_withdrawn:' || r.id::text)::uuid);
+    end if;
+  end loop;
+end;
+$fn$;
+revoke execute on function public.session_subscription_later_months_back(uuid, uuid) from public, anon, authenticated;
+comment on function public.session_subscription_later_months_back(uuid, uuid) is 'Ends and credits the unused later months of a subscription the client withdrew from.';
+
+-- A subscription ends with its sale (session_subscription_undone). A cancellation taken back opens it again, unless somebody
+-- had changed it.
 create function public.session_subscription_follow_month() returns trigger
 language plpgsql security definer set search_path = public as $fn$
 declare
@@ -268,16 +354,15 @@ declare
   v_today date;
 begin
   if v_s is null then return null; end if;
-  if new.state = 'revoked' then
-    if exists (select 1 from public.session_withdrawal_notices n where n.entitlement_id = new.id)
-       or not exists (select 1 from public.session_subscription_periods p join public.session_entitlements e on e.id = p.entitlement_id
-                       where p.subscription_id = v_s and e.state <> 'revoked') then
-      v_today := public.workspace_today(new.workspace_id);
-      update public.session_subscriptions s
-         set state = 'cancelled', state_from = v_today, end_date = greatest(s.start_date, v_today), revision = s.revision + 1
-       where s.id = v_s and s.state <> 'cancelled';
+  if public.session_subscription_undone(v_s) then
+    v_today := public.workspace_today(new.workspace_id);
+    update public.session_subscriptions s
+       set state = 'cancelled', state_from = v_today, end_date = greatest(s.start_date, v_today), revision = s.revision + 1
+     where s.id = v_s and s.state <> 'cancelled';
+    if new.state = 'revoked' and exists (select 1 from public.session_withdrawal_notices n where n.entitlement_id = new.id) then
+      perform public.session_subscription_later_months_back(v_s, new.id);
     end if;
-  else
+  elsif new.state <> 'revoked' then
     update public.session_subscriptions s set state = 'active', state_from = null, end_date = null, revision = s.revision + 1
      where s.id = v_s and s.state = 'cancelled'
        and not exists (select 1 from public.session_subscription_changes c where c.subscription_id = s.id);

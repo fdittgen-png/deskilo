@@ -3,7 +3,7 @@
 -- the night run bills each further month once, run twice, a day late and over the turn of the year; a further month may be
 -- used at once and pays for no new booking while the subscription is behind; it ends at the end of a month or with its sale.
 begin;
-select plan(46);
+select plan(54);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00001609' || lpad(n::text, 4, '0'))::uuid;
@@ -65,12 +65,22 @@ $f$;
 create function pg_temp.pays(p_holder int, p_session int) returns int language sql as $f$
   select count(*)::int from public.session_entitlement_payers(pg_temp.u(101), pg_temp.u(p_holder), pg_temp.u(p_session))
 $f$;
+-- lets the unpaid purchase of the person go, as the end of its hold does
+create function pg_temp.release(p_holder int) returns void language sql as $f$
+  select public.session_place_purchase_lapse(d.id, true) from public.session_place_purchases d
+    join public.session_bookings b on b.id = d.booking_id where b.member_id = pg_temp.u(p_holder)
+$f$;
+-- the invoices of the person's months that nobody cancelled
+create function pg_temp.standing(p_holder int) returns int language sql as $f$
+  select count(*)::int from public.session_subscription_periods p join public.session_subscriptions s on s.id = p.subscription_id
+   where s.member_id = pg_temp.u(p_holder) and not public.invoice_cancelled_whole(p.invoice_id)
+$f$;
 create function pg_temp.night() returns int language sql as $f$ select public.session_subscriptions_bill_due(pg_temp.u(101)) $f$;
 grant execute on all functions in schema pg_temp to authenticated;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'monthly1609-' || n || '@example.test',
-       '', now(), now(), now() from generate_series(1, 9) n;
+       '', now(), now(), now() from generate_series(1, 12) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, role_permissions,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, default_locale) values
   (pg_temp.u(101), 'Studio Mois', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'dev',
@@ -80,9 +90,9 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
-select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01' from generate_series(1, 9) n;
+select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', '2026-01-01' from generate_series(1, 12) n;
 update public.profiles set display_name = 'Person ' || right(id::text, 1), street = '1 rue X', postal_code = '75001',
-       city = 'Paris', country_code = 'FR' where id in (select pg_temp.u(n) from generate_series(2, 9) n);
+       city = 'Paris', country_code = 'FR' where id in (select pg_temp.u(n) from generate_series(2, 12) n);
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from) values
   (pg_temp.u(601), pg_temp.u(101), 'Normal 20 %', 20, 'S', true, true, '2000-01-01'),
   (pg_temp.u(602), pg_temp.u(101), 'Réduit 5,5 %', 5.5, 'S', false, true, '2000-01-01') on conflict do nothing;
@@ -98,18 +108,18 @@ do $$ begin perform set_config('request.jwt.claims', jsonb_build_object('sub', p
 insert into public.workspace_clocks (workspace_id, chosen_at, stands_at, set_by)
 values (pg_temp.u(101), '2031-11-20 10:00+01', '2031-11-20 10:00+01', pg_temp.u(1));
 do $$ begin perform set_config('deskilo.clock', '', true), set_config('request.jwt.claims', '', true); end $$;
--- 701 and 702 in November, 703 and 704 in December
+-- 701, 702 and 705 in November, 703 and 704 in December
 insert into public.sessions (id, workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin,
                              state, offered_price_minor, currency)
 select pg_temp.u(700 + n), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.u(401), s, s + interval '1 hour', 4, 'single',
        'scheduled', 1500, 'EUR'
   from (values (1, '2031-11-25 10:00+01'::timestamptz), (2, '2031-11-26 10:00+01'), (3, '2031-12-02 10:00+01'),
-               (4, '2031-12-30 10:00+01')) v(n, s);
+               (4, '2031-12-30 10:00+01'), (5, '2031-11-30 10:00+01')) v(n, s);
 insert into public.class_public_workspaces (workspace_id) values (pg_temp.u(101));
 insert into public.class_teacher_opt_ins (workspace_id, practitioner_id, member_id, account_id)
 values (pg_temp.u(101), pg_temp.u(501), pg_temp.u(201), pg_temp.u(1));
 insert into public.class_listings (workspace_id, session_id, practitioner_id, service_id, audience)
-select pg_temp.u(101), pg_temp.u(700 + n), pg_temp.u(501), pg_temp.u(301), 'members' from generate_series(1, 4) n;
+select pg_temp.u(101), pg_temp.u(700 + n), pg_temp.u(501), pg_temp.u(301), 'members' from generate_series(1, 5) n;
 insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, price_minor, currency, catalogue_item_id) values
   (pg_temp.u(901), pg_temp.u(101), 'session_pass', 'Cinq cours', 5, 60, 6000, 'EUR', null),
   (pg_temp.u(903), pg_temp.u(101), 'membership', 'Abonnement', null, null, 6900, 'EUR', pg_temp.u(301)),
@@ -143,8 +153,7 @@ do $$ begin perform pg_temp.pay(204, '2031-11'); end $$;
 select is(pg_temp.months(204) || ' ' || (select b.state from public.session_bookings b where b.member_id = pg_temp.u(204)),
   '2031-11 active booked', 'paid: the month counts and the place is booked');
 select is(pg_temp.f(pg_temp.buy(7, 1003, 701, 903), 'state'), 'held', 'another client buys it');
-do $$ begin perform public.session_place_purchase_lapse((select d.id from public.session_place_purchases d
-  join public.session_bookings b on b.id = d.booking_id where b.member_id = pg_temp.u(207)), true); end $$;
+do $$ begin perform pg_temp.release(207); end $$;
 select is(pg_temp.months(207) || ' ' || (pg_temp.sub(207)).state, '2031-11 revoked cancelled',
   'never paid, the purchase takes its subscription with it');
 
@@ -168,10 +177,34 @@ select is(pg_temp.months(209) || ' ' || (pg_temp.sub(209)).state, '2031-11 revok
 
 -- ── the second month ──
 do $$ begin perform pg_temp.clock('2031-11-29'); end $$;
-select is(pg_temp.night(), 3, 'before the month ends the next one is billed, for the three that go on and not for the one sold ahead');
-select is(pg_temp.night(), 0, 'run twice, billed once');
-select is(pg_temp.months(203) || ' / ' || pg_temp.months(205) || ' / ' || pg_temp.months(207), '2031-11 pending, 2031-12 active / 2031-12 pending / 2031-11 revoked',
-  'the further month counts at once; what was sold ahead stands once; the ended one is not billed');
+select is(pg_temp.f(pg_temp.buy(10, 1020, 705, 903), 'state') || ' ' || pg_temp.f(pg_temp.buy(11, 1021, 705, 903), 'state')
+          || ' ' || pg_temp.f(pg_temp.buy(12, 1022, 705, 903), 'state'), 'held held held', 'three buy it on the last days of the month');
+select is(pg_temp.night(), 2, 'before the month ends the next one is billed, behind a first month that was paid or sold on credit');
+select is(pg_temp.months(203) || ' / ' || pg_temp.months(210), '2031-11 pending / 2031-11 pending',
+  'while the first month waits for its money or is only held, no further month is billed');
+do $$ begin perform pg_temp.release(210); end $$;
+select is(format('%s %s %s %s', pg_temp.months(210), (pg_temp.sub(210)).state, pg_temp.pays(210, 703), pg_temp.standing(210)),
+  '2031-11 revoked cancelled 0 0', 'released unpaid: the subscription is ended, the next month gives nothing, no invoice stays open');
+-- a further month that exists all the same counts no more than its first
+do $$ begin perform public.session_subscription_bill(pg_temp.sub(211), '2031-12'); end $$;
+do $$ begin perform pg_temp.release(211); end $$;
+select is(format('%s %s', (pg_temp.sub(211)).state, pg_temp.pays(211, 703)), 'cancelled 0', 'whatever further months there are, it ends and they give no booking');
+-- bought, paid, the next month billed in advance, then withdrawn
+do $$ begin perform pg_temp.pay(212, '2031-11'); end $$;
+select is(pg_temp.night(), 1, 'the next month of the one who paid');
+do $$ begin perform pg_temp.run_as(12, format('select public.class_withdraw_v1(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1023),
+  (select d.id from public.session_place_purchases d join public.session_bookings b on b.id = d.booking_id where b.member_id = pg_temp.u(212)), '')); end $$;
+select is((pg_temp.sub(212)).state, 'active', 'a notice the business still has to decide ends nothing');
+do $$ begin perform public.session_withdrawal_follow(n.id, m) from public.session_withdrawal_notices n, public.members m
+  where n.account_id = pg_temp.u(12) and m.id = pg_temp.u(201); end $$;
+select is(format('%s %s %s', pg_temp.months(212), (pg_temp.sub(212)).state, pg_temp.pays(212, 703)),
+  '2031-11 revoked, 2031-12 revoked cancelled 0', 'a withdrawal ends the subscription and the month billed in advance');
+select is((select count(*)::int from public.invoices c where c.credit_of_invoice_id = (pg_temp.invoice(212, '2031-12')).id and c.total_cents = -6900), 1,
+  'the invoice of that month is credited in full, once');
+select is(pg_temp.night(), 0, 'run again, billed once');
+select is(pg_temp.months(205) || ' / ' || pg_temp.months(207), '2031-12 pending / 2031-11 revoked',
+  'what was sold ahead stands once; the ended one is not billed');
+do $$ begin perform public.session_subscription_bill(pg_temp.sub(203), '2031-12'); end $$;
 select is((select i.total_cents || ' ' || (i.vat_totals = (pg_temp.invoice(203, '2031-11')).vat_totals)::text || ' ' || (i.vat_totals::text like '%5.5%')::text
              from pg_temp.invoice(203, '2031-12') i), '6900 true true', 'the same price at the same rate of its service');
 select is(pg_temp.pays(203, 703), 0, 'the first month still waits for its money, so the next one pays for nothing yet');
@@ -205,16 +238,18 @@ select is(pg_temp.f(pg_temp.run_as(1, format('select public.session_subscription
 -- ── a sale on 31 January ──
 do $$ begin perform pg_temp.clock('2032-01-31'); end $$;
 select is(pg_temp.f(pg_temp.sell(1, 1012, 202, 903), 'state'), 'pending', 'sold on 31 January');
+do $$ begin perform pg_temp.pay(202, '2032-01'); end $$;
 do $$ begin perform pg_temp.night(), pg_temp.night(); end $$;
 do $$ begin perform pg_temp.clock('2032-03-01'); end $$;
 do $$ begin perform pg_temp.night(), pg_temp.night(); end $$;
-select is(pg_temp.months(202), '2032-01 pending, 2032-02 active, 2032-03 active', 'January, February, March, each once');
+select is(pg_temp.months(202), '2032-01 active, 2032-02 active, 2032-03 active', 'January, February, March, each once');
 select is(pg_temp.months(203), '2031-11 active, 2031-12 active, 2032-01 active', 'the ended one has no further month and keeps what it had');
 
 -- ── nobody gains a right ──
 select is((select count(*)::int from pg_proc p where p.pronamespace = 'public'::regnamespace
             and p.proname in ('session_month_renewed', 'session_month_held_back', 'session_subscription_month', 'session_subscription_bill',
-                              'session_subscription_sell', 'session_entitlement_sell_core', 'session_subscription_follow_month')
+                              'session_subscription_sell', 'session_entitlement_sell_core', 'session_entitlement_sell_from', 'session_subscription_follow_month',
+                              'session_subscription_undone', 'session_subscription_waits', 'session_subscription_later_months_back')
             and (has_function_privilege('authenticated', p.oid, 'execute') or has_function_privilege('anon', p.oid, 'execute'))), 0,
   'the steps behind the sale are called by no client');
 select is((select string_agg(format('%s %s', has_function_privilege('authenticated', p.oid, 'execute'), has_function_privilege('anon', p.oid, 'execute')), ',')
