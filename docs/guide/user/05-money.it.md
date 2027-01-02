@@ -2428,7 +2428,7 @@ Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e
 
 Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Le sue pagine di ogni giorno stanno direttamente sotto il suo nome; **Report** riunisce il valore del magazzino e il rapporto di scadenza, e **Configurazione** le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.
 
-- **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta. La pagina ha due schede, **Disponibile** e **Movimenti**. **Movimenti** è il registro di ogni movimento; ne apra uno per vedere cosa si è mosso, come memorizzato e come inserito.
+- **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta. Le consegne di un articolo senza codice di lotto contano insieme nella loro ubicazione. La pagina ha due schede, **Disponibile** e **Movimenti**. **Movimenti** è il registro di ogni movimento; ne apra uno per vedere cosa si è mosso, come memorizzato e come inserito.
 - **Trasferimenti** mostra la merce in viaggio tra due sedi; da qui si sposta la merce, si riceve ciò che è arrivato e si preleva merce.
 - **Articoli** è il registro degli articoli: le impostazioni di magazzino di ciascuno, le sue varianti e i suoi articoli del fornitore.
 - **Ubicazioni** raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.
@@ -3286,7 +3286,7 @@ Emette e sollecita le fatture di tutto lo spazio e vuole sapere da dove comincia
 
 1. Apra [Fatturazione](app:/invoices).
 2. Legga **Da incassare**: cosa è **Scaduto** e cosa è **Non ancora scaduto**.
-3. Proceda in **Da fare**: ogni voce si apre con **Vedi**, finché indica **È tutto in ordine.**
+3. Proceda in **Da fare**: ogni voce ha un pulsante che apre il suo lavoro, finché indica **È tutto in ordine.**
 4. Sotto, legga i clienti e le loro fatture; tocchi **Nuova** per una sola fattura e **Altro** per gli altri strumenti.
 
 **Da sapere**

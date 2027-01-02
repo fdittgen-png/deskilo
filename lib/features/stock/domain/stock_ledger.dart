@@ -12,6 +12,7 @@
 // reason the screens word for it (item_foreign, location_foreign, quantity_invalid, unit_unmapped).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'on_hand_by_place.dart';
 import 'stock_config.dart';
 import 'stock_operations.dart';
 import 'stock_page.dart';
@@ -202,13 +203,7 @@ class StockLedger {
             unit: k.item.unit,
           ),
     ];
-    final rank = {for (var i = 0; i < order.length; i++) order[i]: i};
-    final indexed = [for (var i = 0; i < rows.length; i++) (i, rows[i])]
-      ..sort((a, b) {
-        final c = (rank[a.$2.itemId] ?? 99).compareTo(rank[b.$2.itemId] ?? 99);
-        return c != 0 ? c : a.$1.compareTo(b.$1);
-      });
-    return [for (final (_, r) in indexed) r];
+    return onHandInOrder(rows, order);
   }
 
   /// Books [p] whatever the source holds: the opening story and the parts of a command already checked.

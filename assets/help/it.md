@@ -4920,7 +4920,7 @@ Viene da un altro programma e vuole avere qui i Suoi clienti, i Suoi fornitori e
 
 Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Le sue pagine di ogni giorno stanno direttamente sotto il suo nome; **Report** riunisce il valore del magazzino e il rapporto di scadenza, e **Configurazione** le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.
 
-- **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta. La pagina ha due schede, **Disponibile** e **Movimenti**. **Movimenti** è il registro di ogni movimento; ne apra uno per vedere cosa si è mosso, come memorizzato e come inserito.
+- **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta. Le consegne di un articolo senza codice di lotto contano insieme nella loro ubicazione. La pagina ha due schede, **Disponibile** e **Movimenti**. **Movimenti** è il registro di ogni movimento; ne apra uno per vedere cosa si è mosso, come memorizzato e come inserito.
 - **Trasferimenti** mostra la merce in viaggio tra due sedi; da qui si sposta la merce, si riceve ciò che è arrivato e si preleva merce.
 - **Articoli** è il registro degli articoli: le impostazioni di magazzino di ciascuno, le sue varianti e i suoi articoli del fornitore.
 - **Ubicazioni** raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.
@@ -5725,7 +5725,7 @@ Emette e sollecita le fatture di tutto lo spazio e vuole sapere da dove comincia
 
 1. Apra [Fatturazione](app:/invoices).
 2. Legga **Da incassare**: cosa è **Scaduto** e cosa è **Non ancora scaduto**.
-3. Proceda in **Da fare**: ogni voce si apre con **Vedi**, finché indica **È tutto in ordine.**
+3. Proceda in **Da fare**: ogni voce ha un pulsante che apre il suo lavoro, finché indica **È tutto in ordine.**
 4. Sotto, legga i clienti e le loro fatture; tocchi **Nuova** per una sola fattura e **Altro** per gli altri strumenti.
 
 **Da sapere**
@@ -9972,7 +9972,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 
 1. Apra [Fatturazione](app:/invoices).
 2. Legga **Da incassare**: cosa è **Scaduto**, cosa è **Non ancora scaduto**, e le cifre **Fatturato a** e **Incassato a** di questo mese.
-3. Proceda in **Da fare**: ogni voce dice cosa fare e per quanti, e si apre con **Vedi**. Quando non resta niente, indica **È tutto in ordine.**
+3. Proceda in **Da fare**: ogni voce dice cosa fare e per quanti, e ha un pulsante che la apre. Quando non resta niente, indica **È tutto in ordine.**
 4. Sotto, scelga **Aperte**, **Scadute**, **Da confermare**, **Pagate** o **Note di credito**, e legga l'elenco per **Clienti** o per **Fatture**. **Cerca** trova un cliente o un numero.
 5. Tocchi **Nuova** per una sola fattura, e **Altro** per **Fatture pagate e chiuse**, **Le mie fatture**, **Registro delle fatture**, **Modello PDF della fattura** e **Come funziona la fatturazione**.
 
@@ -10002,7 +10002,7 @@ Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una 
 
 **Passaggi**
 
-1. In [Fatturazione](app:/invoices), trovi **Fatturare** e il mese in **Da fare**, e tocchi **Vedi**.
+1. In [Fatturazione](app:/invoices), trovi **Fatturare** e il mese in **Da fare**, e tocchi il pulsante di quel mese, per esempio **Controllare aprile 2027**.
 2. Legga l'elenco: ogni cliente con qualcosa da fatturare è spuntato, con il suo importo. **Tutti** spunta o toglie la spunta a tutti insieme.
 3. Un cliente segnato **Da completare** dice cosa manca. Tocchi **Completa**, completi e torni indietro: il cliente viene riletto.
 4. Tocchi **Emetti** con il numero e l'importo.
@@ -10271,7 +10271,7 @@ Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 
 **Passaggi**
 
-1. In [Fatturazione](app:/invoices), trovi **Condividere i solleciti a mano** in **Da fare** e tocchi **Vedi**.
+1. In [Fatturazione](app:/invoices), trovi **Condividere i solleciti a mano** in **Da fare** e tocchi **Condividere i solleciti**.
 2. Ogni riga nomina il cliente, l'importo e il ritardo, con il suo livello (Sollecito 1, …). **Anteprima** mostra la lettera.
 3. Tocchi **Condividi** su una riga e invii la lettera come preferisce; il pulsante sotto l'elenco condivide la successiva.
 4. Se il cliente ha un indirizzo e-mail, **Invia per e-mail** lo invia; un pulsante alla fine invia per e-mail ogni riga che ha un indirizzo.
@@ -10302,7 +10302,7 @@ Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e l
 
 **Passaggi**
 
-1. In [Fatturazione](app:/invoices), trovi **Abbinare i pagamenti** in **Da fare** e tocchi **Vedi**, poi **Abbina** sul cliente.
+1. In [Fatturazione](app:/invoices), trovi **Abbinare i pagamenti** in **Da fare** e tocchi **Abbinare i pagamenti**, poi **Abbina** sul cliente.
 2. **Pagamenti da abbinare** mostra ogni pagamento ricevuto con le fatture che può pagare; **Stesso importo** segna quella che corrisponde.
 3. Tocchi quella fattura per abbinarla, oppure **Assegna alle fatture** per ripartire un pagamento su più fatture.
 4. In **Assegna alle fatture**, spunti le fatture e controlli gli importi; la più vecchia è pagata per prima. Tocchi **Assegna alle fatture** per confermare.
@@ -10330,7 +10330,7 @@ L'attività deve del denaro a un cliente per una nota di credito, e lei registra
 
 **Passaggi**
 
-1. In [Fatturazione](app:/invoices), trovi **Pagare i rimborsi** in **Da fare** e tocchi **Vedi**.
+1. In [Fatturazione](app:/invoices), trovi **Pagare i rimborsi** in **Da fare** e tocchi **Pagare i rimborsi**.
 2. Tocchi il cliente e poi la nota di credito: indica **Rimborso dovuto** e **L’attività deve questo rimborso**.
 3. Tocchi **Rimborsare**, controlli importo, giorno e modalità, poi tocchi **Rimborsare**. [Rimborsare una nota di credito](help:user.money.invoices.pay-back) spiega il modulo.
 
