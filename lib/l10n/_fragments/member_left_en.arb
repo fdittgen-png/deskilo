@@ -46,7 +46,7 @@
       }
     }
   },
-  "memberLeftFreedPartly": "Freed bookings: {freed}. Not freed: {kept}. Those that are left can be opened in the calendar.",
+  "memberLeftFreedPartly": "{freed, plural, =0{No booking was freed.} one{{freed} booking was freed.} other{{freed} bookings were freed.}} {kept, plural, one{{kept} booking was not and can be opened in the calendar.} other{{kept} bookings were not and can be opened in the calendar.}}",
   "@memberLeftFreedPartly": {
     "description": "Said when some could not be freed.",
     "placeholders": {

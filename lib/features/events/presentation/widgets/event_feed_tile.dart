@@ -14,13 +14,13 @@ import '../../domain/event_decision.dart';
 import '../../domain/event_payload_from_json.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
+import '../../providers/member_left_seam.dart';
 import '../event_destination.dart';
 import '../event_lines.dart';
 import '../event_person_name.dart';
 import '../event_when.dart';
 import 'event_feed_facts.dart';
 import 'events_filter_bar.dart';
-import 'free_bookings_button.dart';
 import 'validation_trail.dart';
 import 'waiting_request.dart';
 
@@ -78,9 +78,9 @@ class EventFeedTile extends ConsumerWidget {
           if (progress != null) Text(progress),
           if (event.isPending) WaitingRequest(event: event, line: line),
           if (event.type == EventType.memberLeft)
-            FreeBookingsButton(
-              memberId: event.subjectMemberId,
-              name: eventPersonName(l10n, facts.names, event.subjectMemberId),
+            ?ref.watch(memberLeftActionProvider)?.call(
+              event.subjectMemberId,
+              eventPersonName(l10n, facts.names, event.subjectMemberId),
             ),
         ],
       ),

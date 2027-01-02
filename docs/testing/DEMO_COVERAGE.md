@@ -12,6 +12,7 @@ none: it is read as reassurance.
 
 | what it protects | file |
 |---|---|
+| Leaving the Demo's first business writes one notice for those who manage the members, with the number of bookings still ahead, also when it is done twice, and the bookings stay until somebody frees them. Simulated Demo behaviour; the server's rule is pgTAP 1604. | `test/core/demo/demo_member_left_test.dart` |
 | The library of the Demo holds the ready-made configurations of a studio, a salon and a shop, read from the files the product ships: "See what is in it" lists their classes, and applying one says which prices and people are still to be set | `test/features/workspace/ready_made_left_test.dart` |
 | Applying a ready-made configuration in the Demo puts what it holds where the Demo keeps it: class rooms, activities, services, passes, groups, units and articles, in the language of the app, once however often it is applied; a service of the business keeps its price, and what has no place is named | `test/core/demo/demo_ready_made_test.dart` |
 | The links every web build is tried with before it is published (`tool/web/demo_links.json`) name each business of the Demo a link can open and each person who belongs to it, with the business's own name and a page this person may open there: a business added without its links is a red test | `test/core/demo/demo_smoke_links_test.dart` |

@@ -62509,7 +62509,7 @@ abstract class AppLocalizations {
   /// Said when some could not be freed.
   ///
   /// In en, this message translates to:
-  /// **'Freed bookings: {freed}. Not freed: {kept}. Those that are left can be opened in the calendar.'**
+  /// **'{freed, plural, =0{No booking was freed.} one{{freed} booking was freed.} other{{freed} bookings were freed.}} {kept, plural, one{{kept} booking was not and can be opened in the calendar.} other{{kept} bookings were not and can be opened in the calendar.}}'**
   String memberLeftFreedPartly(int freed, int kept);
 
   /// Owner action promoting a member to admin (0035)

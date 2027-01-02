@@ -19,6 +19,7 @@ import '../core/state/settled_value.dart';
 import '../core/time/business_calendar.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
+import '../features/events/providers/member_left_seam.dart';
 import '../features/mcp/presentation/national_channels_sheet.dart';
 import '../features/members/data/supabase_client_record_repository.dart';
 import '../features/members/domain/client_record_repository.dart';
@@ -60,6 +61,7 @@ import '../features/plan/providers/floor_plan_providers.dart' show levelsProvide
 import '../features/profile/presentation/widgets/whatsapp_dialog.dart';
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
 import '../features/projects/providers/project_providers.dart' show projectListProvider;
+import '../features/reservations/presentation/widgets/free_bookings_button.dart';
 import '../features/stock/application/save_agreed_article.dart';
 import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
@@ -383,6 +385,8 @@ final List<Override> featureSheetsFromApp = [
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).
   eventNameSourcesProvider.overrideWithValue(const [stockEventNames]),
+  // the line that a member left frees their coming bookings (events never import the reservations)
+  memberLeftActionProvider.overrideWithValue((id, name) => FreeBookingsButton(memberId: id, name: name)),
   // whoever is billed has a name wherever members are named (the workspace never imports money).
   memberNameSourcesProvider.overrideWithValue(const [billingCustomerNames]),
 ];

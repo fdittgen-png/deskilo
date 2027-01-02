@@ -3,7 +3,8 @@
 // The Demo's personal account: one in-memory account of Me, whose businesses and accesses are read from what the Demo
 // already holds, and which also answers for leaving a space.
 import '../../dataset/demo_cast.dart' show demoCast;
-import '../../dataset/demo_dataset_domain.dart' show EventAction, EventStatus, EventType, MemberStatus, ReservationStatus, WorkspaceEvent;
+import '../../dataset/demo_dataset_domain.dart'
+    show EventAction, EventStatus, EventType, MemberStatus, ReservationStatus, WorkspaceEvent;
 import '../../demo_fixture.dart';
 import '../../demo_space_routing.dart' show kDemoInstallationId;
 import '../me_repository.dart';

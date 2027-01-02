@@ -9,10 +9,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../reservations/domain/reservation.dart';
-import '../../../reservations/providers/free_bookings_provider.dart';
-import '../../providers/event_providers.dart';
+import '../../../../core/ui/open_modal.dart';
+import '../../../events/providers/event_providers.dart';
+import '../../domain/reservation.dart';
+import '../../providers/free_bookings_provider.dart';
 
 /// Offers to free the coming bookings of [memberId], called [name]. It shows nothing where there is none or where the reader may
 /// not cancel the bookings of others.
@@ -24,7 +26,7 @@ class FreeBookingsButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ahead = ref.watch(comingBookingsOfProvider(memberId)).value ?? const <Reservation>[]; // empty-ok: unread, nothing is offered
+    final ahead = ref.watch(comingBookingsOfProvider(memberId)).settled ?? const <Reservation>[]; // empty-ok: unread, nothing is offered
     if (ahead.isEmpty) return const SizedBox.shrink();
     return Align(
       alignment: AlignmentDirectional.centerStart,
@@ -41,9 +43,8 @@ class FreeBookingsButton extends ConsumerWidget {
   Future<void> _ask(BuildContext context, WidgetRef ref, List<Reservation> ahead) async {
     final l10n = context.l10n;
     final free = ref.read(freeBookingsProvider);
-    final container = ProviderScope.containerOf(context, listen: false);
     final last = ref.read(appFormatProvider).date(ahead.last.startsAt);
-    final sure = await showDialog<bool>(
+    final sure = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
@@ -65,7 +66,6 @@ class FreeBookingsButton extends ConsumerWidget {
     );
     if (sure != true) return;
     final (:freed, :kept) = await free.free(ahead);
-    container.invalidate(comingBookingsOfProvider(memberId));
     if (!context.mounted) return;
     invalidateBookingData(ref);
     if (kept == 0) {

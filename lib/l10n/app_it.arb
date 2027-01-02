@@ -21175,7 +21175,7 @@
   "memberLeftFreeBody": "{count, plural, one{{name} ha ancora {count} prenotazione futura, il {date}. Viene annullata e il posto torna libero.} other{{name} ha ancora {count} prenotazioni future, l’ultima il {date}. Vengono annullate e i posti tornano liberi.}}",
   "memberLeftFreeTitle": "Liberare le prossime prenotazioni?",
   "memberLeftFreed": "{count, plural, one{{count} prenotazione è stata liberata.} other{{count} prenotazioni sono state liberate.}}",
-  "memberLeftFreedPartly": "Prenotazioni liberate: {freed}. Non liberate: {kept}. Quelle rimaste si possono aprire nel calendario.",
+  "memberLeftFreedPartly": "{freed, plural, =0{Nessuna prenotazione è stata liberata.} one{{freed} prenotazione è stata liberata.} other{{freed} prenotazioni sono state liberate.}} {kept, plural, one{{kept} prenotazione non è stata liberata e si può aprire nel calendario.} other{{kept} prenotazioni non sono state liberate e si possono aprire nel calendario.}}",
   "memberMakeAdmin": "Dai il ruolo Amministratore",
   "memberMakeKiosk": "Trasforma in chiosco",
   "memberMakeMember": "Revoca il ruolo Amministratore",

@@ -3,6 +3,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../core/i18n/format_prefs.dart';
 import '../../../core/phone/phone_entry.dart';
 import 'personal_info.dart';
+import 'presence_from_json.dart';
 
 /// Rules for the self-set status line (#231). The cap is enforced three
 /// times with this single constant: the editor's `maxLength`, the
@@ -174,10 +175,8 @@ class Profile implements SystemStamped {
     address: db['address'] as String? ?? '',
     countryCode: db['country_code'] as String? ?? '',
     vatId: db['vat_id'] as String? ?? '',
-    lastSeenAt: db['last_seen_at'] == null
-        ? null
-        : DateTime.parse(db['last_seen_at'] as String).toUtc(),
-    neverSeen: db['never_seen'] == true,
+    lastSeenAt: lastSeenFromJson(db),
+    neverSeen: neverSeenFromJson(db),
     birthday: _dateOrNull(db['birthday']),
     avatarPath: db['avatar_path'] as String?,
     preferredLocale: db['preferred_locale'] as String? ?? '',

@@ -4,10 +4,10 @@
 // that says how many and until when; who may not is offered nothing.
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
-import 'package:deskilo/features/events/presentation/widgets/free_bookings_button.dart';
 import 'package:deskilo/features/reservations/application/free_bookings.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/domain/reservation_repository.dart';
+import 'package:deskilo/features/reservations/presentation/widgets/free_bookings_button.dart';
 import 'package:deskilo/features/reservations/providers/free_bookings_provider.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -112,7 +112,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('member-left-free-confirm')));
     await tester.pumpAndSettle();
     expect(repository.cancelled, ['last']);
-    expect(find.textContaining('Freed bookings: 1. Not freed: 1.'), findsOneWidget);
+    expect(find.text('1 booking was freed. 1 booking was not and can be opened in the calendar.'), findsOneWidget);
     expect(find.text('Free 1 booking'), findsOneWidget);
   });
 

@@ -5,6 +5,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/clock.dart';
+import '../../../core/time/personal_day.dart' show deviceWall;
 import '../../../core/trace/trace_logger.dart';
 import '../../reservations/domain/my_reservations.dart';
 import '../../reservations/domain/reservation.dart';
@@ -57,7 +58,7 @@ final openAtBusinessProvider = FutureProvider.autoDispose
         ];
         return (
           places: (count: ahead.length, more: seats.hasMore || classes.hasMore),
-          last: ahead.fold<DateTime?>(null, (last, at) => last == null || at.isAfter(last) ? at : last)?.toLocal(),
+          last: ahead.fold<DateTime?>(null, (last, at) => last == null || at.isAfter(last) ? at : last),
         );
       }
 
@@ -68,7 +69,10 @@ final openAtBusinessProvider = FutureProvider.autoDispose
       return OpenAtBusiness(
         places: booked?.places,
         // where nothing is booked, the last day that was asked for
-        until: booked?.last ?? window?.lastDay,
+        until: switch (booked?.last) {
+          final last? => deviceWall(last),
+          null => window?.lastDay,
+        },
         invoices: owed,
       );
     }, name: 'openAtBusinessProvider');

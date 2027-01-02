@@ -21175,7 +21175,7 @@
   "memberLeftFreeBody": "{count, plural, one{{name} hat noch {count} Buchung vor sich, am {date}. Sie wird storniert und der Platz ist wieder frei.} other{{name} hat noch {count} Buchungen vor sich, die letzte am {date}. Sie werden storniert und die Plätze sind wieder frei.}}",
   "memberLeftFreeTitle": "Die kommenden Buchungen freigeben?",
   "memberLeftFreed": "{count, plural, one{{count} Buchung wurde freigegeben.} other{{count} Buchungen wurden freigegeben.}}",
-  "memberLeftFreedPartly": "Freigegebene Buchungen: {freed}. Nicht freigegeben: {kept}. Die übrigen lassen sich im Kalender öffnen.",
+  "memberLeftFreedPartly": "{freed, plural, =0{Keine Buchung wurde freigegeben.} one{{freed} Buchung wurde freigegeben.} other{{freed} Buchungen wurden freigegeben.}} {kept, plural, one{{kept} Buchung wurde nicht freigegeben und lässt sich im Kalender öffnen.} other{{kept} Buchungen wurden nicht freigegeben und lassen sich im Kalender öffnen.}}",
   "memberMakeAdmin": "Rolle Administrator:in geben",
   "memberMakeKiosk": "Zum Kiosk-Gerät machen",
   "memberMakeMember": "Rolle Administrator:in entziehen",

@@ -41704,7 +41704,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String memberLeftFreedPartly(int freed, int kept) {
-    return 'Reservas liberadas: $freed. Sin liberar: $kept. Las que quedan se pueden abrir en el calendario.';
+    String _temp0 = intl.Intl.pluralLogic(
+      freed,
+      locale: localeName,
+      other: 'Se liberaron $freed reservas.',
+      one: 'Se liberó $freed reserva.',
+      zero: 'No se liberó ninguna reserva.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      kept,
+      locale: localeName,
+      other:
+          '$kept reservas no se liberaron y se pueden abrir en el calendario.',
+      one: '$kept reserva no se liberó y se puede abrir en el calendario.',
+    );
+    return '$_temp0 $_temp1';
   }
 
   @override

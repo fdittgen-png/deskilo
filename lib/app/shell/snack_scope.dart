@@ -17,6 +17,7 @@ import 'package:flutter/material.dart' show BuildContext, ScaffoldMessenger, Wid
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/session/session_source.dart';
+import '../../core/ui/app_snack.dart';
 import '../../core/ui/scoped_messenger.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 
@@ -46,7 +47,7 @@ class SignedOutNotices extends ConsumerWidget {
     ref.listen(sessionStateProvider, (before, after) {
       final was = before?.value, now = after.value;
       if (was == null || !after.hasValue || was == now) return;
-      ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+      AppSnack.clear(context);
       ref.read(noticeContextProvider.notifier).changed();
     });
     return child;
