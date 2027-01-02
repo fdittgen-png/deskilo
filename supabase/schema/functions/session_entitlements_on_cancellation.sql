@@ -19,7 +19,7 @@ begin
     -- sold on credit or used already it is valid again, as such a pass never waits for its money; any other waits, and
     -- becomes valid below where the invoice is paid
     update public.session_entitlements e
-       set state = case when e.credit_by_member_id is not null or exists (
+       set state = case when e.credit_by_member_id is not null or public.session_month_renewed(e.id) or exists (
                           select 1 from public.session_entitlement_uses u where u.entitlement_id = e.id and u.state = 'used')
                         then 'active' else 'pending' end,
            revision = e.revision + 1

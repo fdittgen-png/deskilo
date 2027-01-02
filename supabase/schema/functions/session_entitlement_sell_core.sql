@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_entitlement_sell_core(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_credit_reason text, p_actor members)
+CREATE OR REPLACE FUNCTION public.session_entitlement_sell_core(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_credit_reason text, p_actor members, p_start date DEFAULT NULL::date)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -48,6 +48,17 @@ begin
     end if;
   end if;
   v_today := public.workspace_today(p_workspace_id);
+  if p_start is not null and (v_p.kind <> 'membership' or v_p.price_minor = 0
+                              or p_start not in (v_today, (date_trunc('month', v_today) + interval '1 month')::date)) then
+    perform public.refuse('DKO07', '{"reason": "subscription_start"}'::jsonb,
+                          'a monthly subscription starts today or on the first of the next month');
+  end if;
+  -- a membership with a price is paid every month. A client's first month is due today whatever the terms say, as below
+  if v_p.kind = 'membership' and v_p.price_minor > 0 then
+    return public.session_subscription_sell(p_workspace_id, p_request_id, p_holder, v_p, coalesce(p_start, v_today),
+                                            p_credit_reason, coalesce(p_actor.id, v_me),
+                                            case when p_actor.id is not null then v_today end);
+  end if;
   if v_p.price_minor = 0 and p_actor.id is null then
     -- to the same people an invoice could name
     perform public.standalone_invoice_subject(p_workspace_id, p_holder);

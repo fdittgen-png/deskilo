@@ -10,7 +10,11 @@ AS $function$
      and (cardinality(coalesce(p_p.category_ids, '{}'::uuid[])) = 0
           or exists (select 1 from public.services sv where sv.workspace_id = p_s.workspace_id and sv.id = p_s.service_id
                         and sv.category_id = any (p_p.category_ids)))
-     and (p_p.validity_days is null
+     and (p_p.kind <> 'membership'
+          or date_trunc('month', p_s.starts_at at time zone (select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w
+                                                              where w.id = p_s.workspace_id))
+             = date_trunc('month', public.workspace_today(p_s.workspace_id)::timestamp))
+     and (p_p.kind = 'membership' or p_p.validity_days is null
           or (select (p_s.starts_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date
                 from public.workspaces w where w.id = p_s.workspace_id)
              <= public.workspace_today(p_s.workspace_id) + p_p.validity_days - 1)

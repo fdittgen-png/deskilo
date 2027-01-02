@@ -36,6 +36,7 @@ begin
     update public.session_entitlements e
        set state = 'pending', revision = e.revision + 1
      where e.source_invoice_id = p_invoice_id and e.state = 'active' and e.credit_by_member_id is null
+       and not public.session_month_renewed(e.id)
        and not exists (select 1 from public.session_entitlement_uses u where u.entitlement_id = e.id and u.state = 'used');
   end if;
 end;

@@ -36,7 +36,7 @@ begin
     for v_period in select unnest(array[date_trunc('month', v_today)::date] ||
                                   case when v_today >= v_next - v_advance then array[v_next] else '{}'::date[] end) loop
       continue when (v_period + make_interval(months => 1))::date - 1 < s.start_date;
-      continue when s.end_date is not null and v_period > s.end_date;
+      continue when s.end_date < (v_period + make_interval(months => 1))::date - 1;
       continue when s.state <> 'active' and s.state_from <= v_period;
       -- each month of each subscription on its own: one that cannot be billed stops no other
       begin
