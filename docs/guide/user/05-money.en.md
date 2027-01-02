@@ -395,6 +395,9 @@ A guest who is not a member takes a place for a day or a few hours, pays at the 
 - Revoking cancels the bookings that have not started yet. The days already started stay, and no money moves: correct the guest's invoice on its page if they are owed money back.
 - **Revoked, invoice not corrected** lists the revoked passes whose invoice still waits for its correction; **Open the invoice** takes you there.
 - An hourly pass is for one day; a day pass lasts 1 to 31 days.
+- The places stand floor by floor; one that is booked or closed at the time of the pass is marked and cannot be chosen.
+- A pass marked **Paid at the desk** leaves a paid invoice, with nothing more to match.
+- If the business's details for invoices are incomplete, the sale is refused, names what is missing and shows where it is entered.
 
 **See also:** [The Sales page](help:user.money.sales) · [Follow one invoice](help:user.invoicing.open)
 

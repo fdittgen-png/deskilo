@@ -11,6 +11,7 @@ import 'package:deskilo/core/i18n/money_format.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/presentation/widgets/guest_pass_sale_section.dart';
+import 'package:deskilo/features/money/providers/guest_pass_taken_seam.dart';
 import 'package:deskilo/features/workspace/domain/booking_policies.dart';
 import 'package:deskilo/features/workspace/providers/workspace_rules_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -34,6 +35,7 @@ Future<GuestPassDraft Function()> _pump(
   List<GuestPassOffer> offers = const [_day],
   List<GuestPassPlace> places = _places,
   double width = 390,
+  Set<String> Function(GuestPassTime time)? taken,
 }) async {
   tester.view.physicalSize = Size(width, 1600);
   tester.view.devicePixelRatio = 1;
@@ -44,6 +46,7 @@ Future<GuestPassDraft Function()> _pump(
       overrides: [
         clockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 18, 10))), realClockProvider.overrideWithValue(FixedClock(now ?? DateTime(2026, 12, 18, 10))),
         bookingPoliciesProvider.overrideWith((ref) async => BookingPolicies(advanceHorizonDays: horizon)),
+        guestPassTakenSeatsProvider.overrideWith((ref, time) async => taken?.call(time) ?? const {}),
       ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -74,6 +77,43 @@ String _problem(WidgetTester tester) =>
 DatePickerDialog _picker(WidgetTester tester) => tester.widget<DatePickerDialog>(find.byType(DatePickerDialog));
 
 void main() {
+  const two = <GuestPassPlace>[(seatId: 'seat-1', label: 'Ground · A1'), (seatId: 'seat-2', label: 'Ground · A2')];
+
+  testWidgets('a taken place is marked and cannot be chosen, a free one can', (tester) async {
+    final draft = await _pump(
+      tester,
+      draft: _draft(DateTime(2026, 12, 18), seatId: null),
+      places: two,
+      taken: (_) => {'seat-1'},
+    );
+    await tester.tap(find.byKey(const ValueKey('guest-pass-seat')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ground · A1 (taken at this time)').last);
+    await tester.pumpAndSettle();
+    expect(draft().seatId, isNull);
+    await tester.tap(find.text('Ground · A2').last);
+    await tester.pumpAndSettle();
+    expect(draft().seatId, 'seat-2');
+    expect(find.byKey(const ValueKey('guest-pass-problem')), findsNothing);
+  });
+
+  testWidgets('a chosen place that is taken on a later day says so, and is free again with fewer days', (tester) async {
+    await _pump(
+      tester,
+      draft: _draft(DateTime(2026, 12, 18)),
+      places: two,
+      taken: (time) => {if (time.days > 1) 'seat-1'},
+    );
+    expect(find.byKey(const ValueKey('guest-pass-problem')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('guest-pass-days-more')));
+    await tester.pumpAndSettle();
+    expect(_problem(tester), 'This place is taken at the time of the pass. Choose another place or another time.');
+    expect(find.text('Ground · A1 (taken at this time)'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('guest-pass-days-less')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('guest-pass-problem')), findsNothing);
+  });
+
   for (final width in [390.0, 1366.0]) {
     testWidgets('the picker keeps the space\'s window however often a date is picked (${width.toInt()} dp)', (
       tester,

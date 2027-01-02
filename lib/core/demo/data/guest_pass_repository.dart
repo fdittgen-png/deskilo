@@ -40,6 +40,7 @@ class FakeGuestPassRepository implements GuestPassRepository {
     required this.maySell,
     required this.mayPrice,
     required this.floorPlanSeats,
+    this.floorOf = _noFloor,
     List<GuestPassOffer> offers = const [],
   }) : offerList = [...offers];
 
@@ -52,6 +53,12 @@ class FakeGuestPassRepository implements GuestPassRepository {
   final bool Function() maySell;
   final bool Function() mayPrice;
   final List<Seat> Function() floorPlanSeats;
+
+  /// The floor a seat stands on and its place among the floors.
+  final ({String name, int order}) Function(Seat seat) floorOf;
+
+  /// A plan without floors: the seats by their name alone.
+  static ({String name, int order}) _noFloor(Seat seat) => (name: '', order: 0);
   final List<GuestPassOffer> offerList;
   final Map<String, GuestPassSale> sales = {};
 
@@ -88,7 +95,12 @@ class FakeGuestPassRepository implements GuestPassRepository {
 
   @override
   Future<List<GuestPassPlace>> places(String workspaceId) async => [
-    for (final s in floorPlanSeats()) (seatId: s.id, label: s.name),
+    ...guestPassPlacesOf([
+      for (final s in floorPlanSeats())
+        switch (floorOf(s)) {
+          final floor => (seatId: s.id, name: s.name, floor: floor.name, floorOrder: floor.order),
+        },
+    ]),
   ];
 
   @override

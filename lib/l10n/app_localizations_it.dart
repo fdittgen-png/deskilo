@@ -28437,6 +28437,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo pass non è più in vendita. Scelga un altro pass.';
 
   @override
+  String get guestPassProblemSeatTaken =>
+      'Questo posto è occupato nell’orario del pass. Scelga un altro posto o un altro orario.';
+
+  @override
   String get guestPassProblemSeatUnavailable =>
       'Questo posto non può più essere prenotato. Scelga un altro posto.';
 
@@ -28520,6 +28524,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guestPassSeat => 'Posto';
+
+  @override
+  String guestPassSeatTaken(String place) {
+    return '$place (occupato in questo orario)';
+  }
 
   @override
   String get guestPassSell => 'Vendere un pass';

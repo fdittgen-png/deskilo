@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/data/server_error.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
@@ -15,6 +16,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/business_calendar.dart';
 import '../../../../core/time/clock.dart';
@@ -35,6 +37,7 @@ import '../../../profile/presentation/widgets/personal_info_form.dart';
 import '../../application/refused_invoice.dart';
 import '../../domain/guest_pass.dart';
 import '../../providers/guest_pass_providers.dart';
+import '../../providers/guest_pass_taken_seam.dart';
 import '../widgets/guest_pass_records.dart';
 import '../widgets/guest_pass_sale_section.dart';
 import '../widgets/refused_invoice_notice.dart';
@@ -303,6 +306,10 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
       window: window,
       offers: read.offers,
       places: read.places,
+      taken: switch (draft.time) {
+        final time? => ref.read(guestPassTakenSeatsProvider(time)).settled ?? const {},
+        null => const {},
+      },
     );
     if (problems.isNotEmpty) {
       AppSnack.error(context, guestPassProblemText(context, problems.first, window));
@@ -331,8 +338,11 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
                 requestId: _requestId,
               );
         } on Object catch (error, st) {
+          if (!mounted) rethrow;
+          // refused: somebody may have taken the place since it was read
+          if (serverErrorCode(error) != null) ref.invalidate(guestPassTakenSeatsProvider);
           final missing = invoiceFactsMissingIn(error);
-          if (missing.isEmpty || !mounted) rethrow;
+          if (missing.isEmpty) rethrow;
           // the place and the hours are fine: the form itself says what the invoice lacks
           TraceLogger.instance.warn('money', 'guest pass not sold: its invoice lacks facts', error: error, stackTrace: st);
           _lacking.value = missing;

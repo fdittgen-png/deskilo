@@ -154,3 +154,18 @@ class FoldedName implements Comparable<FoldedName> {
 
 /// Orders two names as [FoldedName] does.
 int compareNames(String a, String b) => FoldedName(a).compareTo(FoldedName(b));
+
+/// Orders two names as a person reads them: numbers by their value ("2" before "10"), the rest as [compareNames].
+int compareNatural(String a, String b) {
+  final parts = RegExp(r'\d+|\D+');
+  final x = parts.allMatches(FoldedName(a).folded).map((m) => m[0]!).toList();
+  final y = parts.allMatches(FoldedName(b).folded).map((m) => m[0]!).toList();
+  for (var i = 0; i < x.length && i < y.length; i++) {
+    final nx = int.tryParse(x[i]);
+    final ny = int.tryParse(y[i]);
+    final c = nx != null && ny != null ? nx.compareTo(ny) : x[i].compareTo(y[i]);
+    if (c != 0) return c;
+  }
+  final length = x.length.compareTo(y.length);
+  return length != 0 ? length : compareNames(a, b);
+}

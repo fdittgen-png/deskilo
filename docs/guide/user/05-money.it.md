@@ -395,6 +395,9 @@ Un ospite che non è membro occupa un posto per un giorno o qualche ora, paga al
 - Revocare annulla le prenotazioni non ancora iniziate. I giorni già iniziati restano, e nessun denaro si muove: corregga la fattura dell'ospite nella sua pagina se gli spetta un rimborso.
 - **Revocati, fattura non corretta** elenca i pass revocati la cui fattura attende ancora la correzione; **Apri la fattura** la porta lì.
 - Un pass orario vale per un giorno; un pass giornaliero dura da 1 a 31 giorni.
+- I posti sono elencati piano per piano; quello prenotato o chiuso nell'orario del pass è segnalato e non si può scegliere.
+- Un pass segnato **Pagato all'accoglienza** lascia una fattura pagata, senza altro da abbinare.
+- Se i dati dell'attività per le fatture sono incompleti, la vendita viene rifiutata, nomina ciò che manca e mostra dove si inserisce.
 
 **Vedi anche:** [La pagina Vendite](help:user.money.sales) · [Seguire una fattura](help:user.invoicing.open)
 

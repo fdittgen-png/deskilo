@@ -20,6 +20,7 @@ import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/domain/guest_pass_invoice.dart';
 import 'package:deskilo/features/money/providers/guest_pass_providers.dart';
+import 'package:deskilo/features/money/providers/guest_pass_taken_seam.dart';
 import 'package:deskilo/features/reservations/domain/reservation_refusal.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -120,6 +121,9 @@ void main() {
     );
     expect(sale.units, 2);
     expect(sale.amountCents, 2 * offer.priceCents);
+    final time = (day: slot.day, startMinutes: 540, endMinutes: 1080, days: 2);
+    container.listen(guestPassTakenSeatsProvider(time), (_, _) {});
+    expect(await container.read(guestPassTakenSeatsProvider(time).future), contains(seat), reason: 'the next sale shows it as taken');
     final booked = fixture.london.reservations.reservations.where((r) => sale.reservationIds.contains(r.id)).toList();
     expect(booked, hasLength(2));
     expect(booked.every((r) => r.memberId == sale.memberId && r.seatId == seat), isTrue);

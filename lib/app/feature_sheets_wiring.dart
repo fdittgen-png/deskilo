@@ -93,6 +93,7 @@ import 'calendar/class_times_follow_sheet.dart';
 import 'credit_note_switch_on.dart';
 import 'device_erasure_wiring.dart';
 import 'goods_leave_from.dart';
+import 'guest_pass_places.dart';
 import 'item_customer_codes.dart';
 import 'lease_places_wiring.dart';
 import 'left_business_wiring.dart';
@@ -375,6 +376,8 @@ final List<Override> featureSheetsFromApp = [
   settingServicesProvider.overrideWith((ref, workspaceId) async => [
     for (final s in await ref.watch(invoiceServiceCatalogueProvider).services(workspaceId)) (id: s.id, name: s.name),
   ]),
+  // the places a guest pass cannot have (the money feature reads no bookings)
+  guestPassTakenSeatsFromApp,
   // what a lease and a place say of each other
   ...leasePlacesFromApp,
   ...placeUsesFromApp,

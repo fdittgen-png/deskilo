@@ -42632,6 +42632,12 @@ abstract class AppLocalizations {
   /// **'This pass is no longer on sale. Choose another pass.'**
   String get guestPassProblemOfferUnavailable;
 
+  /// Why a guest pass cannot be sold: the chosen place is booked or closed at the time of the pass.
+  ///
+  /// In en, this message translates to:
+  /// **'This place is taken at the time of the pass. Choose another place or another time.'**
+  String get guestPassProblemSeatTaken;
+
   /// #5237 guest pass sale: days of the pass, its payment and its summary
   ///
   /// In en, this message translates to:
@@ -42721,6 +42727,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place'**
   String get guestPassSeat;
+
+  /// A place in the list of a guest pass sale that is booked or closed at the time of the pass; it cannot be chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} (taken at this time)'**
+  String guestPassSeatTaken(String place);
 
   /// #3308 guest passes sold at the desk
   ///

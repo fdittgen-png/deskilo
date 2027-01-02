@@ -395,6 +395,9 @@ Ein Gast, der kein Mitglied ist, nimmt einen Platz für einen Tag oder einige St
 - Widerrufen storniert die Buchungen, die noch nicht begonnen haben. Die schon begonnenen Tage bleiben, und kein Geld bewegt sich: Korrigieren Sie die Rechnung des Gastes auf ihrer Seite, wenn ihm Geld zurücksteht.
 - **Widerrufen, Rechnung nicht korrigiert** listet die widerrufenen Pässe, deren Rechnung noch auf ihre Korrektur wartet; **Rechnung öffnen** bringt Sie dorthin.
 - Ein Stundenpass gilt für einen Tag; ein Tagespass dauert 1 bis 31 Tage.
+- Die Plätze stehen Etage für Etage; ein Platz, der in der Zeit des Passes gebucht oder gesperrt ist, ist gekennzeichnet und kann nicht gewählt werden.
+- Ein Pass mit **Am Empfang bezahlt** hinterlässt eine bezahlte Rechnung, der nichts mehr zuzuordnen ist.
+- Sind die Angaben des Unternehmens für Rechnungen unvollständig, wird der Verkauf abgelehnt, nennt, was fehlt, und zeigt, wo es eingetragen wird.
 
 **Siehe auch:** [Die Seite Verkauf](help:user.money.sales) · [Eine Rechnung verfolgen](help:user.invoicing.open)
 
