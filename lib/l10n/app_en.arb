@@ -6738,7 +6738,7 @@
   "@bankPairTitle": {
     "description": "#5285 Dialog title: the movement may be one side of a transfer between the business's own accounts."
   },
-  "bankPayerBody": "The money is recorded as this customer's payment, with no invoice yet. It then waits in Invoices, To do, where it is assigned to one invoice or several.",
+  "bankPayerBody": "The money is recorded as this customer's payment, with no invoice yet. It stands as credit on the customer's page. As soon as the customer has an open invoice, Invoices, To do, asks you to match it.",
   "@bankPayerBody": {
     "description": "#5136 4a Dialog text: what taking money in as a customer's payment does."
   },
@@ -69863,6 +69863,14 @@
   "publicHolidaysSheetTitle": "Public holidays",
   "@publicHolidaysSheetTitle": {
     "description": "#1274 the preview sheet's title"
+  },
+  "publicHolidaysYearAfter": "Next year",
+  "@publicHolidaysYearAfter": {
+    "description": "the arrow beside the year of the public holidays that goes to the next year"
+  },
+  "publicHolidaysYearBefore": "Previous year",
+  "@publicHolidaysYearBefore": {
+    "description": "the arrow beside the year of the public holidays that goes to the year before"
   },
   "publicPageFactsHelp": "Select only facts you can confirm. An unselected item means no information is published about it.",
   "@publicPageFactsHelp": {
