@@ -19,8 +19,8 @@ const PASS = 'Pass 10 classes';
 const TRIAL = 'Trial class';
 const MEMBERSHIP = 'Monthly membership';
 
-// The only four invoices are for these sales. A single class costs 20.00, but the first one has begun when it is put on
-// the timetable, and only a class still to come takes the price of its service: walking in to it owes nothing.
+// The only four invoices are for these sales. The second class costs 20.00 and a pass or a trial pays it; the first one,
+// which all four come to before they buy anything, is free of charge: walking in to it owes nothing.
 // The prices have 20 % VAT in them, and each sale is rounded by itself:
 // 160.00 = 133.33 + 26.67, twice; 75.00 = 62.50 + 12.50; 10.00 = 8.33 + 1.67.
 const SALES = [
@@ -38,26 +38,27 @@ const LEFT = { pass: 9, trial: 0 };
 const nameOf = (client) => client.first + ' ' + client.last;
 
 /**
- * When the three classes start. People can be checked in from 30 minutes before a class until 30 minutes after its
- * end, and a place given back less than 12 hours before the start is given back late. So the first class is just over,
- * the second starts in some minutes and the third in three hours, tomorrow if need be. When they are put
- * on the timetable the first has to have begun, or its walk-ins would owe the single price, and the second must not
- * have begun, or it would have no price for a pass to pay.
+ * When the three classes start. The timetable makes no class for an hour that is over, so each is still to come when it
+ * is entered: the first in ten minutes, which is time enough to enter it. People can be checked in from 30 minutes
+ * before a class until 30 minutes after its end, so nobody has to wait for one to begin. Nobody can be in two classes at
+ * once, so the second starts when the first ends. A place given back less than 12 hours before the start is given back
+ * late: the third is in three hours. Late in the evening each of them may be tomorrow's.
  */
 function timetable() {
   const now = clock();
-  const first = Math.max(0, now.minute - 20); // yesterday's class cannot be made any more
-  const at = (minute) => ({
-    minute: minute % 1440, weekday: minute < 1440 ? now.weekday : clock(new Date(Date.now() + 86400000)).weekday,
-  });
+  const first = now.minute + 10;
+  const at = (minute) => ({ minute: minute % 1440, weekday: minute < 1440 ? now.weekday : tomorrow() });
   return [
     { service: FIRST, duration: '20', ...at(first) },
-    { service: SECOND, duration: '60', ...at(first + 30) },
-    { service: LATER, duration: '60', ...at(first + 200) },
+    { service: SECOND, duration: '60', ...at(first + 20) },
+    { service: LATER, duration: '60', ...at(first + 170) },
   ];
 }
 
-/** What is offered, by whom, where and when. Answers the weekday of the third class. */
+/** The weekday after today's in the business. */
+const tomorrow = () => clock(new Date(Date.now() + 86400000)).weekday;
+
+/** What is offered, by whom, where and when. Answers the three classes as timetable() plans them. */
 async function openStudio(owner, t) {
   const classes = [t('featureSessionsTitle')];
   const setup = [...classes, t('navLevelSetup')];
@@ -69,7 +70,7 @@ async function openStudio(owner, t) {
     // place for whoever reads the page by its nodes: "Save" lay over the new fields. An empty field above them that
     // takes the cursor moves its label and has the form laid out anew. So price and duration come after the choice.
     await app.choose(t('servicesOfferedAs'), t('servicesOfferedClass'));
-    await app.fill(t('servicesPrice'), name === LATER ? '0' : '20.00'); // a class with a price needs a pass to book
+    await app.fill(t('servicesPrice'), name === SECOND ? '20.00' : '0'); // a class with a price needs a pass to book
     await app.fill(t('servicesDuration'), '60');
     await app.fill(t('servicesUsualCapacity'), '12');
   };
@@ -153,15 +154,16 @@ async function openStudio(owner, t) {
       await app.see(product.name);
     });
   }
-  return plan.at(-1).weekday;
+  return plan;
 }
 
 /**
- * Fills in that [client] walks in to the class [service]; [isNew] adds the person. A class of the
+ * Fills in that [client] walks in to the class [service], planned for [weekday]; [isNew] adds the person. A class of the
  * roster is a button named by its service, its start and its places, so it is opened by its name.
  */
-async function typeWalkIn(app, t, service, client, isNew) {
+async function typeWalkIn(app, t, { service, weekday }, client, isNew) {
   await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
+  if (weekday === tomorrow()) await app.tap(t('sessionRosterNextDay')); // the roster opens on today
   await app.tap(service);
   await app.tap(t('sessionAddClientAction'));
   await app.fill(t('sessionClientSearch'), client.first);
@@ -175,20 +177,20 @@ async function typeWalkIn(app, t, service, client, isNew) {
 }
 
 /** Checks [client] in as typeWalkIn types it. */
-async function walkIn(owner, t, service, client, isNew) {
-  await owner.step('checks ' + nameOf(client) + ' in to "' + service + '"', async (app) => {
-    await typeWalkIn(app, t, service, client, isNew);
+async function walkIn(owner, t, entry, client, isNew) {
+  await owner.step('checks ' + nameOf(client) + ' in to "' + entry.service + '"', async (app) => {
+    await typeWalkIn(app, t, entry, client, isNew);
     await app.tap(t('sessionWalkInSubmit'));
     await app.see(fixedWords(t('sessionWalkInDone')));
   });
 }
 
 /** Sells each client what they came for. The first class was their first visit: only who has visited can buy here. */
-async function sellPasses(owner, t) {
-  for (const client of SALES) await walkIn(owner, t, FIRST, client, true);
-  // after the walk-ins, which the class takes only for half an hour; the form for one more person is the same
+async function sellPasses(owner, t, first) {
+  for (const client of SALES) await walkIn(owner, t, first, client, true);
+  // after the walk-ins, which the journey needs; the form for one more person is the same
   await owner.measure('Walk-in of a new client', {
-    fill: (app) => typeWalkIn(app, t, FIRST, { first: 'Ines', last: 'Caron' }, true), button: t('sessionWalkInSubmit'),
+    fill: (app) => typeWalkIn(app, t, first, { first: 'Ines', last: 'Caron' }, true), button: t('sessionWalkInSubmit'),
   });
   const chooseProduct = async (app, client) => {
     await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
@@ -279,15 +281,15 @@ export default {
     // With the service business came invoices and the VAT return, with the studio its classes and passes.
     await switchOn(owner, t, ['featureBankImportTitle']);
     await registerForVat(owner, t);
-    const laterDay = await openStudio(owner, t);
-    await sellPasses(owner, t);
+    const [first, second, later] = await openStudio(owner, t);
+    await sellPasses(owner, t, first);
     await bePaid(owner, t);
     // In France VAT on services falls due when they are paid: the return of this period holds the four sales.
     await expectVatReturn(owner, t, { net: NET, vat: VAT });
-    await cancelLate(owner, t, laterDay);
+    await cancelLate(owner, t, later.weekday);
     const [camille, , , theo] = SALES;
-    await walkIn(owner, t, SECOND, camille, false);
-    await walkIn(owner, t, SECOND, theo, false);
+    await walkIn(owner, t, second, camille, false);
+    await walkIn(owner, t, second, theo, false);
     await owner.step('reads what the pass and the trial still hold after one class', async (app) => {
       await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
       await app.see(t('deskCustomersSessionsLeft', { name: PASS, left: LEFT.pass }));
