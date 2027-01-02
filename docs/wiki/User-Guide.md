@@ -3097,6 +3097,9 @@ A guest who is not a member takes a place for a day or a few hours, pays at the 
 - Revoking cancels the bookings that have not started yet. The days already started stay, and no money moves: correct the guest's invoice on its page if they are owed money back.
 - **Revoked, invoice not corrected** lists the revoked passes whose invoice still waits for its correction; **Open the invoice** takes you there.
 - An hourly pass is for one day; a day pass lasts 1 to 31 days.
+- The places stand floor by floor; one that is booked or closed at the time of the pass is marked and cannot be chosen.
+- A pass marked **Paid at the desk** leaves a paid invoice, with nothing more to match.
+- If the business's details for invoices are incomplete, the sale is refused, names what is missing and shows where it is entered.
 
 **See also:** [The Sales page](#the-sales-page) · [Follow one invoice](#follow-one-invoice)
 
@@ -7359,7 +7362,7 @@ Somebody you have only invoiced so far is found too when you book or sell and ma
 - Staff who hold **Manage reservations of others** or **Manage services & packages** see every client: a person appears once booked into a session or holding something. Under **Holds**, a pass shows the sessions left, a frozen one the day its freeze ends, and one sold and not yet paid says so.
 - A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
-- A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
+- A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. It is refused as well while the business's own details for invoices are incomplete, and names what is missing. If the connection drops, tap **Sell a pass** again: it is sold once.
 - Whoever manages the billing also finds **Valid at once, paid later** in the sale. Use it when you bill first and are paid afterwards, for example by an employer at the end of the month: the pass counts from the day of the sale, its invoice stays open, and the reason you give is kept with the pass. Leave it off when the person pays now or online: the pass then counts once it is paid.
 - The invoice of a pass and that of a month of a membership are due by the payment terms of the customer, or else by those of your business. Paid at the desk at once, it is settled, whatever day it names.
 - When the invoice of a pass is cancelled, or credit notes give it back in full, the pass ends: it pays for nothing more, and the visits made with it stay in the history. Places booked with it for later stay booked, and you decide about them. An invoice credited in part changes nothing.

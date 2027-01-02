@@ -3097,6 +3097,9 @@ Un ospite che non è membro occupa un posto per un giorno o qualche ora, paga al
 - Revocare annulla le prenotazioni non ancora iniziate. I giorni già iniziati restano, e nessun denaro si muove: corregga la fattura dell'ospite nella sua pagina se gli spetta un rimborso.
 - **Revocati, fattura non corretta** elenca i pass revocati la cui fattura attende ancora la correzione; **Apri la fattura** la porta lì.
 - Un pass orario vale per un giorno; un pass giornaliero dura da 1 a 31 giorni.
+- I posti sono elencati piano per piano; quello prenotato o chiuso nell'orario del pass è segnalato e non si può scegliere.
+- Un pass segnato **Pagato all'accoglienza** lascia una fattura pagata, senza altro da abbinare.
+- Se i dati dell'attività per le fatture sono incompleti, la vendita viene rifiutata, nomina ciò che manca e mostra dove si inserisce.
 
 **Vedi anche:** [La pagina Vendite](#la-pagina-vendite) · [Seguire una fattura](#seguire-una-fattura)
 
@@ -7359,7 +7362,7 @@ Anche chi finora ha ricevuto solo una fattura viene trovato quando Lei prenota o
 - Il personale con **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti** vede tutti i clienti: una persona compare appena è prenotata a una sessione o possiede qualcosa. In **Possiede**, un carnet mostra le sessioni rimaste, uno sospeso il giorno in cui finisce la sospensione, e uno venduto e non ancora pagato lo dice.
 - Un professionista con **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** o **Prenotare appuntamenti per i miei clienti** vede solo i propri clienti, con la loro ultima visita con lui. Non vede nulla di ciò che un cliente possiede, né cancellazioni tardive né assenze.
 - La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
-- Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
+- Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Viene rifiutata anche finché i dati dell'attività per le fatture sono incompleti, e nomina ciò che manca. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
 - Chi gestisce la fatturazione trova nella vendita anche **Valida subito, pagata più tardi**. La usi quando prima fattura e poi viene pagato, per esempio da un datore di lavoro a fine mese: la tessera vale dal giorno della vendita, la sua fattura resta aperta e il motivo indicato resta registrato con la tessera. La lasci disattivata quando la persona paga ora o online: la tessera vale allora una volta pagata.
 - La fattura di una tessera e quella di un mese di abbonamento scadono secondo le condizioni di pagamento del cliente, o altrimenti secondo quelle della sua attività. Pagata subito alla reception, è saldata, qualunque giorno riporti.
 - Quando la fattura di una tessera viene annullata, o note di credito la restituiscono per intero, la tessera finisce: non paga più nulla, e le visite fatte con essa restano nello storico. I posti prenotati con essa per dopo restano prenotati, e decide lei che cosa farne. Una fattura accreditata in parte non cambia nulla.
