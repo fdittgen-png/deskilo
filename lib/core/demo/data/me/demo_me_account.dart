@@ -3,7 +3,7 @@
 // The Demo's personal account: one in-memory account of Me, whose businesses and accesses are read from what the Demo
 // already holds, and which also answers for leaving a space.
 import '../../dataset/demo_cast.dart' show demoCast;
-import '../../dataset/demo_dataset_domain.dart' show MemberStatus;
+import '../../dataset/demo_dataset_domain.dart' show EventAction, EventStatus, EventType, MemberStatus, ReservationStatus, WorkspaceEvent;
 import '../../demo_fixture.dart';
 import '../../demo_space_routing.dart' show kDemoInstallationId;
 import '../me_repository.dart';
@@ -38,10 +38,35 @@ FakeMeRepository _openAccounts(DemoFixture fixture) {
           ),
       },
     )
-    ..onLeave = ((business) => left.add((fixture.profiles.myUserId, business)))
+    ..onLeave = ((business) {
+      if (left.add((fixture.profiles.myUserId, business))) _tellWhoLeft(fixture, business);
+    })
     ..relations = (() => demoWorkspaceRefs(fixture, left: leftByMe()))
     ..knowingBusinesses = (() => demoKnowingBusinesses(fixture, left: leftByMe()))
     ..billingSources = (() => demoBillingSources(fixture));
+}
+
+/// The notice that whoever is looked through left the Demo's first business, once, as leave_workspace writes it: with the number
+/// of bookings still ahead. Who only waited for an answer leaves none.
+void _tellWhoLeft(DemoFixture fixture, String business) {
+  final me = fixture.workspaces.myMember, now = fixture.reservations.now();
+  if (business != fixture.events.workspaceId || me.workspaceId != business) return;
+  if (me.status != MemberStatus.active && me.status != MemberStatus.paused) return;
+  fixture.events.events.add(WorkspaceEvent(
+    id: 'left-${fixture.events.events.length + 1}',
+    workspaceId: business,
+    type: EventType.memberLeft,
+    action: EventAction.created,
+    actorMemberId: me.id,
+    subjectMemberId: me.id,
+    payload: {
+      'bookings': fixture.reservations.reservations
+          .where((r) => r.memberId == me.id && r.status == ReservationStatus.reserved && r.startsAt.isAfter(now))
+          .length,
+    },
+    status: EventStatus.applied,
+    createdAt: now,
+  ));
 }
 
 /// The businesses the account [userId] is an active member of.

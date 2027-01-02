@@ -366,7 +366,7 @@ Appartiene a più attività e vuole un ordine tutto suo. Cuori, gruppi, stelle e
 - Finché non ha spostato alcun posto, i posti usati per ultimi sono in cima. Il Suo primo spostamento mantiene l'ordine che vede e lo trasforma in **Il mio ordine**.
 - In **Il mio ordine**, tenga premuto un posto per un secondo per trascinarlo, oppure usi **Sposta su** e **Sposta giù** nel suo menu.
 - Tocchi il nome di un gruppo per comprimerlo. I gruppi che ha creato possono essere rinominati o eliminati dal loro menu; **Preferiti** e **Altri** ci sono sempre.
-- **Lascia questo posto** si trova alla fine del menu di un posto. Smette di essere membro; prenotazioni, fatture e messaggi restano all'attività. I proprietari cedono prima l'attività.
+- **Lascia questo posto** si trova alla fine del menu di un posto. Smette di essere membro; prenotazioni, fatture e messaggi restano all'attività. Chi gestisce i membri legge che lei è uscito e quante prenotazioni restano; le prenotazioni rimangono finché qualcuno non le libera. I proprietari cedono prima l'attività.
 
 **Vedi anche:** [Profili: un account, più spazi](help:user.profile.profiles) · [Cancellare i miei dati](help:user.privacy.erase)
 

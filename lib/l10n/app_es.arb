@@ -10964,6 +10964,7 @@
   "eventLineRepeated": "{line} ×{count}",
   "eventMemberAbsenceLine": "{person} estará ausente",
   "eventMemberJoinOf": "Nuevo miembro: {name}",
+  "eventMemberLeft": "{count, plural, =0{{name} ya no es miembro.} one{{name} ya no es miembro. Quedaba {count} reserva por delante.} other{{name} ya no es miembro. Quedaban {count} reservas por delante.}}",
   "eventMemberRolesLeft": "{actor} se ha ido: {roles}. Siguen sin esa persona.",
   "eventOpenSource": "Abrir el documento de compra",
   "eventOrderOpenAgain": "El pedido {number} está abierto de nuevo",
@@ -11187,6 +11188,7 @@
   },
   "eventTypeMemberAbsence": "Ausencia de un miembro",
   "eventTypeMemberJoin": "Nuevo miembro",
+  "eventTypeMemberLeft": "Baja de un miembro",
   "eventTypeMemberRolesLeft": "Funciones sin su persona",
   "eventTypeMemberStatusChange": "Cambio de membresía",
   "@eventTypeMemberStatusChange": {
@@ -21169,6 +21171,11 @@
     "description": "invoicing hub vs my finances"
   },
   "memberKioskLabel": "Quiosco",
+  "memberLeftFree": "{count, plural, one{Liberar {count} reserva} other{Liberar {count} reservas}}",
+  "memberLeftFreeBody": "{count, plural, one{{name} tiene todavía {count} reserva por delante, el {date}. Se cancela y su plaza vuelve a quedar libre.} other{{name} tiene todavía {count} reservas por delante, la última el {date}. Se cancelan y sus plazas vuelven a quedar libres.}}",
+  "memberLeftFreeTitle": "¿Liberar las próximas reservas?",
+  "memberLeftFreed": "{count, plural, one{Se ha liberado {count} reserva.} other{Se han liberado {count} reservas.}}",
+  "memberLeftFreedPartly": "Reservas liberadas: {freed}. Sin liberar: {kept}. Las que quedan se pueden abrir en el calendario.",
   "memberMakeAdmin": "Dar el rol Administrador/a",
   "memberMakeKiosk": "Convertir en quiosco",
   "memberMakeMember": "Retirar el rol Administrador/a",

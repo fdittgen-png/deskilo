@@ -10964,6 +10964,7 @@
   "eventLineRepeated": "{line} ×{count}",
   "eventMemberAbsenceLine": "{person} ist nicht da",
   "eventMemberJoinOf": "Neues Mitglied: {name}",
+  "eventMemberLeft": "{count, plural, =0{{name} ist ausgetreten.} one{{name} ist ausgetreten. {count} Buchung stand noch bevor.} other{{name} ist ausgetreten. {count} Buchungen standen noch bevor.}}",
   "eventMemberRolesLeft": "{actor} ist gegangen: {roles}. Diese bleiben ohne die Person.",
   "eventOpenSource": "Einkaufsbeleg öffnen",
   "eventOrderOpenAgain": "Auftrag {number} ist wieder offen",
@@ -11187,6 +11188,7 @@
   },
   "eventTypeMemberAbsence": "Abwesenheit eines Mitglieds",
   "eventTypeMemberJoin": "Neues Mitglied",
+  "eventTypeMemberLeft": "Mitglied ausgetreten",
   "eventTypeMemberRolesLeft": "Rollen ohne ihre Person",
   "eventTypeMemberStatusChange": "Mitgliedschaftsänderung",
   "@eventTypeMemberStatusChange": {
@@ -21169,6 +21171,11 @@
     "description": "invoicing hub vs my finances"
   },
   "memberKioskLabel": "Kiosk",
+  "memberLeftFree": "{count, plural, one{{count} Buchung freigeben} other{{count} Buchungen freigeben}}",
+  "memberLeftFreeBody": "{count, plural, one{{name} hat noch {count} Buchung vor sich, am {date}. Sie wird storniert und der Platz ist wieder frei.} other{{name} hat noch {count} Buchungen vor sich, die letzte am {date}. Sie werden storniert und die Plätze sind wieder frei.}}",
+  "memberLeftFreeTitle": "Die kommenden Buchungen freigeben?",
+  "memberLeftFreed": "{count, plural, one{{count} Buchung wurde freigegeben.} other{{count} Buchungen wurden freigegeben.}}",
+  "memberLeftFreedPartly": "Freigegebene Buchungen: {freed}. Nicht freigegeben: {kept}. Die übrigen lassen sich im Kalender öffnen.",
   "memberMakeAdmin": "Rolle Administrator:in geben",
   "memberMakeKiosk": "Zum Kiosk-Gerät machen",
   "memberMakeMember": "Rolle Administrator:in entziehen",

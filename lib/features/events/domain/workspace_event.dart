@@ -228,6 +228,10 @@ enum EventType {
   /// account only: the payload names the teacher and whether the link stands. Nobody decides it.
   sessionTeacherAccount('session_teacher_account'),
 
+  /// A member ended their own membership: told once to those who manage the members, with the number of bookings still ahead.
+  /// Nobody decides it.
+  memberLeft('member_left'),
+
   /// The decision audit of a request to join a class: who accepted or declined it, or that it lapsed unanswered. Written
   /// decided; read by the person it is about, who decided and whoever books for anyone.
   sessionJoinRequest('session_join_request'),

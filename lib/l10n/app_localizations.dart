@@ -32531,6 +32531,12 @@ abstract class AppLocalizations {
   /// **'New member: {name}'**
   String eventMemberJoinOf(String name);
 
+  /// The notice in the feed; count is how many bookings were ahead on leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{{name} left.} one{{name} left. {count} booking was still ahead.} other{{name} left. {count} bookings were still ahead.}}'**
+  String eventMemberLeft(int count, Object name);
+
   /// #3855/#4690 the events feed
   ///
   /// In en, this message translates to:
@@ -33190,6 +33196,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New member'**
   String get eventTypeMemberJoin;
+
+  /// The type name of the notice that a member left, in the feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Member left'**
+  String get eventTypeMemberLeft;
 
   /// #3855/#4690 the events feed
   ///
@@ -62469,6 +62481,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kiosk'**
   String get memberKioskLabel;
+
+  /// The action that frees the coming bookings of who left.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Free {count} booking} other{Free {count} bookings}}'**
+  String memberLeftFree(int count);
+
+  /// The question; date is the day of the last coming booking.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{name} still has {count} booking ahead, on {date}. It is cancelled and its place is free again.} other{{name} still has {count} bookings ahead, the last one on {date}. They are cancelled and their places are free again.}}'**
+  String memberLeftFreeBody(int count, Object name, Object date);
+
+  /// The title of the question before they are freed.
+  ///
+  /// In en, this message translates to:
+  /// **'Free the coming bookings?'**
+  String get memberLeftFreeTitle;
+
+  /// Said after all were freed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} booking was freed.} other{{count} bookings were freed.}}'**
+  String memberLeftFreed(int count);
+
+  /// Said when some could not be freed.
+  ///
+  /// In en, this message translates to:
+  /// **'Freed bookings: {freed}. Not freed: {kept}. Those that are left can be opened in the calendar.'**
+  String memberLeftFreedPartly(int freed, int kept);
 
   /// Owner action promoting a member to admin (0035)
   ///

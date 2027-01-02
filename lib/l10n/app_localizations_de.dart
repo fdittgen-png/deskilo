@@ -22041,6 +22041,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventMemberLeft(int count, Object name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name ist ausgetreten. $count Buchungen standen noch bevor.',
+      one: '$name ist ausgetreten. $count Buchung stand noch bevor.',
+      zero: '$name ist ausgetreten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor ist gegangen: $roles. Diese bleiben ohne die Person.';
   }
@@ -22532,6 +22544,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeMemberJoin => 'Neues Mitglied';
+
+  @override
+  String get eventTypeMemberLeft => 'Mitglied ausgetreten';
 
   @override
   String get eventTypeMemberRolesLeft => 'Rollen ohne ihre Person';
@@ -41785,6 +41800,49 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get memberKioskLabel => 'Kiosk';
+
+  @override
+  String memberLeftFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen freigeben',
+      one: '$count Buchung freigeben',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memberLeftFreeBody(int count, Object name, Object date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$name hat noch $count Buchungen vor sich, die letzte am $date. Sie werden storniert und die Plätze sind wieder frei.',
+      one:
+          '$name hat noch $count Buchung vor sich, am $date. Sie wird storniert und der Platz ist wieder frei.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberLeftFreeTitle => 'Die kommenden Buchungen freigeben?';
+
+  @override
+  String memberLeftFreed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen wurden freigegeben.',
+      one: '$count Buchung wurde freigegeben.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memberLeftFreedPartly(int freed, int kept) {
+    return 'Freigegebene Buchungen: $freed. Nicht freigegeben: $kept. Die übrigen lassen sich im Kalender öffnen.';
+  }
 
   @override
   String get memberMakeAdmin => 'Rolle Administrator:in geben';

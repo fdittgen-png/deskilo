@@ -8,6 +8,7 @@ import '../../money/domain/usage_record.dart';
 import '../domain/event_decision.dart';
 import '../domain/event_payload_from_json.dart';
 import '../domain/later_bill_from_json.dart';
+import '../domain/member_left_from_json.dart';
 import '../domain/party_roles_from_json.dart';
 import '../domain/payment_terms_change_from_json.dart';
 import '../domain/session_notice_from_json.dart';
@@ -304,7 +305,7 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.billingPartyLinkRequested ||
       event.type == EventType.supplierPartyLink ||
       event.type == EventType.soleDecision ||
-      event.type == EventType.memberRolesLeft ||
+      event.type == EventType.memberRolesLeft || event.type == EventType.memberLeft ||
       event.type == EventType.memberAbsence ||
       event.type == EventType.partyLinkRequested) {
     return false;
@@ -335,6 +336,7 @@ String _otherLine(
   EventType.supplierPartyLink => _supplierPartyLine(l10n, event, actor),
   EventType.memberJoin => memberJoinLine(l10n, event, actor, names),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
+  EventType.memberLeft => l10n.eventMemberLeft(bookingsAheadOnLeaving(event.payload), actor),
   EventType.soleDecision => soleDecisionLine(l10n, event, actor, currency),
   EventType.partyLinkRequested => linkAnswerLine(l10n, event) ?? _untilEnded(event, l10n.eventPartyLinkRequested, l10n.eventBillingPartyLinkEnded),
   EventType.sessionBooked => l10n.eventSessionBooked,

@@ -1,0 +1,9 @@
+{
+  "eventTypeMemberLeft": "Un membro è uscito",
+  "eventMemberLeft": "{count, plural, =0{{name} non è più membro.} one{{name} non è più membro. Restava {count} prenotazione futura.} other{{name} non è più membro. Restavano {count} prenotazioni future.}}",
+  "memberLeftFree": "{count, plural, one{Libera {count} prenotazione} other{Libera {count} prenotazioni}}",
+  "memberLeftFreeTitle": "Liberare le prossime prenotazioni?",
+  "memberLeftFreeBody": "{count, plural, one{{name} ha ancora {count} prenotazione futura, il {date}. Viene annullata e il posto torna libero.} other{{name} ha ancora {count} prenotazioni future, l’ultima il {date}. Vengono annullate e i posti tornano liberi.}}",
+  "memberLeftFreed": "{count, plural, one{{count} prenotazione è stata liberata.} other{{count} prenotazioni sono state liberate.}}",
+  "memberLeftFreedPartly": "Prenotazioni liberate: {freed}. Non liberate: {kept}. Quelle rimaste si possono aprire nel calendario."
+}

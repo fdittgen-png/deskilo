@@ -21831,6 +21831,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventMemberLeft(int count, Object name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name left. $count bookings were still ahead.',
+      one: '$name left. $count booking was still ahead.',
+      zero: '$name left.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String eventMemberRolesLeft(Object actor, Object roles) {
     return '$actor left: $roles. These stay without them.';
   }
@@ -22312,6 +22324,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeMemberJoin => 'New member';
+
+  @override
+  String get eventTypeMemberLeft => 'Member left';
 
   @override
   String get eventTypeMemberRolesLeft => 'Roles left without their person';
@@ -41369,6 +41384,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberKioskLabel => 'Kiosk';
+
+  @override
+  String memberLeftFree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Free $count bookings',
+      one: 'Free $count booking',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memberLeftFreeBody(int count, Object name, Object date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$name still has $count bookings ahead, the last one on $date. They are cancelled and their places are free again.',
+      one:
+          '$name still has $count booking ahead, on $date. It is cancelled and its place is free again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberLeftFreeTitle => 'Free the coming bookings?';
+
+  @override
+  String memberLeftFreed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings were freed.',
+      one: '$count booking was freed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String memberLeftFreedPartly(int freed, int kept) {
+    return 'Freed bookings: $freed. Not freed: $kept. Those that are left can be opened in the calendar.';
+  }
 
   @override
   String get memberMakeAdmin => 'Give the Administrator role';

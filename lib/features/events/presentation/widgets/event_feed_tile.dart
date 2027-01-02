@@ -16,9 +16,11 @@ import '../../domain/validation_policy.dart';
 import '../../domain/workspace_event.dart';
 import '../event_destination.dart';
 import '../event_lines.dart';
+import '../event_person_name.dart';
 import '../event_when.dart';
 import 'event_feed_facts.dart';
 import 'events_filter_bar.dart';
+import 'free_bookings_button.dart';
 import 'validation_trail.dart';
 import 'waiting_request.dart';
 
@@ -75,6 +77,11 @@ class EventFeedTile extends ConsumerWidget {
           ),
           if (progress != null) Text(progress),
           if (event.isPending) WaitingRequest(event: event, line: line),
+          if (event.type == EventType.memberLeft)
+            FreeBookingsButton(
+              memberId: event.subjectMemberId,
+              name: eventPersonName(l10n, facts.names, event.subjectMemberId),
+            ),
         ],
       ),
       // #196 -- semantic outcome trailing: pending waits, applied/confirmed succeeded (green), rejected failed (red).
@@ -114,6 +121,7 @@ IconData _eventIcon(WorkspaceEvent event) {
     EventType.invoiceVoid: Icons.cancel_presentation_outlined,
     EventType.refund: Icons.undo_outlined,
     EventType.memberStatusChange: Icons.person_off_outlined,
+    EventType.memberLeft: Icons.person_off_outlined,
     EventType.subscriptionChange: Icons.percent_outlined,
     EventType.matrixChange: Icons.admin_panel_settings_outlined,
     EventType.badgeSecurityAlert: Icons.security_outlined,

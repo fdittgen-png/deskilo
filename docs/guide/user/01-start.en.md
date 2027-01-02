@@ -366,7 +366,7 @@ You belong to several businesses and want your own order. Hearts, groups, stars 
 - Until you move a place yourself, the list shows the places you used last first. Your first move keeps the order you see and turns it into **My order**.
 - In **My order**, hold a place for a second to drag it, or use **Move up** and **Move down** in its menu.
 - Tap a group's name to fold it. Groups you made can be renamed or deleted from their menu; **Favorites** and **Other** are always there.
-- **Leave this place** stands at the end of its menu. You stop being a member; bookings, invoices and messages stay with the business. Owners hand the business over first.
+- **Leave this place** stands at the end of its menu. You stop being a member; bookings, invoices and messages stay with the business. Whoever manages the members reads that you left and how many bookings are still ahead; the bookings stay until somebody there frees them. Owners hand the business over first.
 
 **See also:** [Profiles: one account, several spaces](help:user.profile.profiles) · [Erase my data](help:user.privacy.erase)
 

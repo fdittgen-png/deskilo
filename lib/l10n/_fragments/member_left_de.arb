@@ -1,0 +1,9 @@
+{
+  "eventTypeMemberLeft": "Mitglied ausgetreten",
+  "eventMemberLeft": "{count, plural, =0{{name} ist ausgetreten.} one{{name} ist ausgetreten. {count} Buchung stand noch bevor.} other{{name} ist ausgetreten. {count} Buchungen standen noch bevor.}}",
+  "memberLeftFree": "{count, plural, one{{count} Buchung freigeben} other{{count} Buchungen freigeben}}",
+  "memberLeftFreeTitle": "Die kommenden Buchungen freigeben?",
+  "memberLeftFreeBody": "{count, plural, one{{name} hat noch {count} Buchung vor sich, am {date}. Sie wird storniert und der Platz ist wieder frei.} other{{name} hat noch {count} Buchungen vor sich, die letzte am {date}. Sie werden storniert und die Plätze sind wieder frei.}}",
+  "memberLeftFreed": "{count, plural, one{{count} Buchung wurde freigegeben.} other{{count} Buchungen wurden freigegeben.}}",
+  "memberLeftFreedPartly": "Freigegebene Buchungen: {freed}. Nicht freigegeben: {kept}. Die übrigen lassen sich im Kalender öffnen."
+}
