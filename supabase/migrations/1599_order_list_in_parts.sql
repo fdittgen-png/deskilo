@@ -529,4 +529,8 @@ grant execute on function public.customer_quotes_page_v1(uuid, jsonb, integer, j
 comment on function public.customer_quotes_page_v1(uuid, jsonb, integer, jsonb) is
   'One page of the quotes of a business, for its list: what a row shows, how many quotes each chip holds, how many the query finds and what they come to by currency. Filters, sorting, counts and totals are worked out over every quote. p_after is the next of the page before.';
 
+-- A visitor of a shown business reads the two lists as the app does. Both functions only read.
+insert into public.look_readings (kind, name) values
+('function', 'customer_orders_page_v1'), ('function', 'customer_quotes_page_v1');
+
 select public.set_deskilo_schema_version(1599);

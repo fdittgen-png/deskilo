@@ -279,6 +279,29 @@ select is(pg_temp.look_as(2, 'select count(*)::text from public.invitations'), '
 select is(pg_temp.look_read('Mill', 'owner', 'members', 'select count(*)::text from public.invitations'), '0', 'the visitor with the eyes of the owner does not, by whatever way the table is reached');
 select is(pg_temp.look_read('Mill', 'owner', 'members', $q$select count(*)::text from jsonb_array_elements(public.my_settings(null)) s where s ->> 'key' like 'instance.%'$q$), '0', 'nor the settings of the server');
 
+-- ── the lists of the orders and the quotes, a page at a time (1599) ─────────────────────────────────────────────────
+do $$ begin
+  perform pg_temp.look_write(format($q$update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"moneyTab": true, "invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "customerQuotes": true, "salesOrders": true}' where id = %L$q$, pg_temp.look_shop('Mill')));
+  perform pg_temp.look_write(format($q$with who as (select workspace_id, id from public.members where workspace_id = %L and user_id = %L),
+      o as (insert into public.customer_orders (workspace_id, subject_member_id) select workspace_id, id from who returning id, workspace_id),
+      q as (insert into public.customer_quotes (workspace_id, subject_member_id) select workspace_id, id from who returning id, workspace_id),
+      r as (insert into public.customer_order_revisions (order_id, workspace_id, revision, ordered_on) select id, workspace_id, 1, '2027-01-01' from o)
+    insert into public.customer_quote_revisions (quote_id, workspace_id, revision, issued_on, valid_until) select id, workspace_id, 1, '2027-01-01', '2027-01-31' from q$q$,
+    pg_temp.look_shop('Mill'), pg_temp.look_u(3)));
+end $$;
+-- what a visitor reads of a list: how many it finds, how many rows the page holds, and whether the call can only read
+create function pg_temp.look_page(p_list text, p_sight text) returns text language sql as $f$
+  select pg_temp.look_call_of(pg_temp.look_head('Mill', p_sight), 'POST', format('/rpc/customer_%s_page_v1', p_list),
+    format($q$select concat_ws(' ', a ->> 'matched', jsonb_array_length(a -> %2$L), 'read only ' || current_setting('transaction_read_only')) from public.customer_%2$s_page_v1(%1$L, '{}', 50, null) a$q$,
+           pg_temp.look_shop('Mill'), p_list))
+$f$;
+select is(pg_temp.look_page('orders', 'owner'), '1 1 read only on', 'a visitor reads a page of the orders with the eyes of the owner, in a call that can write nothing');
+select is(pg_temp.look_page('quotes', 'owner'), '1 1 read only on', 'and a page of the quotes');
+select is(pg_temp.look_call_of(pg_temp.look_head('Mill', 'owner'), 'POST', '/rpc/customer_orders_v1', format('select string_agg(o ->> ''order_id'', '','') from jsonb_array_elements(public.customer_orders_v1(%L)) o', pg_temp.look_shop('Mill'))),
+  pg_temp.look_call_of(pg_temp.look_head('Mill', 'owner'), 'POST', '/rpc/customer_orders_page_v1', format('select string_agg(o ->> ''order_id'', '','') from jsonb_array_elements(public.customer_orders_page_v1(%L, ''{}'', 50, null) -> ''orders'') o', pg_temp.look_shop('Mill'))),
+  'the page holds the order the whole list holds');
+select is(pg_temp.look_page('orders', 'member') || ', ' || pg_temp.look_page('quotes', 'member'), 'ERR DKN01, ERR DKN01', 'with the eyes of a member neither, as the member');
+
 -- ── nothing of a business that is not shown ─────────────────────────────────────────────────────────────────────────
 do $$ begin
   insert into public.account_field_audience (user_id, field, audience) select pg_temp.look_u(4), f, 'signed_in' from unnest(array['identity', 'about', 'contact_channels']) f;
