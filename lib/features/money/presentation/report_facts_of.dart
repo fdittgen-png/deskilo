@@ -184,7 +184,7 @@ ReminderFacts reminderFactsOf(WidgetRef ref, Invoice invoice) => ReminderFacts(
       balance: invoiceBalanceFor(ref, invoice),
       dueAt: invoiceDueAt(ref, invoice),
       // the next reminder would leave after these days: until then the customer has time
-      deadline: switch (ref.read(dunningRulesProvider).value) {
+      deadline: switch (ref.read(dunningRulesProvider).settled) {
         final rules? => addCalendarDays(paperNowOf(ref), rules.betweenDays),
         null => null,
       },
@@ -204,7 +204,7 @@ InvoiceBalance invoiceBalanceFor(WidgetRef ref, Invoice invoice) =>
 /// not among them.
 Invoice? creditedInvoiceOf(WidgetRef ref, Invoice invoice) => invoice.creditOfInvoiceId == null
     ? null
-    : ref.read(invoicesProvider).value?.where((i) => i.id == invoice.creditOfInvoiceId).firstOrNull;
+    : ref.read(invoicesProvider).settled?.where((i) => i.id == invoice.creditOfInvoiceId).firstOrNull;
 
 /// What the original of [invoice] says was paid: the payment made with the sale, or null.
 InvoiceBalance? balanceOfSaleFor(WidgetRef ref, Invoice invoice) =>

@@ -16,6 +16,7 @@ import 'package:intl/intl.dart';
 import '../../../core/i18n/money_format.dart';
 import 'customer_quote.dart';
 import 'customer_quote_lines.dart';
+import 'invoice_line_text.dart' show netOfOneUnit;
 import 'no_vat_notes.dart';
 import 'previewed_document.dart';
 import 'report_data_marks.dart';
@@ -149,8 +150,8 @@ Map<String, Object?> documentRow(
 /// What one unit of [line] costs before tax where its price was entered with the tax in it: its net amount over its
 /// quantity, to four places at most, which is as far as a reader multiplies it back by hand.
 String _unitNet(StandaloneLine line, QuoteLineAmounts amounts, QuoteFormats format) {
-  final count = line.quantityValue ?? 1;
-  return format.price((amounts.netCents / (count == 0 ? 1 : count) / format.minorPerMajor).toStringAsFixed(4));
+  final net = netOfOneUnit(amounts.netCents, line.quantityValue ?? 1, minorPerMajor: format.minorPerMajor);
+  return format.price('$net');
 }
 
 /// #5281 -- a composer unit in the document's language and number ("2,5 heures"), a unit the business named itself as named.

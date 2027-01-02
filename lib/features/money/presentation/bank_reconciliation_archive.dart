@@ -7,7 +7,6 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/policy_read.dart';
 import '../../auth/providers/auth_providers.dart';
-import '../../workspace/providers/workspace_providers.dart' show memberNamesAsSentProvider;
 import '../domain/archive_bundle.dart' show textBytes;
 import '../domain/bank/bank_records.dart' show bankStatementReaders;
 import '../domain/seller_address.dart';
@@ -70,11 +69,10 @@ class BankReconciliationArchive {
       throw StateError('report context no longer available');
     }
     if (!sameScope()) throw StateError('workspace or account changed');
-    final names = await ref.read(memberNamesAsSentProvider);
+    final words = await readBankReconciliationWords(ref, l10n);
     if (!context.mounted) {
       throw StateError('report context no longer available');
     }
-    final words = bankReconciliationWordsOf(l10n, names: names);
     final files = <String, List<int>>{
       'bank-reconciliation/coverage.txt': textBytes(coverageNotice),
     };

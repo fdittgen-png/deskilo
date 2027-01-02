@@ -220,12 +220,9 @@ String lineUnitNetText(InvoiceLine line, MoneyFormat currency, {required int net
   final entered = facts == null || facts.unitPrice.gross ? null : lineUnitPriceText(line, currency);
   if (entered != null) return entered;
   final count = (facts == null ? line.quantity : num.tryParse(facts.quantity.text)) ?? 1;
-  return unitNetText(currency, netCents: netCents, count: count);
+  return currency.formatUnitPrice(netOfOneUnit(netCents, count, minorPerMajor: Currencies.minorPerMajor(currency.code)));
 }
 
-/// [netCents] shared over [count] units, as a unit price of [currency].
-String unitNetText(MoneyFormat currency, {required int netCents, required num count}) {
-  if (count == 0 || count == 1) return currency.formatMinor(netCents);
-  final major = netCents / count / Currencies.minorPerMajor(currency.code);
-  return currency.formatUnitPrice(num.parse(major.toStringAsFixed(4)));
-}
+/// [netCents] shared over [count] units, in the major unit of its currency and to four places at most.
+num netOfOneUnit(int netCents, num count, {required int minorPerMajor}) =>
+    (netCents / (count == 0 ? 1 : count) / minorPerMajor * 10000).round() / 10000;

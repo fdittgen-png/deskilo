@@ -58,13 +58,14 @@ ReportBands _quoteBands(AppLocalizations l10n) {
         '{% if buyer_reference != "" %}\n> ${l10n.invoicePdfBuyerReference} {{ buyer_reference }}{% endif %}'
         "{% if delivery_term != nil and delivery_term != \"\" %}\n> ${l10n.handoverTermLine('{{ delivery_term }}')}{% endif %}",
     continuation: '{{ workspace }} — $title {{ number }}\n---',
-    body:
+    // the lines with their taxes, then the total: two blocks of rows
+    body: [
         // #4996 -- each line under its number
         // every amount of a line before tax, as its column says; the tax stands under them
         '= ${l10n.invoicePdfDescription} | ${l10n.reportColQty} | ${reportNetColumn(l10n.reportColUnitNet, l10n.reportColUnitPrice)} | ${reportNetColumn(l10n.reportColLineNet, l10n.reportColTotal)}\n'
         '{% for line in lines %}{% if line.no != "" %}{{ line.no }} {% endif %}{{ line.label }} | {{ line.qty }} | '
         '{{ line.unit_net }} | {{ line.amount }}\n{% endfor %}'
-        '---\n${reportTaxLines(l10n)}'
+        '---\n${reportTaxLines(l10n)}',
         '= ${reportGrossTotal(l10n)} | {{ total }}\n'
         '{% if note != "" %}\n{{ note }}\n{% endif %}'
         // #4715 -- the payment clauses of the terms the quote names, else the customer's
@@ -72,6 +73,7 @@ ReportBands _quoteBands(AppLocalizations l10n) {
         '{% if escompte != "" %}> {{ escompte }}\n{% endif %}'
         '{% if late_penalty != "" %}> {{ late_penalty }}\n{% endif %}'
         '{% if recovery_indemnity != "" %}> {{ recovery_indemnity }}\n{% endif %}',
+    ].join(),
     footer: _signedFooter,
   );
 }

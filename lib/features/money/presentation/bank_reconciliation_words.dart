@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/i18n/app_format.dart';
@@ -7,11 +8,18 @@ import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement_check.dart';
 import '../domain/bank/reconciliation_report.dart';
 import '../domain/invoice_report.dart';
+import '../providers/money_workspace_seam.dart' show memberNamesAsSentProvider;
 import 'bank_labels.dart';
 import 'bank_statement_check_words.dart';
 
+/// The words of the report with the true names of the customers, read before a paper is made from them: the page shows a
+/// name as soon as it is there, a paper is made once.
+Future<BankReconciliationWords> readBankReconciliationWords(WidgetRef ref, AppLocalizations l10n) async =>
+    bankReconciliationWordsOf(l10n, names: await ref.read(memberNamesAsSentProvider));
+
 /// The words of the report in the reader's language. [names] are the customers' names by member, for a payment whose
 /// movement names nobody: whoever makes the paper reads them first.
+@visibleForTesting
 BankReconciliationWords bankReconciliationWordsOf(AppLocalizations l10n, {required Map<String, String> names}) =>
     BankReconciliationWords(
       account: l10n.bankReconAccount,

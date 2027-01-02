@@ -38,8 +38,7 @@ ${reportSellerNumbers(l10n)}''';
 {% if client_member_number != "" %}> ${l10n.memberNumberLabel}: {{ client_member_number }}{% endif %}
 {% if client_vat_id != "" %}> ${l10n.legalIdentityVatId}: {{ client_vat_id }}{% endif %}
 :::
----
-''';
+---''';
   // The line table with its column headers, every amount before tax as the headers say, then the right-aligned
   // totals block (empty first column pushes it right, like the model).
   final lineTable =
@@ -65,7 +64,8 @@ ${l10n.invoicePdfPayments} | {{ taken_off }}
         header: letterhead,
         body:
             '''
-$identification{% for line in lines %}$_sourceRow{{ line.label }}{% if line.vat_rate != "" %} · ${l10n.vatPdfVat} {{ line.vat_rate }}{% endif %} | {{ line.net }}
+$identification
+{% for line in lines %}$_sourceRow{{ line.label }}{% if line.vat_rate != "" %} · ${l10n.vatPdfVat} {{ line.vat_rate }}{% endif %} | {{ line.net }}
 {% endfor %}---
 $totalsBlock
 $mentions''',
@@ -76,7 +76,8 @@ $mentions''',
         header: letterhead,
         body:
             '''
-$identification= ${l10n.invoicePdfDescription} | ${reportNetColumn(l10n.reportColUnitNet, l10n.reportColUnitPrice)} | ${l10n.reportColQty} | ${l10n.vatPdfNet} | ${l10n.vatPdfVat} | ${l10n.reportColTotal}
+$identification
+= ${l10n.invoicePdfDescription} | ${reportNetColumn(l10n.reportColUnitNet, l10n.reportColUnitPrice)} | ${l10n.reportColQty} | ${l10n.vatPdfNet} | ${l10n.vatPdfVat} | ${l10n.reportColTotal}
 {% for line in lines %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %} | {{ line.unit_net }} | {{ line.qty }} | {{ line.net }} | {{ line.vat_rate }} | {{ line.amount }}
 {% endfor %}---
 $totalsBlock
@@ -121,7 +122,8 @@ ${l10n.reportRegards},
         header: letterhead,
         body:
             '''
-$identification$lineTable---
+$identification
+$lineTable---
 $totalsBlock
 $mentions''',
         footer: reportLegalFooter(l10n),

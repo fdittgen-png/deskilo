@@ -2792,7 +2792,7 @@
   },
   "invoicePdfCorrectsOf": "Credit note on invoice {number} of {day}",
   "@invoicePdfCorrectsOf": {
-    "description": "Printed credit note: the number and the day of the invoice it corrects",
+    "description": "Printed credit note: the invoice it corrects. number is that invoice's own reference, day its day as written out",
     "placeholders": {
       "number": {
         "type": "String"
@@ -2804,7 +2804,7 @@
   },
   "invoicePdfCorrects": "Credit note on invoice {number}",
   "@invoicePdfCorrects": {
-    "description": "Printed credit note: the number of the invoice it corrects, when its day is not known",
+    "description": "Printed credit note: the invoice it corrects, when its day is not known. number is that invoice's own reference",
     "placeholders": {
       "number": {
         "type": "String"

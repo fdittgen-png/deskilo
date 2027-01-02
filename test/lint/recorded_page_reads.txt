@@ -23,6 +23,8 @@
 1 lib/features/members/presentation/widgets/member_contact_card.dart
 1 lib/features/money/presentation/accounting_export_run.dart
 1 lib/features/money/presentation/accounting_export_saft.dart
+# the report of a bank statement is a document: it names the true customers
+1 lib/features/money/presentation/bank_reconciliation_words.dart
 1 lib/features/money/presentation/document_policies.dart
 1 lib/features/money/presentation/invoice_documents.dart
 2 lib/features/money/presentation/invoice_proforma.dart

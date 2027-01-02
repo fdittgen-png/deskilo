@@ -50246,13 +50246,13 @@ abstract class AppLocalizations {
   /// **'Copy'**
   String get invoicePdfCopy;
 
-  /// Printed credit note: the number of the invoice it corrects, when its day is not known
+  /// Printed credit note: the invoice it corrects, when its day is not known. number is that invoice's own reference
   ///
   /// In en, this message translates to:
   /// **'Credit note on invoice {number}'**
   String invoicePdfCorrects(String number);
 
-  /// Printed credit note: the number and the day of the invoice it corrects
+  /// Printed credit note: the invoice it corrects. number is that invoice's own reference, day its day as written out
   ///
   /// In en, this message translates to:
   /// **'Credit note on invoice {number} of {day}'**

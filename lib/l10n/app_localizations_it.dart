@@ -33789,7 +33789,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicePdfBilledTo => 'Intestata a';
 
   @override
-  String get invoicePdfBuyerReference => 'Vostro riferimento';
+  String get invoicePdfBuyerReference => 'Il Suo riferimento';
 
   @override
   String get invoicePdfCharges => 'Addebiti';
@@ -33879,7 +33879,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get invoicePdfPurchaseOrder => 'Vostro ordine';
+  String get invoicePdfPurchaseOrder => 'Il Suo ordine';
 
   @override
   String get invoicePdfReplaces => 'Sostituisce';

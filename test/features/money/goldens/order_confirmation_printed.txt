@@ -104,7 +104,7 @@ Atelier Lumi
 
 Conferma d'ordine ORD-2026-0007
 Ordinato il 16 nov 2026 · Desiderato entro il 19 nov 2026
-Vostro ordine PO-9
+Il Suo ordine PO-9
 Dal preventivo QUO-0004
 A · 1 x × 10.000,00 € | 100,00 €
 B · 1 x × 5.000,00 € | 50,00 €
@@ -117,4 +117,4 @@ Totale | 175,00 €
 Thank you
 Atelier du Marché · Camille
 == it letter
-Atelier Lumi 3 rue des Arts Atelier du Marché 4 avenue de Castelnau Atelier du Marché · ORD-2026-0007 4 avenue de Castelnau Conferma d'ordine ORD-2026-0007 Ordinato il 16 nov 2026 · Desiderato entro il 19 nov 2026 Vostro ordine PO-9 Preventivo QUO-0004 Descrizione Qtà Prezzo unit. Totale A 1 x 10.000,00 € 100,00 € B 1 x 5.000,00 € 50,00 € Imponibile 150,00 € IVA 20% 20,00 € IVA 10% 5,00 € Totale 175,00 € Thank you Cordiali saluti Camille
+Atelier Lumi 3 rue des Arts Atelier du Marché 4 avenue de Castelnau Atelier du Marché · ORD-2026-0007 4 avenue de Castelnau Conferma d'ordine ORD-2026-0007 Ordinato il 16 nov 2026 · Desiderato entro il 19 nov 2026 Il Suo ordine PO-9 Preventivo QUO-0004 Descrizione Qtà Prezzo unit. Totale A 1 x 10.000,00 € 100,00 € B 1 x 5.000,00 € 50,00 € Imponibile 150,00 € IVA 20% 20,00 € IVA 10% 5,00 € Totale 175,00 € Thank you Cordiali saluti Camille

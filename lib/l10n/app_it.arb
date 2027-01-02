@@ -16831,7 +16831,7 @@
   "invoicePdfAnnex": "Allegato — dettagli",
   "invoicePdfAttendance": "Presenze",
   "invoicePdfBilledTo": "Intestata a",
-  "invoicePdfBuyerReference": "Vostro riferimento",
+  "invoicePdfBuyerReference": "Il Suo riferimento",
   "@invoicePdfBuyerReference": {
     "description": "#922 chorus pro: invoicePdfBuyerReference"
   },
@@ -16867,7 +16867,7 @@
   "invoicePdfPayments": "Pagamenti",
   "invoicePdfProforma": "Proforma",
   "invoicePdfProformaNamed": "Proforma {name}",
-  "invoicePdfPurchaseOrder": "Vostro ordine",
+  "invoicePdfPurchaseOrder": "Il Suo ordine",
   "@invoicePdfPurchaseOrder": {
     "description": "#922 chorus pro: invoicePdfPurchaseOrder"
   },
