@@ -4,6 +4,8 @@
 // and only for someone who configures it. With no batch it explains and
 // fills; with one it shows the counts and clears; a clear that did not
 // happen says "not cleared" and offers a retry that clears, never "done".
+import 'package:deskilo/app/realtime_invalidations.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/sample_data.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -66,6 +68,7 @@ Future<void> _pump(
   _FakeSampleData repository, {
   String environment = 'dev',
   bool configures = true,
+  void Function()? onLedgerRead,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -76,6 +79,11 @@ Future<void> _pump(
         ),
         myPermissionsProvider.overrideWithValue({
           if (configures) WorkspacePermission.manageConfiguration,
+        }),
+        ...realtimeWiringFromApp,
+        myLedgerProvider.overrideWith((ref) async {
+          onLedgerRead?.call();
+          return const [];
         }),
       ],
       child: const MaterialApp(
@@ -125,12 +133,39 @@ void main() {
     expect(find.byKey(const ValueKey('sample-data-clear')), findsOneWidget);
   });
 
+  testWidgets('erasing asks with the numbers, keeps all on Cancel, and says afterwards what was erased', (tester) async {
+    final repository = _FakeSampleData(open: _batch);
+    await _pump(tester, repository);
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    await tester.pumpAndSettle();
+    expect(repository.calls, isEmpty);
+    expect(find.byType(SampleDataClearQuestion), findsOneWidget);
+    expect(
+      find.text('This erases from this space: 6 members, 40 bookings, 3 payments. '
+          'Your own members, bookings and payments stay.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear-cancel')));
+    await tester.pumpAndSettle();
+    expect(repository.calls, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear-confirm')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(repository.calls, ['clear']);
+    expect(find.text('The sample data is erased: 6 members, 40 bookings, 3 payments.'), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+  });
+
   testWidgets('with a batch, it clears and offers the fill again', (
     tester,
   ) async {
     final repository = _FakeSampleData(open: _batch);
     await _pump(tester, repository);
     await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear-confirm')));
     for (var i = 0; i < 4; i++) {
       await tester.pump();
     }
@@ -139,12 +174,28 @@ void main() {
     expect(find.byKey(const ValueKey('sample-data-not-cleared')), findsNothing);
   });
 
+  testWidgets('a clear has the open pages and the badges of the menu read again', (tester) async {
+    var reads = 0;
+    await _pump(tester, _FakeSampleData(open: _batch), onLedgerRead: () => reads++);
+    // the menu counts from the entries while this page is open
+    ProviderScope.containerOf(tester.element(find.byType(SampleDataCard))).listen(myLedgerProvider, (_, _) {});
+    await tester.pump();
+    expect(reads, 1);
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump();
+    }
+    expect(reads, 2);
+  });
+
   testWidgets('a failed clear says not cleared, and the retry clears', (
     tester,
   ) async {
     final repository = _FakeSampleData(open: _batch, failClears: 1);
     await _pump(tester, repository);
     await tester.tap(find.byKey(const ValueKey('sample-data-clear')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('sample-data-clear-confirm')));
     for (var i = 0; i < 4; i++) {
       await tester.pump();
     }
@@ -157,10 +208,12 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('sample-data-counts')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 300)); // the question has gone
     await tester.tap(find.text('Try again'));
     for (var i = 0; i < 4; i++) {
       await tester.pump();
     }
+    expect(find.byType(SampleDataClearQuestion), findsNothing, reason: 'the yes was given already');
     expect(repository.calls, ['clear', 'clear']);
     expect(find.byKey(const ValueKey('sample-data-not-cleared')), findsNothing);
     expect(find.byKey(const ValueKey('sample-data-fill')), findsOneWidget);

@@ -157,6 +157,7 @@ class _SellerFactsFields extends ConsumerWidget {
         if (asked.shown.contains(SellerFact.address)) ...[
           const FormGap.large(),
           LegalAddressFields(
+            country: form.seller.country,
             street: form.of(SellerFactField.street),
             postalCode: form.of(SellerFactField.postalCode),
             city: form.of(SellerFactField.city),

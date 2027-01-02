@@ -11855,7 +11855,7 @@ The guide also says whether that first booking or invoice is really possible. A 
 
 When everything that is needed is done, **Check and go live** has the button **Go live**. A test business without a real side becomes the real one itself: DesKilo asks **Declare this workspace real?** and, after your yes, the page says **This business is live.** Only the owner or a co-owner can do this.
 
-- Sample data has to go first. While there is some, the page says so and has **Clear sample data** in the place of the button.
+- Sample data has to go first. While there is some, the page says so and has **Clear sample data** in the place of the button. It asks first, with the number of members, bookings and payments that go; your own stay.
 - A business that ever had a chosen date stays a test business. Begin for real in a new one.
 - In a pair, the test side stays a test. **Go live** takes you to the real side, where you choose under [Deployment](app:/deployment) what to copy. If **Deployments** is off there, tap **Switch it on** first.
 

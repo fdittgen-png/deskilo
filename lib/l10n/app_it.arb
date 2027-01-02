@@ -1134,6 +1134,10 @@
   "@attentionConfirmPayments": {
     "description": "What needs you: the line for payments customers declared, to confirm"
   },
+  "attentionCustomerKindsUnread": "Non è stato possibile leggere i clienti senza tipo indicato",
+  "@attentionCustomerKindsUnread": {
+    "description": "A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread"
+  },
   "attentionDecide": "Da decidere: {subject}",
   "@attentionDecide": {
     "description": "#2326: attentionDecide"
@@ -1233,6 +1237,15 @@
   "attentionReviewSettlements": "{count, plural, one{Esaminare 1 rendiconto di regolamento trattenuto} other{Esaminare {count} rendiconti di regolamento trattenuti}}",
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review"
+  },
+  "attentionSayCustomerKinds": "{count, plural, one{Indicare se 1 cliente è fatturato come azienda o come privato} other{Indicare se {count} clienti sono fatturati come azienda o come privato}}",
+  "@attentionSayCustomerKinds": {
+    "description": "The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "attentionSessionsWithoutTeacher": "{count, plural, one{1 sessione è senza insegnante dopo un’assenza} other{{count} sessioni sono senza insegnante dopo un’assenza}}",
   "attentionSetUp": "Da configurare: {area}",
@@ -1391,9 +1404,13 @@
   "availabilityGranularity60": "Slot di 1 ora",
   "availabilityGranularityDescription": "Mezze giornate: le prenotazioni coprono la mattina, il pomeriggio o l'intera giornata lavorativa — le finestre seguono l'orario di lavoro configurato.",
   "availabilityGranularityFlexible": "Fascia oraria libera",
+  "availabilityGranularityFlexibleHint": "Fascia oraria libera: ogni prenotazione ha l'inizio e la fine scelti dalla persona.",
   "availabilityGranularityFullDay": "Solo giornate intere",
+  "availabilityGranularityFullDayHint": "Giornate intere: ogni prenotazione copre l'intera giornata lavorativa.",
+  "availabilityGranularityGridHint": "Griglia oraria: le prenotazioni iniziano e finiscono {minutes, plural, one{a passi di 1 minuto} other{a passi di {minutes} minuti}}.",
   "availabilityGranularityHalfDay": "Mezze giornate (mattina e pomeriggio)",
   "availabilityGranularityHours": "Orari reali (da–a esatto, mezze/giornate come scorciatoie)",
+  "availabilityGranularityHoursHint": "Ore: una prenotazione ha un inizio e una fine precisi; le mezze giornate e la giornata intera restano disponibili.",
   "availabilityGranularityTitle": "Granularità delle prenotazioni",
   "availabilityHalfBoundary": "Limite di mezza giornata",
   "availabilityHalfDayHours": "Ore fatturate come mezza giornata",
@@ -19656,6 +19673,15 @@
   "linkedDetailsUnread": "Non è stato possibile leggere i suoi dati.",
   "linkedDetailsUse": "Usa quelli dell’azienda",
   "linkedDetailsVat": "Applica l’IVA",
+  "linkedDetailsWaiting": "{name} ha confermato il collegamento, ma il suo indirizzo non è ancora nella scheda: il documento porterebbe solo il nome. Riprendi prima i suoi dati.",
+  "@linkedDetailsWaiting": {
+    "description": "On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "linkedDetailsYours": "I Suoi",
   "linkedInvoiceCreditBillMissing": "Corregge la fattura {number} e nessuna fattura approvata di questo venditore ha quel numero. Scelga la fattura.",
   "linkedInvoiceCreditNoBill": "Non cita alcuna fattura. Scelga la fattura che corregge.",
@@ -23274,6 +23300,31 @@
   "partyLinkIntroTeacher": "Un insegnante con una propria attività su DesKilo: inserisca il codice di collegamento che quell'attività Le ha dato; il suo amministratore conferma. Il collegamento dice chi è l'insegnante; non legge nulla e non concede nulla.",
   "partyLinkShareHours": "Condividere le lezioni tenute e le loro ore con {business}",
   "partyLinksAskedTitle": "Insegnanti e fornitori",
+  "partyNumberDigits": "Queste cifre non vanno d’accordo. Una è probabilmente sbagliata.",
+  "@partyNumberDigits": {
+    "description": "Under a registration or VAT number whose check digit does not fit: partyNumberDigits"
+  },
+  "partyNumberOtherSiren": "Questa partita IVA è di un altro SIREN.",
+  "@partyNumberOtherSiren": {
+    "description": "Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren"
+  },
+  "partyNumberPostalCode": "Un codice postale francese ha 5 cifre.",
+  "@partyNumberPostalCode": {
+    "description": "Under a French postal code of another length: partyNumberPostalCode"
+  },
+  "partyNumberSirenLength": "Un SIREN ha 9 cifre, un SIRET ne ha 14.",
+  "@partyNumberSirenLength": {
+    "description": "Under a French registration number of another length: partyNumberSirenLength"
+  },
+  "partyNumberVatForm": "Una partita IVA che inizia con {prefix} ha un’altra forma. La controlli.",
+  "@partyNumberVatForm": {
+    "description": "Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm",
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "passesEndingClassesLeft": "{count, plural, one{{count} lezione rimasta} other{{count} lezioni rimaste}}",
   "passesEndingColLeft": "Rimane",
   "passesEndingColPass": "Carnet",
@@ -30657,6 +30708,9 @@
     "description": "#2362 sales tax: salesTaxWorksheetEmpty"
   },
   "sampleDataClear": "Cancella i dati di esempio",
+  "sampleDataClearAsk": "Da questo spazio verranno cancellati: {members, plural, one{1 membro} other{{members} membri}}, {bookings, plural, one{1 prenotazione} other{{bookings} prenotazioni}}, {payments, plural, one{1 pagamento} other{{payments} pagamenti}}. I suoi membri, le sue prenotazioni e i suoi pagamenti restano.",
+  "sampleDataClearTitle": "Cancellare i dati di esempio?",
+  "sampleDataCleared": "I dati di esempio sono stati cancellati: {members, plural, one{1 membro} other{{members} membri}}, {bookings, plural, one{1 prenotazione} other{{bookings} prenotazioni}}, {payments, plural, one{1 pagamento} other{{payments} pagamenti}}.",
   "sampleDataCounts": "Questo spazio contiene dati di esempio: {members, plural, one{1 membro} other{{members} membri}}, {bookings, plural, one{1 prenotazione} other{{bookings} prenotazioni}}, {payments, plural, one{1 pagamento} other{{payments} pagamenti}}.",
   "sampleDataExplain": "Riempia questo spazio di prova con alcuni membri di esempio, le loro prenotazioni delle ultime e delle prossime due settimane e alcuni pagamenti, creati a partire dai suoi posti e dai suoi prezzi. Non viene inviato nulla a nessuno e può cancellare tutto in seguito.",
   "sampleDataFill": "Riempi con dati di esempio",
@@ -34463,6 +34517,7 @@
   "setupPaymentsSaveFailed": "Non è stato possibile salvare le istruzioni di pagamento. Riprovi.",
   "setupPlacesCounts": "{rooms, plural, =0{nessuna sala} one{1 sala} other{{rooms} sale}} · {desks, plural, =0{nessuna scrivania} one{1 scrivania} other{{desks} scrivanie}} · {seats, plural, =0{nessuna postazione} one{1 postazione} other{{seats} postazioni}}",
   "setupPlacesEmpty": "Ancora nessun posto. Disegni sale, scrivanie e postazioni nell’editor, oppure parta da un modello.",
+  "setupPlacesEmptyEditor": "Ancora nessun posto. Disegni le sale, le scrivanie e i posti nell'editor.",
   "setupPlacesFromTemplate": "Parta da un modello",
   "setupPlacesOpenEditor": "Apra l’editor",
   "setupPlacesPlanLabel": "Pianta di {level}",
@@ -34541,6 +34596,7 @@
   "setupReasonStartSimple": "Perché conviene iniziare in modo semplice",
   "setupReasonTracksPurchases": "Perché tiene traccia di ciò che acquista",
   "setupReasonVatRegistered": "Perché addebita l’IVA",
+  "setupReturnClose": "Chiudi questa barra",
   "setupRightsApplied": "I membri hanno già questi diritti.",
   "setupRightsApplyFailed": "Non è stato possibile modificare i diritti. Riprovi.",
   "setupRightsNeedsManageRoles": "Solo chi gestisce i ruoli può cambiare ciò che i membri possono fare.",
@@ -38267,6 +38323,7 @@
   "systemDateResetAsk": "Riportare questa attività all’ora reale? Ciò che è stato creato alla data scelta resta.",
   "systemDateRowHint": "Scelga il giorno in cui si trova o torni all’ora reale",
   "systemDateRunsOn": "Prosegue da lì",
+  "systemDateRunsOnActive": "Attivo: l’ora scorre normalmente a partire dalla data scelta.",
   "systemDateRunsOnHint": "Disattivato: l’ora resta ferma finché non la cambia.",
   "systemDateSecondHour": "La seconda volta",
   "systemDateStop": "Ferma dopo questo giorno",

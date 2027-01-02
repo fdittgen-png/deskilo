@@ -1,0 +1,13 @@
+{
+  "@@locale": "en",
+  "partyNumberDigits": "These digits do not fit together. One of them is probably mistyped.",
+  "@partyNumberDigits": {"description":"Under a registration or VAT number whose check digit does not fit: partyNumberDigits"},
+  "partyNumberSirenLength": "A SIREN has 9 digits, a SIRET has 14.",
+  "@partyNumberSirenLength": {"description":"Under a French registration number of another length: partyNumberSirenLength"},
+  "partyNumberVatForm": "A VAT number that starts with {prefix} has another form. Please check it.",
+  "@partyNumberVatForm": {"description":"Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm","placeholders":{"prefix":{"type":"String"}}},
+  "partyNumberOtherSiren": "This VAT number belongs to another SIREN.",
+  "@partyNumberOtherSiren": {"description":"Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren"},
+  "partyNumberPostalCode": "A French postal code has 5 digits.",
+  "@partyNumberPostalCode": {"description":"Under a French postal code of another length: partyNumberPostalCode"}
+}

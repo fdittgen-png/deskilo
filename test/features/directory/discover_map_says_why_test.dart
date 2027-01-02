@@ -36,6 +36,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/device_answers.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
@@ -161,6 +162,8 @@ Future<void> _settleLookups(WidgetTester tester, int count) async {
 Finder _pin(String id) => find.byKey(ValueKey('directory-pin-$_source/$id'));
 
 void main() {
+  setUp(leaveTheFolderQuestionOpen);
+
   testWidgets('a background that does not load says so once, and Try again '
       'asks for every tile again', (tester) async {
     final tiles = _Tiles();

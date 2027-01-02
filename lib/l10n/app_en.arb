@@ -3511,6 +3511,10 @@
       }
     }
   },
+  "attentionCustomerKindsUnread": "The customers without a stated kind could not be read",
+  "@attentionCustomerKindsUnread": {
+    "description": "A row of What needs you: the customers whose kind nobody has said could not be read; a tap reads them again: attentionCustomerKindsUnread"
+  },
   "attentionDecide": "Decide: {subject}",
   "@attentionDecide": {
     "description": "#2326: attentionDecide",
@@ -3924,6 +3928,15 @@
   "attentionReviewSettlements": "{count, plural, one{Look at 1 settlement report kept for review} other{Look at {count} settlement reports kept for review}}",
   "@attentionReviewSettlements": {
     "description": "What needs you: the line for settlement reports a payment provider sent that were kept for review",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionSayCustomerKinds": "{count, plural, one{Say whether 1 customer is billed as a business or as a person} other{Say whether {count} customers are billed as a business or as a person}}",
+  "@attentionSayCustomerKinds": {
+    "description": "The line of What needs you for a French business; count is how many customers have no kind: attentionSayCustomerKinds",
     "placeholders": {
       "count": {
         "type": "int"
@@ -4524,9 +4537,26 @@
   "@availabilityGranularityFlexible": {
     "description": "Radio option: members book any start and end time"
   },
+  "availabilityGranularityFlexibleHint": "Free time range: each booking has the start and the end the person chooses.",
+  "@availabilityGranularityFlexibleHint": {
+    "description": "availability: what the free time range means"
+  },
   "availabilityGranularityFullDay": "Full days only",
   "@availabilityGranularityFullDay": {
     "description": "Radio option: every booking covers the whole day (0032)"
+  },
+  "availabilityGranularityFullDayHint": "Full days: each booking covers the whole working day.",
+  "@availabilityGranularityFullDayHint": {
+    "description": "availability: what whole days mean"
+  },
+  "availabilityGranularityGridHint": "Time grid: bookings start and end {minutes, plural, one{on a step of 1 minute} other{on a step of {minutes} minutes}}.",
+  "@availabilityGranularityGridHint": {
+    "description": "availability: what a grid of minutes means",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "availabilityGranularityHalfDay": "Half days (morning & afternoon)",
   "@availabilityGranularityHalfDay": {
@@ -4535,6 +4565,10 @@
   "availabilityGranularityHours": "Real hours (exact from–to, half/full days as shortcuts)",
   "@availabilityGranularityHours": {
     "description": "Shown as a text in space act form (reservations), and 2 other places."
+  },
+  "availabilityGranularityHoursHint": "Hours: a booking has an exact start and end; the half days and the full day can still be chosen.",
+  "@availabilityGranularityHoursHint": {
+    "description": "availability: what real hours mean"
   },
   "availabilityGranularityTitle": "Booking granularity",
   "@availabilityGranularityTitle": {
@@ -50734,6 +50768,15 @@
   "@linkedDetailsVat": {
     "description": "The other business charges VAT."
   },
+  "linkedDetailsWaiting": "{name} has confirmed the link, but its address is not in your record yet: the document would carry the name only. Take its details over first.",
+  "@linkedDetailsWaiting": {
+    "description": "On a document for a linked business whose record has no address; name is the business: linkedDetailsWaiting",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "linkedDetailsYours": "Yours",
   "@linkedDetailsYours": {
     "description": "Column: what this business has on the record."
@@ -62683,6 +62726,31 @@
   "partyLinksAskedTitle": "Teachers and suppliers",
   "@partyLinksAskedTitle": {
     "description": "Heading of the list of teacher and supplier links other businesses asked of this one."
+  },
+  "partyNumberDigits": "These digits do not fit together. One of them is probably mistyped.",
+  "@partyNumberDigits": {
+    "description": "Under a registration or VAT number whose check digit does not fit: partyNumberDigits"
+  },
+  "partyNumberOtherSiren": "This VAT number belongs to another SIREN.",
+  "@partyNumberOtherSiren": {
+    "description": "Under a VAT number that does not hold the SIREN entered beside it: partyNumberOtherSiren"
+  },
+  "partyNumberPostalCode": "A French postal code has 5 digits.",
+  "@partyNumberPostalCode": {
+    "description": "Under a French postal code of another length: partyNumberPostalCode"
+  },
+  "partyNumberSirenLength": "A SIREN has 9 digits, a SIRET has 14.",
+  "@partyNumberSirenLength": {
+    "description": "Under a French registration number of another length: partyNumberSirenLength"
+  },
+  "partyNumberVatForm": "A VAT number that starts with {prefix} has another form. Please check it.",
+  "@partyNumberVatForm": {
+    "description": "Under a VAT number; prefix is the country letters it starts with: partyNumberVatForm",
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
   },
   "passesEndingClassesLeft": "{count, plural, one{{count} class left} other{{count} classes left}}",
   "@passesEndingClassesLeft": {
@@ -81735,6 +81803,40 @@
   "@sampleDataClear": {
     "description": "#2872 setup guide: button that removes the sample data batch"
   },
+  "sampleDataClearAsk": "This erases from this space: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}. Your own members, bookings and payments stay.",
+  "@sampleDataClearAsk": {
+    "description": "setup guide: the question before the sample data is erased, with what it holds",
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "bookings": {
+        "type": "int"
+      },
+      "payments": {
+        "type": "int"
+      }
+    }
+  },
+  "sampleDataClearTitle": "Erase the sample data?",
+  "@sampleDataClearTitle": {
+    "description": "setup guide: title of the question before the sample data is erased"
+  },
+  "sampleDataCleared": "The sample data is erased: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}.",
+  "@sampleDataCleared": {
+    "description": "setup guide: said once the sample data is erased, with what was erased",
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "bookings": {
+        "type": "int"
+      },
+      "payments": {
+        "type": "int"
+      }
+    }
+  },
   "sampleDataCounts": "This space holds sample data: {members, plural, one{1 member} other{{members} members}}, {bookings, plural, one{1 booking} other{{bookings} bookings}}, {payments, plural, one{1 payment} other{{payments} payments}}.",
   "@sampleDataCounts": {
     "description": "#2872 setup guide: what the open sample data batch holds",
@@ -92560,6 +92662,10 @@
   "@setupPlacesEmpty": {
     "description": "#2870 setup steps: setupPlacesEmpty"
   },
+  "setupPlacesEmptyEditor": "No places yet. Draw the rooms, desks and seats in the editor.",
+  "@setupPlacesEmptyEditor": {
+    "description": "setup places: no places yet, where the templates are not offered"
+  },
   "setupPlacesFromTemplate": "Start from a template",
   "@setupPlacesFromTemplate": {
     "description": "#2870 setup steps: setupPlacesFromTemplate"
@@ -92919,6 +93025,10 @@
   "setupReasonVatRegistered": "Because you charge VAT",
   "@setupReasonVatRegistered": {
     "description": "#3485 setupReason: the label for case 'vat_registered'."
+  },
+  "setupReturnClose": "Close this bar",
+  "@setupReturnClose": {
+    "description": "setup guide: the cross that puts the bar back to the guide away"
   },
   "setupRightsApplied": "Members already hold these rights.",
   "@setupRightsApplied": {
@@ -102301,6 +102411,10 @@
   "systemDateRunsOn": "Runs on from there",
   "@systemDateRunsOn": {
     "description": "The page and the banner of the chosen date of a test business: Runs on from there"
+  },
+  "systemDateRunsOnActive": "On: the time runs on at normal speed from the date you set.",
+  "@systemDateRunsOnActive": {
+    "description": "business date: under the switch while the date runs on"
   },
   "systemDateRunsOnHint": "Off: the time stands still until you change it.",
   "@systemDateRunsOnHint": {

@@ -236,7 +236,7 @@ Der Assistent sagt auch, ob diese erste Buchung oder Rechnung wirklich möglich 
 
 Ist alles Nötige erledigt, hat **Prüfen und live gehen** die Schaltfläche **Live gehen**. Ein Testunternehmen ohne echte Seite wird selbst zum echten: DesKilo fragt **Diesen Space für echt erklären?**, und nach Ihrem Ja steht auf der Seite **Dieses Unternehmen ist live.** Das können nur Inhaber oder Mitinhaber.
 
-- Beispieldaten müssen vorher weg. Solange es welche gibt, sagt die Seite das und hat an der Stelle der Schaltfläche **Beispieldaten löschen**.
+- Beispieldaten müssen vorher weg. Solange es welche gibt, sagt die Seite das und hat an der Stelle der Schaltfläche **Beispieldaten löschen**. Vorher wird gefragt, mit der Zahl der Mitglieder, Buchungen und Zahlungen, die wegfallen; Ihre eigenen bleiben.
 - Ein Unternehmen, das einmal ein gewähltes Datum hatte, bleibt ein Testunternehmen. Beginnen Sie mit einem neuen richtig.
 - In einem Paar bleibt die Testseite ein Test. **Live gehen** bringt Sie auf die echte Seite; dort wählen Sie unter [Ausrollung](https://fdittgen-png.github.io/deskilo/#/deployment), was kopiert wird. Ist **Ausrollungen** dort ausgeschaltet, tippen Sie zuerst auf **Einschalten**.
 

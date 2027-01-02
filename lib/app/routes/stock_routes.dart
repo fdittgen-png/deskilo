@@ -7,6 +7,7 @@
 // here too, so the entry, the link and the read agree.
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/ui/unsaved_changes_guard.dart';
 import '../../features/stock/application/stock_view.dart';
@@ -79,6 +80,7 @@ List<RouteBase> stockRoutes(RouteEnv env) {
         ),
         GoRoute(
           path: 'items',
+          onExit: leaveRecord,
           redirect: env.guard(access),
           builder: (context, state) => StockItemsScreen(
             addFirst: state.uri.queryParameters['add'] == '1',
@@ -86,7 +88,7 @@ List<RouteBase> stockRoutes(RouteEnv env) {
           ),
           // #4480 — one item at its own address: beside the list on a wide window, a page of its own on a phone.
           routes: [
-            GoRoute(path: ':itemId', redirect: env.guard(access), pageBuilder: stockItemRoutePage),
+            GoRoute(path: ':itemId', onExit: leaveRecord, redirect: env.guard(access), pageBuilder: stockItemRoutePage),
           ],
         ),
         GoRoute(

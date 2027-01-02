@@ -32,5 +32,7 @@
   "setupPlacesPlanLabel": "Plan von {level}",
   "setupPlacesPreviewTitle": "Was ein Mitglied buchen kann",
   "setupPlacesPreviewNone": "Noch nichts zu buchen.",
-  "setupPlacesWholeSpace": "Als Ganzes buchbar"
+  "setupPlacesWholeSpace": "Als Ganzes buchbar",
+  "setupPlacesEmptyEditor": "Noch keine Plätze. Zeichnen Sie die Räume, Tische und Sitzplätze im Editor.",
+  "setupReturnClose": "Diese Leiste schließen"
 }

@@ -35,12 +35,12 @@ bool stockItemBesideList(BuildContext context) =>
 /// The page of the item [state] names: nothing drawn where the list holds it beside itself, else the item as a page
 /// of its own.
 Page<void> stockItemRoutePage(BuildContext context, GoRouterState state) =>
-    stockItemBesideList(context)
-    ? besidePage(state)
-    : MaterialPage<void>(
-        key: state.pageKey,
-        child: StockItemPage(itemId: state.pathParameters['itemId'] ?? ''),
-      );
+    besidePage(
+      context,
+      state,
+      beside: stockItemBesideList(context),
+      page: () => StockItemPage(itemId: state.pathParameters['itemId'] ?? ''),
+    );
 
 /// One item: its overview, its stock, its group and tags, its variants and its supplier articles.
 class StockItemPage extends ConsumerWidget {
