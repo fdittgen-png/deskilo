@@ -45,7 +45,11 @@ class InvoiceArchiveTab extends ConsumerStatefulWidget {
     required this.showMemberNames,
     required this.countryCode,
     required this.isEu,
+    this.openOnly = false,
   });
+
+  /// Whether the list begins with the invoices still to be paid, as a link to them asks; the chip above it shows all.
+  final bool openOnly;
 
   /// Whether the viewer may issue/correct (owner, or admin with the
   /// adminInvoicing delegation) — also what splits the hub's archive from a
@@ -73,11 +77,21 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
   /// request) — the chip lets issuers pull the correction trail back in.
   bool _hideVoided = true;
 
-  bool get _filtering => _filterMemberId != null || _filterPeriod != null;
+  /// Only the invoices still to be paid.
+  late bool _openOnly = widget.openOnly;
+
+  bool get _filtering => _openOnly || _filterMemberId != null || _filterPeriod != null;
+
+  @override
+  void didUpdateWidget(InvoiceArchiveTab old) {
+    super.didUpdateWidget(old);
+    if (widget.openOnly != old.openOnly) _openOnly = widget.openOnly;
+  }
 
   void _clearFilters() => setState(() {
         _filterMemberId = null;
         _filterPeriod = null;
+        _openOnly = false;
       });
 
   /// Opens the detail sheet and runs whatever it decided on.
@@ -130,6 +144,14 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     };
   }
 
+  /// Whether [invoice] in [status] belongs to this list and passes what is chosen above it; [joined] names the customer
+  /// of a joined record.
+  bool _passes(Invoice invoice, InvoiceLifecycle status, JoinedRecords joined) =>
+      (widget.canIssue ? _isClosed(status) && !(_hideVoided && invoice.isVoided) : !invoice.isVoided) &&
+      (!_openOnly || (invoice.totalCents > 0 && !_isClosed(status))) &&
+      (_filterMemberId == null || joined.keptOf(invoice.memberId) == _filterMemberId) &&
+      (_filterPeriod == null || countedMonthOf(invoice) == _filterPeriod);
+
   Widget _body(
     BuildContext context,
     AppLocalizations l10n,
@@ -179,15 +201,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
         .contains(WorkspaceFeature.settlementFold);
     final visible = [
       for (final invoice in invoices)
-        if (!(fold && invoice.isFolded) &&
-            (widget.canIssue
-                ? _isClosed(statusOf(invoice)) &&
-                    !(_hideVoided && invoice.isVoided)
-                : !invoice.isVoided) &&
-            (_filterMemberId == null ||
-                joined.keptOf(invoice.memberId) == _filterMemberId) &&
-            (_filterPeriod == null || countedMonthOf(invoice) == _filterPeriod))
-          invoice,
+        if (!(fold && invoice.isFolded) && _passes(invoice, statusOf(invoice), joined)) invoice,
     ]..sort((a, b) => switch (_sort) {
         _InvoiceSort.newest => b.issuedAt.compareTo(a.issuedAt),
         _InvoiceSort.member => compareNames(a.memberName, b.memberName) != 0
@@ -337,6 +351,13 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
                   onSelected: (show) =>
                       setState(() => _hideVoided = !show),
                 ),
+              )
+            else
+              FilterChip(
+                key: const ValueKey('invoice-filter-open'),
+                label: Text(l10n.invoicingFilterOpen),
+                selected: _openOnly,
+                onSelected: (open) => setState(() => _openOnly = open),
               ),
             Text(
               l10n.invoiceCountShown(shown),

@@ -63,7 +63,8 @@ GoRoute _invoicesRoute(RouteEnv env) => GoRoute(
   redirect: env.guard(
     const RouteAccess(features: [WorkspaceFeature.invoicing], to: '/money'),
   ),
-  builder: (context, state) => const InvoicesScreen(),
+  // a figure of what is left to collect asks for the open ones
+  builder: (context, state) => InvoicesScreen(openOnly: state.uri.queryParameters['show'] == 'open'),
   // #3607 — an open invoice's address: beside the list on a large
   // window, a page of its own otherwise.
   routes: [

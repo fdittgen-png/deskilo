@@ -3687,6 +3687,7 @@ const Set<String> uiKeys = {
   'invoice-filter-clear',
   'invoice-filter-hide-voided',
   'invoice-filter-member',
+  'invoice-filter-open',
   'invoice-filter-period',
   'invoice-folded',
   'invoice-form-buyer-reference',

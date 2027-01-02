@@ -412,7 +412,7 @@ void main() {
     expect(routes, {
       classPlacesKpiId: '/bi/classes',
       passesEndingKpiId: '/bi/passes',
-      openReceivablesKpiId: '/invoices',
+      openReceivablesKpiId: '/invoices?show=open',
       counterTodayKpiId: '/till/receipts',
       openQuotesKpiId: '/money/quotes',
       openPayablesKpiId: '/money/purchases',

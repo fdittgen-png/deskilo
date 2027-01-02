@@ -22,8 +22,13 @@ const firstFigureBiModules = <BiModule>[
     alsoRequires: {WorkspaceFeature.invoicing},
     permissions: {WorkspacePermission.viewAnalytics, WorkspacePermission.viewFinances},
     comparisons: _nowOnly,
-    // the invoices of the customers, which open on those still to be paid; never the person's own finances
-    drill: BiDrill(route: '/invoices', permission: WorkspacePermission.viewFinances, fromTile: true),
+    // the invoices of the customers still to be paid; never the person's own finances
+    drill: BiDrill(
+      route: '/invoices',
+      permission: WorkspacePermission.viewFinances,
+      fromTile: true,
+      query: {'show': 'open'},
+    ),
   ),
   BiModule(
     id: counterTodayKpiId,

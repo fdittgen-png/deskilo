@@ -31,7 +31,11 @@ import '../widgets/wizard_context.dart';
 /// their own invoices in the archive. The actions live in
 /// invoice_actions.dart.
 class InvoicesScreen extends ConsumerWidget {
-  const InvoicesScreen({super.key});
+  const InvoicesScreen({super.key, this.openOnly = false});
+
+  /// Whether the list of somebody who issues no invoices begins with those still to be paid. Who issues them lands on a
+  /// page that begins with them anyway.
+  final bool openOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -70,6 +74,7 @@ class InvoicesScreen extends ConsumerWidget {
             Expanded(
               child: InvoiceArchiveTab(
                 canIssue: false,
+                openOnly: openOnly,
                 showMemberNames: showMemberNames,
                 countryCode: countryCode,
                 isEu: isEu,
