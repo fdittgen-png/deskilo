@@ -36,6 +36,8 @@ insert into listed (sig, tables, reason) values
    'callable by the service role only'),
   ('booking_prices(uuid,timestamp with time zone,timestamp with time zone)', 'reservations',
    'the members'' billing under the finance right; a usage names what was used'),
+  ('leave_workspace(uuid)', 'reservations',
+   'the caller leaves: counts the caller''s own bookings that are still ahead, names no place and nobody else''s booking'),
   ('check_in_reservation(uuid)', 'reservations',
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on'),
   ('check_out_reservation(uuid)', 'reservations',
