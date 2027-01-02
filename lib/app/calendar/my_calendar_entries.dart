@@ -23,6 +23,7 @@ class MyCalendarEntries {
     required this.l10n,
     required this.format,
     required this.zone,
+    required this.now,
     required this.subject,
     required this.isMine,
     required this.names,
@@ -36,6 +37,9 @@ class MyCalendarEntries {
   final AppLocalizations l10n;
   final AppFormat format;
   final BoardZone zone;
+
+  /// The time of the business: what is set for later has not happened yet.
+  final DateTime now;
 
   /// The member the calendar is of; an entry about somebody else says about whom.
   final String subject;
@@ -107,11 +111,13 @@ class MyCalendarEntries {
     (null, _) => null,
   };
 
+  /// What happened to a booking, or is set to happen, with its time.
   String _happened(CalendarItem part) {
     final time = format.time(part.at);
     return switch (part.kind) {
       CalendarKind.checkIn => l10n.myReservationsCheckedInAt(time),
       CalendarKind.checkOut => l10n.myReservationsCheckedOutAt(time),
+      CalendarKind.reminder when part.at.isAfter(now) => l10n.calendarEntryReminderPlannedAt(time),
       CalendarKind.reminder => l10n.calendarEntryRemindedAt(time),
       _ => '${calendarKindLabel(l10n, part.kind)} $time',
     };

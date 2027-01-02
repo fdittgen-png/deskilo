@@ -8,6 +8,7 @@
   "a11ySeatBlocked": "no disponible",
   "a11ySeatFree": "libre",
   "a11ySeatMine": "su sitio",
+  "a11ySeatMinePresent": "su puesto, usted está aquí",
   "a11ySeatOccupied": "ocupado",
   "a11ySeatReserved": "reservado",
   "a11yZoomIn": "Acercar",
@@ -5185,6 +5186,7 @@
       }
     }
   },
+  "bookingCheckedOutOf": "{space}: salida registrada, el puesto vuelve a estar libre.",
   "bookingEndMustLieAhead": "El nuevo final debe ser posterior a ahora.",
   "@bookingEndMustLieAhead": {
     "description": "#3810 booking refusal DKK32: a new end in the past"
@@ -5226,7 +5228,11 @@
     "description": "#3810 booking refusal DKK33: only upcoming bookings can be edited"
   },
   "bookingOpenDetails": "Detalles",
+  "bookingOutsideHours": "Fuera del horario de apertura ({from}–{to}).",
+  "bookingOutsideHoursCounts": "Esta reserva cuenta y cuesta como cualquier otra.",
   "bookingOutsideHoursError": "Las reservas deben permanecer dentro del horario laboral.",
+  "bookingOutsideHoursFree": "Esta reserva no se cuenta y no cuesta nada.",
+  "bookingOutsideHoursUnlessBooked": "Esta reserva cuenta y cuesta como cualquier otra, salvo que ese día ya haya una dentro del horario de apertura.",
   "bookingOutsideOffError": "Las reservas fuera del horario de apertura no están permitidas.",
   "bookingOutsideWalkUpError": "Fuera del horario de apertura solo es posible un check-in espontáneo, no una reserva por adelantado.",
   "bookingOverlapsAnother": "El puesto ya está reservado durante parte de este tiempo.",
@@ -5864,6 +5870,7 @@
     }
   },
   "calendarEntryRemindedAt": "Recordatorio enviado a las {time}",
+  "calendarEntryReminderPlannedAt": "Recordatorio previsto a las {time}",
   "calendarEventActionApproved": "aprobada",
   "calendarEventActionCancelled": "cancelada",
   "calendarEventActionCreated": "creada",
@@ -24432,9 +24439,11 @@
   "planReserveButton": "Reservar",
   "planReserveFreeStretch": "Reservar el tiempo libre, de {from} a {to}",
   "planReservedBy": "Reservado por {name}",
+  "planRoomTapHint": "{space}: toque dos veces para reservar.",
   "planSeatBlocked": "Este asiento está bloqueado por mantenimiento.",
   "planSendForConfirmation": "Enviar para confirmación",
   "planSlotError": "Las reservas deben empezar y terminar en {minutes, plural, one{la cuadrícula de 1 minuto} other{la cuadrícula de {minutes} minutos}}.",
+  "planSpaceBookSemantics": "Reservar {space}",
   "planStartNow": "Empieza ahora",
   "planStartsAt": "Empieza a las {time}",
   "planStateFree": "Libre",

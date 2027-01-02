@@ -114,7 +114,7 @@ void main() {
 
     await goTo(tester, router, '/me');
     expect(_key('me-first-visit'), findsNothing, reason: 'a request waits');
-    expect(find.textContaining('Request sent'), findsWidgets);
+    expect(find.text('Your request to join Atelier Nord is pending.'), findsOneWidget);
     // Step 2 (find or join a space) is done: the one-line checklist no longer
     // names it as the next step; the next one is the first booking.
     final row = _key('me-first-steps-row');

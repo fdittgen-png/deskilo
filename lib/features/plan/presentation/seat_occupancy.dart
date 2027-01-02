@@ -42,6 +42,20 @@ Reservation? occupantOnSeat({
             to: to,
           );
 
+/// The seats [memberId] has checked in on within the window: their own seat reads the same booked and taken otherwise.
+Set<String> presentSeatIdsFor({
+  required FloorPlan plan,
+  required List<Reservation> reservations,
+  required String? memberId,
+  required DateTime from,
+  DateTime? to,
+}) => {
+  for (final seat in plan.seats)
+    if (occupantOnSeat(plan: plan, seat: seat, reservations: reservations, from: from, to: to) case final r?
+        when r.memberId == memberId && r.status == ReservationStatus.checkedIn)
+      seat.id,
+};
+
 /// Painter label of [seat]: the occupant's first name, '' when free.
 String occupantLabelFor({
   required FloorPlan plan,

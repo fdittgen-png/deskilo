@@ -194,7 +194,7 @@ void main() {
     await _open(tester, 'task-wizard-guide-${h.id}');
     await _tap(tester, 'guide-delete-g2');
     expect(_order(tester), ['g1', 'g3']);
-    await tester.tap(find.byType(SnackBarAction));
+    await tester.tap(find.bySubtype<SnackBarAction>());
     await tester.pumpAndSettle();
     expect(_order(tester), ['g1', 'g2', 'g3']);
   });
@@ -361,7 +361,7 @@ void main() {
     h.router.go('/members');
     await tester.pumpAndSettle();
     expect(_key('task-wizard-guide-added-edit'), findsOneWidget);
-    await tester.tap(find.byType(SnackBarAction));
+    await tester.tap(find.bySubtype<SnackBarAction>());
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(_key('guide-title-field'), findsOneWidget);

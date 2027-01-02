@@ -14,5 +14,13 @@
   "bookingUseCharged": "Fuera del plan: {amount}",
   "bookingUseBeyond": "{count, plural, one{1 media jornada más allá del plan} other{{count} medias jornadas más allá del plan}}",
   "bookingUseNone": "No usa ninguna media jornada más",
-  "bookingUseRefusedOfMember": "Cuota mensual de medias jornadas alcanzada. Hay más medias jornadas con un bono o un plan mayor, en la página del miembro."
+  "bookingUseRefusedOfMember": "Cuota mensual de medias jornadas alcanzada. Hay más medias jornadas con un bono o un plan mayor, en la página del miembro.",
+  "bookingOutsideHours": "Fuera del horario de apertura ({from}–{to}).",
+  "bookingOutsideHoursFree": "Esta reserva no se cuenta y no cuesta nada.",
+  "bookingOutsideHoursUnlessBooked": "Esta reserva cuenta y cuesta como cualquier otra, salvo que ese día ya haya una dentro del horario de apertura.",
+  "bookingOutsideHoursCounts": "Esta reserva cuenta y cuesta como cualquier otra.",
+  "bookingCheckedOutOf": "{space}: salida registrada, el puesto vuelve a estar libre.",
+  "a11ySeatMinePresent": "su puesto, usted está aquí",
+  "planSpaceBookSemantics": "Reservar {space}",
+  "planRoomTapHint": "{space}: toque dos veces para reservar."
 }

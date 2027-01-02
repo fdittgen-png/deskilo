@@ -101,5 +101,60 @@
   "bookingUseRefusedOfMember": "Monthly half-day quota reached. More half-days come from a carnet or a larger plan, on the member’s page.",
   "@bookingUseRefusedOfMember": {
     "description": "under a booking the desk is about to make: the plan of the member refuses it, and what to do next"
+  },
+  "bookingOutsideHours": "Outside the opening hours ({from}–{to}).",
+  "@bookingOutsideHours": {
+    "description": "booking sheet: the chosen time is not within the hours the business is open; a sentence about the cost follows",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingOutsideHoursFree": "This booking uses nothing and costs nothing.",
+  "@bookingOutsideHoursFree": {
+    "description": "booking sheet, after the opening hours: bookings outside them are free here"
+  },
+  "bookingOutsideHoursUnlessBooked": "This booking counts and costs like any other, unless there is already one within the opening hours that day.",
+  "@bookingOutsideHoursUnlessBooked": {
+    "description": "booking sheet, after the opening hours: a booking wholly outside them is counted, except on a day with an ordinary booking"
+  },
+  "bookingOutsideHoursCounts": "This booking counts and costs like any other.",
+  "@bookingOutsideHoursCounts": {
+    "description": "booking sheet, after the opening hours: a booking that reaches into them is an ordinary one"
+  },
+  "bookingCheckedOutOf": "{space}: checked out, the seat is free again.",
+  "@bookingCheckedOutOf": {
+    "description": "message after a person left their seat on the plan",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
+  "a11ySeatMinePresent": "your seat, you are here",
+  "@a11ySeatMinePresent": {
+    "description": "screen reader: the state of one’s own seat on the plan after the check-in"
+  },
+  "planSpaceBookSemantics": "Book {space}",
+  "@planSpaceBookSemantics": {
+    "description": "screen reader: a room or a table on the plan that can be booked as a whole",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
+  "planRoomTapHint": "{space}: tap twice to book it.",
+  "@planRoomTapHint": {
+    "description": "message after a single touch on a bookable room without seats",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
   }
 }

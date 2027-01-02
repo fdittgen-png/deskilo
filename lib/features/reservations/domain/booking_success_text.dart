@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
@@ -53,11 +52,11 @@ String bookingSuccessText(
 
   // A reservation may be for another day, so it carries its date. Same
   // day gets the times alone — repeating today's date reads as noise.
-  final sameDay = _isSameDay(start, end);
+  final sameDay = _isSameDay(_printed(format, start), _printed(format, end));
   final from = _hm(format, start);
   final when = sameDay
-      ? '${_md(format.locale, start)} $from–$until'
-      : '${_md(format.locale, start)} $from → ${_md(format.locale, end)} $until';
+      ? '${_md(format, start)} $from–$until'
+      : '${_md(format, start)} $from → ${_md(format, end)} $until';
 
   // A period already over when it was booked (same-day attendance,
   // 0116/0122) is recorded, not reserved: say so, or the member looks
@@ -75,27 +74,35 @@ String bookingSuccessText(
   return l10n.bookingReservedSpaceWhen(space, when);
 }
 
-/// Hours:minutes on the member's [clock], falling back to a plain 24-hour
-/// clock when the locale has no date symbols loaded.
+/// [instant] on the clock [AppFormat.time] writes it in, so the days compared
+/// and the fallbacks are those of the message. A window may arrive in UTC (the
+/// rest of a seat between two bookings does), whose own fields are not the
+/// hours of the business.
+DateTime _printed(AppFormat format, DateTime instant) =>
+    format.wall(DateTime.fromMicrosecondsSinceEpoch(instant.microsecondsSinceEpoch, isUtc: true));
+
+/// Hours:minutes of the instant [at] in the time zone the reader's times are
+/// in, falling back to a plain 24-hour clock when the locale has no date
+/// symbols loaded.
 String _hm(AppFormat format, DateTime at) {
   try {
-    return format.wallTime(at);
+    return format.time(at);
   } on Object {
     // trace-exempt: a formatting fallback is not a failure to report,
     // and this runs on the SUCCESS path where a logged error would read
     // as the booking having gone wrong. domain/ is pure Dart besides —
     // it has no logger to reach for (AGENT_RULES layering).
-    return hhmm(at);
+    return hhmm(_printed(format, at));
   }
 }
 
 /// Weekday + short date, with the same guarantee.
-String _md(String locale, DateTime at) {
+String _md(AppFormat format, DateTime at) {
   try {
-    return DateFormat.MMMEd(locale).format(at);
+    return format.shortDate(at);
   } on Object {
     // trace-exempt: same reasoning as _hm above.
-    return isoDay(at);
+    return isoDay(_printed(format, at));
   }
 }
 

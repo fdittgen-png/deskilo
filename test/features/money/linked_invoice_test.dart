@@ -79,7 +79,9 @@ void main() {
     expect(inbox.requests.toSet(), hasLength(1));
     expect(inbox.purchases.sent, hasLength(1));
     expect(find.textContaining('Somebody has already'), findsNothing);
-    expect(find.textContaining('draft '), findsOneWidget);
+    expect(find.text('draft demo-purchase-1'), findsOneWidget);
+    // the failure of the first press went with its page, and what was done is read at once
+    expect(find.textContaining('is now a draft purchase'), findsOneWidget);
   });
 
   test('the draft found after a lost answer is one\'s own, any other is somebody else\'s', () async {

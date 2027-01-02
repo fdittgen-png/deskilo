@@ -297,8 +297,13 @@ void main() {
     await pickHubDate(tester, _tomorrow);
     await tester.tapAt(seatCenter(tester));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancel reservation'));
-    await tester.pumpAndSettle();
+    for (final step in [
+      find.text('Cancel reservation'),
+      find.byKey(const ValueKey('reservation-detail-sheet-plan-cancel-reservation-button')),
+    ]) {
+      await tester.tap(step);
+      await tester.pumpAndSettle();
+    }
     final r = (await controller.stop())!;
     final ids = _ids(r);
     final attempt = ids.indexOf(RecorderActions.cancelReservation);

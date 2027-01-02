@@ -41,6 +41,10 @@ final Map<Object, _Hold> _held = {};
 /// Whether a dialog, a sheet, a picker or a menu lies over the page, or is about to.
 final ValueNotifier<bool> modalOpen = ValueNotifier(false);
 
+/// Grows with every dialog, sheet and picker that opens over what is there, a second one over the first included. A menu
+/// is beside its button and does not count.
+final ValueNotifier<int> modalsOpened = ValueNotifier(0);
+
 void _release(Object identity) {
   _held.remove(identity);
   modalOpen.value = _held.isNotEmpty;
@@ -62,6 +66,7 @@ Future<T?> openModal<T>(
   if (held != null) return held.closed().then((_) => null);
   final hold = _held[identity] = _Hold();
   modalOpen.value = true;
+  if (kind != ModalKind.menu) modalsOpened.value++;
   final Future<T?> opened;
   try {
     hold.answer = opened = open();

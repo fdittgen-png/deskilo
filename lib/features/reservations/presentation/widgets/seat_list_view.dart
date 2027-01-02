@@ -7,6 +7,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/seat_state_colors.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../plan/domain/floor_plan.dart';
@@ -338,6 +339,10 @@ class SeatListView extends ConsumerWidget {
     ].join(' · ');
   }
 
+  /// The bookings that hold a place in the browsed window up to [windowEnd]: a seat left early is free again.
+  List<Reservation> _standing(WidgetRef ref, DateTime windowEnd) =>
+      withoutStaysLeft(reservations, from: at, to: windowEnd, now: ref.watch(clockProvider).now());
+
   Widget _seatRow(
     BuildContext context,
     WidgetRef ref,
@@ -366,7 +371,7 @@ class SeatListView extends ConsumerWidget {
                 : seatStateInRange(
                     plan: plan,
                     seat: seat,
-                    reservations: reservations,
+                    reservations: _standing(ref, windowEnd),
                     myMemberId: myMemberId,
                     from: at,
                     to: windowEnd,
@@ -381,7 +386,7 @@ class SeatListView extends ConsumerWidget {
             : reservationOnSeatInRange(
                 plan: plan,
                 seat: seat,
-                reservations: reservations,
+                reservations: _standing(ref, windowEnd),
                 from: at,
                 to: windowEnd,
               );

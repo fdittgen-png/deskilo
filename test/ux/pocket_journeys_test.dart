@@ -7,8 +7,9 @@
 //   * check in: an own booking running now, its seat, Check in -- 2 taps,
 //     and the booking is checked in;
 //   * cancel: an own booking that has not started, opened from its seat
-//     (#3817) -- 2 taps (the measured number; 5 through the day view
-//     before), and the booking is cancelled.
+//     (#3817) -- 3 taps (the measured number; 5 through the day view
+//     before), the third answers the question that names the day and the
+//     seat, and the booking is cancelled.
 // And the kiosk, a shared terminal, on the wall tablet in both orientations:
 //   * a person at the wall needs one touch (the seat); the badge is the
 //     second operation and is not counted, because its time is the
@@ -174,15 +175,16 @@ void main() {
       );
     });
 
-    testWidgets('cancel: 2 taps from its seat, the booking is cancelled', (
+    testWidgets('cancel: 3 taps from its seat, the booking is cancelled', (
       tester,
     ) async {
       // #3817 — a booking of the person later today opens from its seat on
       // the plan (the plan shows the window now, so the seat is drawn
-      // free): the seat, then Cancel. The budget is the measured number
-      // (5 through the day view before); lower it when the path gets
-      // shorter.
-      const cancelBudget = 2;
+      // free): the seat, Cancel, and the answer to the question that names
+      // the day and the seat. The third tap is wanted: a cancelled booking
+      // does not come back, and the calendar asks the same. The budget is
+      // the measured number (5 through the day view before).
+      const cancelBudget = 3;
       final repo = await reserve.pumpHub(
         tester,
         size: _phone,
@@ -192,6 +194,7 @@ void main() {
 
       await taps.at(tester, reserve.seatCenter(tester));
       await taps.on(tester, find.text('Cancel reservation').last);
+      await taps.on(tester, find.byKey(const ValueKey('reservation-detail-sheet-plan-cancel-reservation-button')));
 
       expect(repo.reservations.single.status, ReservationStatus.cancelled);
       expect(

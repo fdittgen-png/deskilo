@@ -5,6 +5,7 @@
 // words; the classes narrow by class and level; the address opens a day or a class; and every width shows it whole.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart' show demoSessionCancelHours;
+import 'package:deskilo/core/ui/app_snack.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,7 +32,7 @@ void main() {
     expect(find.text('Your place is booked.'), findsOneWidget);
     expect(classAct('cancel', 'yoga-3'), findsOneWidget);
     expect(boardEntryWords(tester, 'Yoga flow'), contains('You have a place'));
-    await tester.tap(find.widgetWithText(SnackBarAction, 'Undo'));
+    await tester.tap(find.widgetWithText(UndoAction, 'Undo'));
     await tester.pumpAndSettle();
     expect(classAct('book', 'yoga-3'), findsOneWidget);
     expect(await placesHeld(tester, book), isNot(contains('yoga-3')));
@@ -128,7 +129,7 @@ void main() {
     await tapSeen(tester, find.byKey(const ValueKey('session-cancel-late')));
     expect(classAct('book', 'yoga-1'), findsOneWidget);
     expect(
-      find.widgetWithText(SnackBarAction, 'Undo'),
+      find.widgetWithText(UndoAction, 'Undo'),
       findsNothing,
       reason: 'a place given up may be somebody else\'s',
     );

@@ -12,5 +12,14 @@
         "type": "String"
       }
     }
+  },
+  "calendarEntryReminderPlannedAt": "Reminder planned for {time}",
+  "@calendarEntryReminderPlannedAt": {
+    "description": "calendar: beside a booking, when the reminder of it is set for a time still to come",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }
