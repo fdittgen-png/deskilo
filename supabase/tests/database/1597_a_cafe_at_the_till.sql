@@ -196,6 +196,7 @@ end $$;
 alter table public.counter_day_closes disable trigger user;
 select is(pg_temp.late(45), 'till_cards_unpaid 10 300', 'vouchers have more days than card takings');
 select is(pg_temp.late(46), 'till_cards_unpaid 10 300 | till_vouchers_unpaid 45 3600', 'after them the check names the vouchers by themselves');
+alter table public.counter_day_closes enable trigger user;
 select is((select count(*) from public.setting_definitions where key in ('counter.meal_vouchers', 'bank.meal_voucher_days_unpaid') and editable), 2::bigint, 'both settings have their place');
 
 select * from finish();
