@@ -6804,7 +6804,7 @@ routine public.distribute_expense_once(p_workspace_id uuid, p_title text, p_amou
 routine public.document_address_choice_valid(p_choice jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:6fdd90d8513a
 routine public.document_address_place(p_address jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:030d7f5d14de
 routine public.document_addresses_set(p_workspace_id uuid, p_subject uuid, p_header jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:eaeb394e17dc
-routine public.document_charge_base(p_workspace_id uuid, p_member_id uuid, p_lines jsonb, p_currency text, p_on date) -> TABLE(line_no integer, goods boolean, stopped boolean, vat_rate_id uuid, percent numeric, net bigint) | function | definer | stable | exec:service_role | body:b7d6b6d60e5f
+routine public.document_charge_base(p_workspace_id uuid, p_member_id uuid, p_lines jsonb, p_currency text, p_on date) -> TABLE(line_no integer, goods boolean, stopped boolean, vat_rate_id uuid, percent numeric, net bigint) | function | definer | stable | exec:service_role | body:7309aa2cce85
 routine public.document_charge_choice(p_code charge_codes) -> jsonb | function | invoker | immutable | exec:service_role | body:87d50a610f11
 routine public.document_charge_lines(p_first jsonb, p_charge jsonb, p_total bigint, p_shares jsonb, p_digits integer, p_have jsonb, p_taken jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:72314a3a4df9
 routine public.document_charge_split(p_total bigint, p_shares jsonb) -> TABLE(vat_rate_id uuid, units bigint) | function | invoker | immutable | exec:service_role | body:c607436137ec
@@ -6837,6 +6837,7 @@ routine public.document_line_prices(p_lines jsonb) -> jsonb | function | invoker
 routine public.document_line_units(p_lines jsonb) -> text[] | function | invoker | immutable | exec:service_role | body:17b516d373c3
 routine public.document_lines_accepted(p_workspace_id uuid, p_lines jsonb, p_returns text, p_order uuid, p_currency text) -> jsonb | function | definer | stable | exec:service_role | body:b0a51c1f7eba
 routine public.document_lines_archived_guard() -> trigger | function | invoker | volatile | exec:service_role | body:d14d4bdf2071
+routine public.document_lines_base(p_workspace_id uuid, p_member_id uuid, p_lines jsonb, p_currency text) -> TABLE(line_no integer, goods boolean, stopped boolean, vat_rate_id uuid, percent numeric, net bigint) | function | definer | stable | exec:service_role | body:52dfe7e9b60a
 routine public.document_lines_complete(p_workspace_id uuid, p_lines jsonb) -> void | function | invoker | stable | exec:service_role | body:7921f1366a66
 routine public.document_lines_customer_code(p_workspace_id uuid, p_customer_id uuid, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c42caf98d022
 routine public.document_lines_dated(p_sent jsonb, p_lines jsonb, p_stored jsonb, p_header date, p_from date) -> jsonb | function | invoker | immutable | exec:service_role | body:21aabbee1268
@@ -8374,7 +8375,7 @@ routine public.project_milestones_on(w uuid) -> void | function | invoker | stab
 routine public.project_overview(w uuid, project uuid) -> jsonb | function | invoker | stable | exec:service_role | body:813dbf1d7db4
 routine public.project_own_work(p_member_id uuid) -> SETOF project_entries | function | definer | stable | exec:service_role | body:92d7e6efa652
 routine public.project_own_work_closed(p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:9b7165e463c9
-routine public.project_sales_net(w uuid, entries project_entries[]) -> TABLE(entry uuid, net bigint) | function | invoker | stable | exec:service_role | body:1676eb3ce624
+routine public.project_sales_net(w uuid, entries project_entries[]) -> TABLE(entry uuid, net bigint) | function | invoker | stable | exec:service_role | body:8702a040cd75
 routine public.project_schedule_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52c0ea5daab5
 routine public.project_set_milestone(w uuid, data jsonb, buys boolean) -> jsonb | function | invoker | volatile | exec:service_role | body:bf32f7025f58
 routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6b37ad98b35d
