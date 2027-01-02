@@ -22,6 +22,7 @@ import '../invoice_journey.dart' show InvoiceJourney;
 import '../invoice_status.dart';
 import '../period_label.dart';
 import 'invoice_detail_sheet.dart';
+import 'invoice_journey_bar.dart';
 import 'invoice_journey_view.dart';
 import 'invoice_overview.dart';
 import 'invoice_remaining_column.dart';

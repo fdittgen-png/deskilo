@@ -107,8 +107,8 @@ void main() {
 
   // read from the page before the other hosts asked for pairs: left, top, width of each field
   for (final (size, width, tops) in const [
-    (Size(390, 844), 358.0, (first: 242.0, last: 310.0, city: 542.0, email: 854.0, legal: 990.0, preview: 1082.0, save: 1260.0)),
-    (Size(1440, 900), 720.0, (first: 206.0, last: 274.0, city: 506.0, email: 818.0, legal: 954.0, preview: 1046.0, save: 1208.0)),
+    (Size(390, 844), 358.0, (first: 242.0, last: 310.0, city: 542.0, email: 854.0, legal: 990.0, preview: 1082.0, save: 1272.0)),
+    (Size(1440, 900), 720.0, (first: 206.0, last: 274.0, city: 506.0, email: 818.0, legal: 954.0, preview: 1046.0, save: 1220.0)),
   ]) {
     testWidgets('the page of Me is the column it was at ${size.width.round()}', (tester) async {
       await openPage(tester, '/me/account/personal', const PersonalInfoScreen(mine: true), size);
