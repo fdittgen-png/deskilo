@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader,
 import 'package:meta/meta.dart';
 
 import '../../../core/time/calendar_days.dart' show calendarDaysBetween;
+import 'membership_month.dart';
 import 'session_products.dart';
 
 /// A calendar date of the business (`date` columns), as a date-only value.
@@ -214,6 +215,7 @@ class HeldSubscription {
     required this.currency,
     required this.startDate,
     required this.state,
+    this.revision = 1,
     this.endDate,
     this.stateFrom,
     this.quotaPeriod,
@@ -236,6 +238,7 @@ class HeldSubscription {
       startDate: _day(r.string('start_date')),
       endDate: _dayOrNull(r.stringOrNull('end_date')),
       state: state,
+      revision: r.intOrNull('revision') ?? 1,
       stateFrom: _dayOrNull(r.stringOrNull('state_from')),
       quotaPeriod: _period(product.stringOrNull('quota_period')),
       quota: product.intOrNull('quota'),
@@ -255,6 +258,9 @@ class HeldSubscription {
   final DateTime? endDate;
   final HeldSubscriptionState state;
 
+  /// Raised by every change; a change names the one it was read at, and is refused over a newer one.
+  final int revision;
+
   /// The day a pause or a cancellation takes effect; null while it is active.
   final DateTime? stateFrom;
   final SessionQuotaPeriod? quotaPeriod;
@@ -262,6 +268,41 @@ class HeldSubscription {
 
   /// The months billed (`YYYY-MM`).
   final Set<String> billed;
+
+  /// The last day of the last month invoiced; null before the first.
+  DateTime? get invoicedUntil {
+    final last = billed.fold<String?>(null, (a, b) => a == null || b.compareTo(a) > 0 ? b : a);
+    return last == null ? null : monthEndOf(_day('$last-01'));
+  }
+
+  /// Whether its last day is before [today].
+  bool overOn(DateTime today) => endDate != null && endDate!.isBefore(today);
+
+  /// Whether the month of [today] is invoiced and counts that day: begun, and not over.
+  bool runsOn(DateTime today) =>
+      billed.contains(billingMonth(today)) && !startDate.isAfter(today) && !overOn(today);
+
+  /// The last day it would have if it was ended on [today], by its holder or by the business: that of the month that runs,
+  /// or of the first month when it has not begun. Null when it has an end already.
+  DateTime? lastDayIfEndedOn(DateTime today) => state == HeldSubscriptionState.cancelled || endDate != null
+      ? null
+      : monthEndOf(startDate.isAfter(today) ? startDate : today);
+
+  /// This subscription once it was ended with the last day [lastDay].
+  HeldSubscription endedAfter(DateTime lastDay) => HeldSubscription(
+    id: id,
+    name: name,
+    priceMinor: priceMinor,
+    currency: currency,
+    startDate: startDate,
+    endDate: lastDay,
+    state: HeldSubscriptionState.cancelled,
+    stateFrom: DateTime(lastDay.year, lastDay.month, lastDay.day + 1),
+    revision: revision + 1,
+    quotaPeriod: quotaPeriod,
+    quota: quota,
+    billed: billed,
+  );
 
   /// Whether billing takes the month starting on [month] (1079's rule): it is not over before the start, not after the
   /// end, and not on or after a pause or a cancellation.
@@ -304,6 +345,12 @@ class SessionHoldings {
       if (e.heldOn(today)) e,
   ]..sort(_byEnd);
 
+  /// The subscriptions not over on [today], one that starts later among them.
+  List<HeldSubscription> subscriptionsOn(DateTime today) => [
+    for (final s in subscriptions)
+      if (!s.overOn(today)) s,
+  ];
+
   /// What is over on [today]: ended, used up or taken back, the latest first.
   List<HeldEntitlement> overOn(DateTime today) => [
     for (final e in entitlements)
@@ -340,4 +387,10 @@ class SessionHoldings {
 abstract interface class SessionHoldingsPort {
   /// What [memberId] holds in [workspaceId].
   Future<SessionHoldings> holdingsOf(String workspaceId, String memberId);
+}
+
+/// Where a person ends their own subscriptions. The Demo overrides it.
+abstract interface class OwnSubscriptionsPort {
+  /// Ends the caller's subscription [subscriptionId] and answers its last day; the same [requestId] is answered once.
+  Future<DateTime?> end(String workspaceId, {required String requestId, required String subscriptionId});
 }

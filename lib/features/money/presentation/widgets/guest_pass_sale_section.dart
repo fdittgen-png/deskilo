@@ -10,6 +10,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/time/business_calendar.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_calendar.dart';
@@ -20,6 +21,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/guest_pass.dart';
 import '../../domain/payment_method.dart';
+import '../../providers/guest_pass_taken_seam.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../payment_method_labels.dart';
 
@@ -48,6 +50,7 @@ String guestPassProblemText(
       GuestPassProblem.offerUnavailable => l10n.guestPassProblemOfferUnavailable,
       GuestPassProblem.noSeat => l10n.guestPassProblemNoSeat,
       GuestPassProblem.seatUnavailable => l10n.guestPassProblemSeatUnavailable,
+      GuestPassProblem.seatTaken => l10n.guestPassProblemSeatTaken,
       GuestPassProblem.beforeToday => l10n.guestPassProblemBeforeToday,
       GuestPassProblem.beyondHorizon => l10n.guestPassProblemHorizon(
         appFormatOf(context).calendarDay(window.last ?? window.first),
@@ -142,16 +145,22 @@ class GuestPassSaleSection extends ConsumerWidget {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final window = guestPassWindowOf(ref);
+    final taken = switch (draft.time) {
+      final time? =>
+        ref.watch(guestPassTakenSeatsProvider(time)).settled ?? const <String>{}, // empty-ok: not read, nothing is marked and the server refuses a taken place
+      null => const <String>{},
+    };
     final problems = guestPassProblems(
       draft,
       window: window,
       offers: offers,
       places: places,
+      taken: taken,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ..._choices(l10n),
+        ..._choices(l10n, taken),
         const FormGap(),
         ..._when(context, format, window),
         if (draft.offer?.unit != GuestPassUnit.hour) _daysRow(l10n),
@@ -174,8 +183,8 @@ class GuestPassSaleSection extends ConsumerWidget {
 
   /// The pass and the place. #5237 -- a choice a refresh took away stays
   /// shown, said unavailable, until the person picks another: it is never
-  /// swapped silently.
-  List<Widget> _choices(AppLocalizations l10n) {
+  /// swapped silently. A [taken] place is shown as such and cannot be chosen.
+  List<Widget> _choices(AppLocalizations l10n, Set<String> taken) {
     final offer = draft.offer;
     final onSale = offers.where((o) => o.active).toList();
     final goneOffer =
@@ -205,9 +214,9 @@ class GuestPassSaleSection extends ConsumerWidget {
         items: [
           if (goneSeat != null)
             (goneSeat, l10n.guestPassUnavailable(l10n.guestPassSeat)),
-          for (final p in places) (p.seatId, p.label),
+          for (final p in places) (p.seatId, taken.contains(p.seatId) ? l10n.guestPassSeatTaken(p.label) : p.label),
         ],
-        isEnabled: (id) => id != goneSeat,
+        isEnabled: (id) => id != goneSeat && !taken.contains(id),
         onChanged: (id) => onChanged(_with(seatId: id)),
       ),
     ];

@@ -37,6 +37,8 @@
   "guestPassProblemBeforeToday": "Le pass commence avant aujourd'hui. Choisissez un autre premier jour.",
   "guestPassProblemHorizon": "Les réservations sont ouvertes jusqu'au {last} : le pass doit se terminer d'ici là.",
   "guestPassProblemOfferUnavailable": "Ce pass n'est plus en vente. Choisissez un autre pass.",
+  "guestPassSeatTaken": "{place} (prise à cette heure)",
+  "guestPassProblemSeatTaken": "Cette place est prise pendant la durée du pass. Choisissez une autre place ou un autre horaire.",
   "guestPassProblemSeatUnavailable": "Cette place ne peut plus être réservée. Choisissez une autre place.",
   "guestPassUnavailable": "{name} (indisponible)",
   "guestPassSummary": "{days, plural, one{{days} jour : le {first}, {from}–{to} ({zone})} other{{days} jours : du {first} au {last}, {from}–{to} chaque jour ({zone})}}",

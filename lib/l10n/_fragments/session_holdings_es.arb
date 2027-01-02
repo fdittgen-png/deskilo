@@ -97,7 +97,7 @@
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"
   },
-  "sessionSubscriptionHowToChange": "Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.",
+  "sessionSubscriptionHowToChange": "Aquí puede terminar usted mismo un abono. Para una pausa, pregunte al negocio: hace el cambio y la facturación lo sigue.",
   "@sessionSubscriptionHowToChange": {
     "description": "#3633 what I hold"
   },
@@ -149,5 +149,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sessionSubscriptionRunning": "Mes en curso: {month}",
+  "sessionSubscriptionInvoicedUntil": "Facturado hasta el {date}",
+  "endSubscription": "Terminar el abono",
+  "endSubscriptionQuestion": "¿Terminar el abono {name}? Su último día es el {date}. Lo pagado sigue siendo válido hasta entonces y no se pide ningún mes más. Un mes ya facturado después de ese día se abona, salvo si hay una clase reservada con él.",
+  "endSubscriptionDone": "El abono termina el {date}.",
+  "endOwnSubscriptionQuestion": "¿Terminar el abono {name}? Su último día es el {date}. No hace falta dar ningún motivo. Lo pagado sigue siendo válido hasta entonces. Un mes ya facturado después de ese día se abona, salvo si hay una clase reservada con él.",
+  "refusalSubscriptionNotEnded": "Este abono ya no se puede terminar: ha acabado o no se conoce aquí. Abra la página de nuevo."
 }

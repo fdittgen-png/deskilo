@@ -22,9 +22,10 @@ abstract interface class ClassDirectory {
   /// Buys the pass [product] (null: none, for a class booked directly) for a place in [session] under [requestId]:
   /// a free class, or one a held pass pays for, is booked; otherwise the place is held while the invoice is paid.
   /// The same [requestId] answers the same. [buyer] is who the invoice names, as a person who is no member confirmed it;
-  /// a member's own profile names them and none is sent.
+  /// a member's own profile names them and none is sent. [monthly] says that the person read that [product] is asked every
+  /// month: without it the server sells a membership for one month.
   Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
-      {required String requestId, PersonalInfo? buyer});
+      {required String requestId, PersonalInfo? buyer, bool monthly = false});
 
   /// Releases the person's held place of [purchase] before it is paid; answers the purchase as it now stands.
   Future<ClassPurchase> release(String workspace, String purchase);
@@ -65,11 +66,12 @@ class HostedClassDirectory implements ClassDirectory {
 
   @override
   Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
-          {required String requestId, PersonalInfo? buyer}) async =>
+          {required String requestId, PersonalInfo? buyer, bool monthly = false}) async =>
       classBuyOutcomeFromJson(await client.rpc<Object?>('class_buy_v1', params: {
         'p_workspace': workspace, 'p_request_id': requestId, 'p_session': session, 'p_product': product,
         // named only when there is one, so a member's purchase also works on a server of the release before
         if (buyer != null) 'p_buyer': buyer.toDb(),
+        if (monthly) 'p_monthly': true,
       }));
 
   @override

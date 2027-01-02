@@ -15,7 +15,8 @@ class SupabaseDeskTasks implements DeskTasksPort {
   final SupabaseClient _client;
 
   /// Sold `settled` the pass waits for its invoice to be paid; with [creditReason] it is sold on credit and valid at once,
-  /// which the server allows whoever manages the billing.
+  /// which the server allows whoever manages the billing. A start is sent only when one was chosen: without it the server
+  /// takes its own today.
   @override
   Future<void> sell(
     String workspaceId, {
@@ -23,6 +24,7 @@ class SupabaseDeskTasks implements DeskTasksPort {
     required String holderId,
     required String productId,
     String? creditReason,
+    DateTime? start,
   }) => _client.rpc<Object?>(
     'session_entitlement_sell_v1',
     params: {
@@ -32,6 +34,7 @@ class SupabaseDeskTasks implements DeskTasksPort {
       'p_product_id': productId,
       'p_policy': creditReason == null ? 'settled' : 'credit',
       'p_reason': creditReason?.trim(),
+      if (start != null) 'p_start': isoDay(start),
     },
   );
 
@@ -86,4 +89,24 @@ class SupabaseDeskTasks implements DeskTasksPort {
     final r = JsonReader.of(answer, context: 'session_entitlement_give_back_v1');
     return (sessionsLeft: r.intOrNull('sessions_left'), replayed: r.isTrue('replayed'));
   }
+
+  /// Cancels the subscription from [from]; what was invoiced before that day stays.
+  @override
+  Future<void> endSubscription(
+    String workspaceId, {
+    required String requestId,
+    required String subscriptionId,
+    required int revision,
+    required DateTime from,
+  }) => _client.rpc<Object?>(
+    'session_subscription_change_v1',
+    params: {
+      'p_workspace_id': workspaceId,
+      'p_request_id': requestId,
+      'p_subscription_id': subscriptionId,
+      'p_expected_revision': revision,
+      'p_action': 'cancel',
+      'p_from': isoDay(from),
+    },
+  );
 }

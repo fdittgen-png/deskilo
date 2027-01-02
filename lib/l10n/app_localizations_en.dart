@@ -13190,6 +13190,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classBuyAction => 'Buy for this class';
 
   @override
+  String get classBuyBusinessIncomplete =>
+      'This class cannot be sold at the moment: the business first has to complete its own details for the invoice. Please ask the business.';
+
+  @override
   String classBuyBuyerMissing(String fields) {
     return 'The invoice still needs: $fields.';
   }
@@ -21257,6 +21261,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Yes is proposed because an order is still running.';
 
   @override
+  String endOwnSubscriptionQuestion(String name, String date) {
+    return 'End the subscription $name? Its last day is $date. You do not need to give a reason. What is paid stays valid until then. A month already invoiced after that day is credited, unless a class is booked with it.';
+  }
+
+  @override
+  String get endSubscription => 'End subscription';
+
+  @override
+  String endSubscriptionDone(String date) {
+    return 'The subscription ends on $date.';
+  }
+
+  @override
+  String endSubscriptionQuestion(String name, String date) {
+    return 'End the subscription $name? Its last day is $date. What is paid stays valid until then, and no further month is asked. A month already invoiced after that day is credited, unless a class is booked with it.';
+  }
+
+  @override
   String get engagementBilledOn => 'Billed on';
 
   @override
@@ -28327,6 +28349,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This pass is no longer on sale. Choose another pass.';
 
   @override
+  String get guestPassProblemSeatTaken =>
+      'This place is taken at the time of the pass. Choose another place or another time.';
+
+  @override
   String get guestPassProblemSeatUnavailable =>
       'This place can no longer be booked. Choose another place.';
 
@@ -28410,6 +28436,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestPassSeat => 'Place';
+
+  @override
+  String guestPassSeatTaken(String place) {
+    return '$place (taken at this time)';
+  }
 
   @override
   String get guestPassSell => 'Sell a pass';
@@ -42303,6 +42334,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get membersTitle => 'Members & plans';
+
+  @override
+  String membershipFirstPrice(String from, String to, String next) {
+    return 'The first price covers $from to $to, and from $next the price is asked again every month.';
+  }
 
   @override
   String get messageInfo => 'Message info';
@@ -58478,6 +58514,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This item has variants: name which one (colour, size) to move, sell or count. Nothing was changed.';
 
   @override
+  String get refusalSubscriptionNotEnded =>
+      'This subscription can no longer be ended: it is over or not known here. Open the page again.';
+
+  @override
   String get refusalSupplierContact =>
       'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.';
 
@@ -62953,7 +62993,33 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sellMembershipFromNext(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String get sellMembershipFromToday => 'From today';
+
+  @override
+  String get sellMembershipStart => 'When it starts';
+
+  @override
   String get sellPassPaidLater => 'Valid at once, paid later';
+
+  @override
+  String sellPassPaidLaterFrom(String date) {
+    return 'Valid from $date, paid later';
+  }
+
+  @override
+  String sellPassPaidLaterFromHint(String date) {
+    return 'The pass counts from $date, even if its invoice is not paid by then. Say why: the reason is kept with the pass.';
+  }
+
+  @override
+  String sellPassPaidLaterFromNote(String date) {
+    return 'An invoice is issued for the chosen product. The pass is valid from $date, and its invoice is paid later.';
+  }
 
   @override
   String get sellPassPaidLaterHint =>
@@ -66279,7 +66345,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionSubscriptionHowToChange =>
-      'To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.';
+      'You can end a subscription here yourself. To pause one, ask the business: it makes the change, and billing follows it.';
+
+  @override
+  String sessionSubscriptionInvoicedUntil(String date) {
+    return 'Invoiced until $date';
+  }
 
   @override
   String sessionSubscriptionNext(String month) {
@@ -66297,6 +66368,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String sessionSubscriptionPrice(String price) {
     return '$price a month';
+  }
+
+  @override
+  String sessionSubscriptionRunning(String month) {
+    return 'Month running: $month';
   }
 
   @override

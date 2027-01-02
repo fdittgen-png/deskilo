@@ -6340,6 +6340,7 @@
   "classBookedTitle": "Su plaza está reservada",
   "classBookedZone": "Horas en la zona horaria del negocio ({zone})",
   "classBuyAction": "Comprar para esta clase",
+  "classBuyBusinessIncomplete": "Esta clase no se puede vender por el momento: el negocio primero tiene que completar sus propios datos para la factura. Pregunte al negocio.",
   "classBuyBuyerMissing": "A la factura aún le falta: {fields}.",
   "classBuyBuyerName": "nombre o empresa",
   "classBuyCancelPolicy": "{hours, plural, one{Cancelación gratuita hasta {hours} hora antes de la clase} other{Cancelación gratuita hasta {hours} horas antes de la clase}}",
@@ -10390,6 +10391,10 @@
   "endMembershipWhyBoth": "Se propone sí porque aún hay una factura pendiente y un pedido en curso.",
   "endMembershipWhyInvoice": "Se propone sí porque aún hay una factura pendiente.",
   "endMembershipWhyOrder": "Se propone sí porque aún hay un pedido en curso.",
+  "endOwnSubscriptionQuestion": "¿Terminar el abono {name}? Su último día es el {date}. No hace falta dar ningún motivo. Lo pagado sigue siendo válido hasta entonces. Un mes ya facturado después de ese día se abona, salvo si hay una clase reservada con él.",
+  "endSubscription": "Terminar el abono",
+  "endSubscriptionDone": "El abono termina el {date}.",
+  "endSubscriptionQuestion": "¿Terminar el abono {name}? Su último día es el {date}. Lo pagado sigue siendo válido hasta entonces y no se pide ningún mes más. Un mes ya facturado después de ese día se abona, salvo si hay una clase reservada con él.",
   "engagementBilledOn": "Facturado en",
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
@@ -14370,6 +14375,7 @@
   "guestPassProblemNoOffer": "Elija un pase.",
   "guestPassProblemNoSeat": "Elija un puesto.",
   "guestPassProblemOfferUnavailable": "Este pase ya no está a la venta. Elija otro pase.",
+  "guestPassProblemSeatTaken": "Este puesto está ocupado en el horario del pase. Elija otro puesto u otro horario.",
   "guestPassProblemSeatUnavailable": "Esta plaza ya no se puede reservar. Elija otra plaza.",
   "guestPassRevokeCancelled": "{count, plural, =0{Ninguna reserva cancelada} one{{count} reserva cancelada} other{{count} reservas canceladas}}",
   "guestPassRevokeConfirmBody": "Se cancelan sus reservas aún no empezadas; los días ya empezados se mantienen. No se mueve dinero: corrija la factura en su página, con una nota de abono o una anulación.",
@@ -14385,6 +14391,7 @@
   "guestPassSaleIntro": "El nombre y los datos de contacto del invitado figuran en la factura. El invitado no se convierte en miembro.",
   "guestPassSaveFailed": "No se pudo guardar el pase.",
   "guestPassSeat": "Puesto",
+  "guestPassSeatTaken": "{place} (ocupado a esa hora)",
   "guestPassSell": "Vender un pase",
   "guestPassSold": "Pase vendido: {total}, facturado a {name}.",
   "guestPassState": "Estado",
@@ -21543,6 +21550,7 @@
   "membersTabPlan": "Plan",
   "membersTabProfile": "Perfil",
   "membersTitle": "Miembros y planes",
+  "membershipFirstPrice": "El primer precio cubre del {from} al {to}, y a partir del {next} el precio se pide cada mes.",
   "messageInfo": "Info del mensaje",
   "@messageInfo": {
     "description": "workspace groups: rename, description, admins, info"
@@ -27991,6 +27999,7 @@
   "@refusalStockVariant": {
     "description": "#4169 (0837) DKG12: an item with variants moved, sold or counted without naming one."
   },
+  "refusalSubscriptionNotEnded": "Este abono ya no se puede terminar: ha acabado o no se conoce aquí. Abra la página de nuevo.",
   "refusalSupplierContact": "No se puede guardar este contacto de proveedor: compruebe su nombre, su rol y su correo electrónico, o pida al propietario que recupere un rol retirado.",
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
@@ -31089,7 +31098,13 @@
       }
     }
   },
+  "sellMembershipFromNext": "A partir del {date}",
+  "sellMembershipFromToday": "Desde hoy",
+  "sellMembershipStart": "Comienzo",
   "sellPassPaidLater": "Válido enseguida, pagado más tarde",
+  "sellPassPaidLaterFrom": "Válido a partir del {date}, pagado más tarde",
+  "sellPassPaidLaterFromHint": "El bono cuenta a partir del {date}, aunque su factura no esté pagada todavía. Indique por qué: el motivo se guarda con el bono.",
+  "sellPassPaidLaterFromNote": "Se emite una factura por el producto elegido. El bono es válido a partir del {date} y su factura se paga más tarde.",
   "sellPassPaidLaterHint": "El bono cuenta desde hoy, antes de que se pague su factura. Indique por qué: el motivo se guarda con el bono.",
   "sellPassPaidLaterNote": "Se emite una factura por el producto elegido. El bono es válido enseguida y su factura se paga más tarde.",
   "sellerFactsAnswerRequired": "Elija una de las tres respuestas.",
@@ -32551,10 +32566,11 @@
       }
     }
   },
-  "sessionSubscriptionHowToChange": "Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.",
+  "sessionSubscriptionHowToChange": "Aquí puede terminar usted mismo un abono. Para una pausa, pregunte al negocio: hace el cambio y la facturación lo sigue.",
   "@sessionSubscriptionHowToChange": {
     "description": "#3633 what I hold"
   },
+  "sessionSubscriptionInvoicedUntil": "Facturado hasta el {date}",
   "sessionSubscriptionNext": "Próximo mes facturado: {month}",
   "@sessionSubscriptionNext": {
     "description": "#3633 what I hold",
@@ -32586,6 +32602,7 @@
       }
     }
   },
+  "sessionSubscriptionRunning": "Mes en curso: {month}",
   "sessionSubscriptionsSection": "Abonos mensuales",
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"

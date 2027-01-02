@@ -81,7 +81,7 @@ class _Shop implements ClassDirectory {
 
   @override
   Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
-      {required String requestId, PersonalInfo? buyer}) async {
+      {required String requestId, PersonalInfo? buyer, bool monthly = false}) async {
     buyers.add(buyer);
     calls.add('buy $session $product');
     requests.add(requestId);

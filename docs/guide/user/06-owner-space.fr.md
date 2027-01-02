@@ -1010,7 +1010,7 @@ Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise
 
 1. Ouvrez **Cours** et touchez **Mes cartes et abonnements**, ou choisissez-le dans le menu à trois points de [Mes finances](app:/me/data?view=finances).
 2. Chaque carte montre les séances restantes sur celles vendues, et le jour jusqu'auquel elle est valable ; un abonnement avec un quota montre les séances utilisées cette semaine ou ce mois-ci.
-3. Sous **Abonnements mensuels**, chacun montre son prix par mois, le prochain mois facturé, et le jour où une suspension, une résiliation ou une fin prend effet.
+3. Sous **Abonnements mensuels**, chacun montre son prix par mois, le mois en cours, le prochain mois facturé, et le jour où une suspension, une résiliation ou une fin prend effet. **Mettre fin à l'abonnement** l'arrête avec le mois en cours, sans raison à donner ; la question indique le dernier jour.
 
 **Bon à savoir**
 
@@ -1352,7 +1352,7 @@ Une personne que vous avez seulement facturée jusqu'ici est trouvée aussi quan
 1. Ouvrez **Clientèle** depuis le menu, dans le groupe du studio.
 2. Saisissez une partie d'un nom dans le filtre pour trouver quelqu'un, ou touchez **Détient quelque chose** pour garder ceux qui détiennent une carte ou un abonnement en ce moment.
 3. Touchez l'en-tête d'une colonne pour trier : **Jusqu'au** met en haut ce qui finit en premier.
-4. Pour vendre avant toute réservation, touchez **Vendre une carte**. Saisissez le nom du client et choisissez-le, choisissez le produit (chacun montre son prix TVA comprise et ce qu'il donne), puis touchez **Vendre une carte**. La facture est émise, et la carte compte dès qu'elle est payée.
+4. Pour vendre avant toute réservation, touchez **Vendre une carte**. Saisissez le nom du client et choisissez-le, choisissez le produit (chacun montre son prix TVA comprise et ce qu'il donne), puis touchez **Vendre une carte**. La facture est émise, et la carte compte dès qu'elle est payée. Un abonnement avec un prix se vend au mois : choisissez s'il commence aujourd'hui ou le premier du mois suivant, et lisez quels jours le premier prix couvre.
 5. Pour une nouvelle personne, touchez **Nouveau client** (sur un téléphone, sous ⋮) et réservez son premier cours ou rendez-vous. Elle est ensuite dans la liste, et vous pouvez lui vendre une carte.
 6. Pour sa facture, ouvrez la personne et touchez **Adresse et informations fiscales** : le formulaire de sa fiche existante s’ouvre. Une personne qui a un compte tient les deux dans son propre profil, et la page le dit.
 
@@ -1360,8 +1360,9 @@ Une personne que vous avez seulement facturée jusqu'ici est trouvée aussi quan
 
 - L'équipe qui a **Gérer les réservations des autres** ou **Gérer les services et forfaits** voit tous les clients : une personne apparaît dès qu'elle est inscrite à une séance ou détient quelque chose. Sous **Détient**, une carte montre les séances restantes, une carte suspendue le jour où sa suspension finit, et une carte vendue et pas encore payée le dit.
 - Un praticien avec **Voir les listes de présence des cours**, **Pointer les présences aux cours** ou **Réserver des rendez-vous pour mes clients** ne voit que ses propres clients, avec leur dernière visite avec lui. Il ne voit rien de ce qu'un client détient, ni annulation tardive ni absence.
+- Sur la page d'un client, chaque abonnement mensuel montre le mois en cours et le suivant ; qui peut émettre les factures y met fin avec **Mettre fin à l'abonnement**, et la question indique le dernier jour.
 - La colonne **Restant** et le filtre **Avec un montant ouvert** n'apparaissent que pour qui a **Consulter les finances de l'espace** ou **Émettre les factures et rapprocher les paiements**. Chaque devise a sa propre ligne ; des montants en deux devises ne sont jamais additionnés.
-- Un produit manquant se crée depuis la vente avec **Nouvelle carte ou abonnement**, si vous pouvez gérer les prestations. Une vente émet une facture : tant que les factures aux clients sont désactivées, elle est refusée et le dit. Si la connexion tombe, touchez **Vendre une carte** à nouveau : elle n'est vendue qu'une fois.
+- Un produit manquant se crée depuis la vente avec **Nouvelle carte ou abonnement**, si vous pouvez gérer les prestations. Une vente émet une facture : tant que les factures aux clients sont désactivées, elle est refusée et le dit. Elle est aussi refusée tant que les informations de l'établissement pour les factures sont incomplètes, et nomme ce qui manque. Si la connexion tombe, touchez **Vendre une carte** à nouveau : elle n'est vendue qu'une fois.
 - Qui gère la facturation trouve aussi **Valable tout de suite, payée plus tard** dans la vente. Utilisez-le quand vous facturez d'abord et êtes payé ensuite, par exemple par un employeur en fin de mois : la carte compte dès le jour de la vente, sa facture reste ouverte, et le motif indiqué est conservé avec la carte. Laissez-le désactivé quand la personne paie maintenant ou en ligne : la carte compte alors une fois payée.
 - La facture d'une carte et celle d'un mois d'abonnement sont dues selon les conditions de paiement du client, ou à défaut selon celles de votre entreprise. Payée tout de suite à l'accueil, elle est réglée, quel que soit le jour indiqué.
 - Quand la facture d'une carte est annulée, ou que des avoirs la rendent en entier, la carte prend fin : elle ne paie plus rien, et les visites faites avec elle restent dans l'historique. Les places réservées avec elle pour plus tard restent réservées, et vous décidez de leur sort. Une facture créditée en partie ne change rien.

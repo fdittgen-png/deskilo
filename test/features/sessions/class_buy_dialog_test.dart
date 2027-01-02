@@ -5,11 +5,14 @@
 // refusal, which made nothing, is followed by a new request.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/presentation/class_buy_dialog.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -35,7 +38,7 @@ class _Shop implements ClassDirectory {
 
   @override
   Future<ClassBuyOutcome> buy(String workspace, String session, String? product,
-      {required String requestId, PersonalInfo? buyer}) async {
+      {required String requestId, PersonalInfo? buyer, bool monthly = false}) async {
     asked.add((request: requestId, pass: product));
     if (failures.isNotEmpty) throw failures.removeAt(0);
     return ClassBuyOutcome(
@@ -52,16 +55,22 @@ class _Shop implements ClassDirectory {
 Finder _key(String k) => find.byKey(ValueKey(k));
 
 /// The dialog over [shop], its offer read.
-Future<void> _open(WidgetTester tester, _Shop shop) async {
+/// Read by a customer, or with [ofTheBusiness] by somebody who may change the details of the business.
+Future<void> _open(WidgetTester tester, _Shop shop, {bool ofTheBusiness = false}) async {
   await pumpApp(
     tester,
+    overrides: [
+      myPermissionsProvider.overrideWithValue({if (ofTheBusiness) WorkspacePermission.workspaceSettings}),
+    ],
     Scaffold(
       body: ClassBuyDialog(
         directory: shop,
         row: ClassListing(id: 'c1', workspace: 'ws-1', service: 'Pilates', name: 'Studio', start: _now, end: _now, capacity: 6, left: 2),
         format: const AppFormat(locale: 'en', currencyCode: 'EUR'),
         now: () => _now,
+        today: () => _now,
         onPay: (_) {},
+        ofTheBusiness: ofTheBusiness,
       ),
     ),
   );
@@ -74,7 +83,41 @@ Future<void> _buy(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// The server's refusal of an invoice that lacks [facts].
+PostgrestException _lacks(String facts) =>
+    PostgrestException(message: 'invoice_essentials_missing', code: DkCode.dki01, details: facts);
+
 void main() {
+  for (final facts in ['seller_address', 'seller_region,buyer_name', 'invoice_feature_disabled']) {
+    testWidgets('a customer is told that the business must complete its details, without the list: $facts', (tester) async {
+      await _open(tester, _Shop([_lacks(facts)]));
+      await _buy(tester);
+      expect(find.textContaining('the business first has to complete its own details'), findsOneWidget);
+      expect(find.textContaining('postal address'), findsNothing);
+      expect(_key('invoice-missing-essentials'), findsNothing);
+      expect(_key('inline-banner-action'), findsNothing);
+    });
+  }
+
+  testWidgets('a customer whose own details are missing is asked to check them', (tester) async {
+    await _open(tester, _Shop([_lacks('buyer_capacity_unknown')]));
+    await _buy(tester);
+    expect(find.textContaining('Check your address and tax number'), findsOneWidget);
+  });
+
+  testWidgets('who may change the business reads what is missing and the way to it, then buys', (tester) async {
+    final shop = _Shop([_lacks('seller_region,seller_address')]);
+    await _open(tester, shop, ofTheBusiness: true);
+    await _buy(tester);
+    expect(find.textContaining("The business's postal address"), findsOneWidget);
+    expect(_key('inline-banner-action'), findsOneWidget);
+    expect(find.textContaining('ask the business'), findsNothing);
+
+    await _buy(tester);
+    expect(_key('invoice-missing-essentials'), findsNothing);
+    expect(_key('class-buy-time-left'), findsOneWidget);
+  });
+
   testWidgets('bought again after a timeout, it is the same request', (tester) async {
     final shop = _Shop([TimeoutException('no answer')]);
     await _open(tester, shop);

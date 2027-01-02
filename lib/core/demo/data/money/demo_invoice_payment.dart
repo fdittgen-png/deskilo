@@ -20,6 +20,9 @@ class DemoInvoicePayments {
 
   final DemoMoney _m;
 
+  /// The id of the payment request that [requestId] files.
+  static String eventIdOf(String requestId) => 'evt-invoice-payment-$requestId';
+
   /// What each request asked and was answered.
   final _answered = <String, ({String asked, InvoicePaymentTaken answer})>{};
 
@@ -84,7 +87,7 @@ class DemoInvoicePayments {
     final paidOn = payment.paidOn ?? DateTime(now.year, now.month, now.day);
     final note = payment.note.trim();
     final requests = _m.eventRepository;
-    final id = 'evt-invoice-payment-${payment.requestId}';
+    final id = eventIdOf(payment.requestId);
     final event = requests?.invoicePayment(
       id: id,
       customerId: invoice.memberId,

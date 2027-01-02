@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.class_buy_v1(p_workspace uuid, p_request_id uuid, p_session uuid, p_product uuid, p_buyer jsonb DEFAULT NULL::jsonb)
+CREATE OR REPLACE FUNCTION public.class_buy_v1(p_workspace uuid, p_request_id uuid, p_session uuid, p_product uuid, p_buyer jsonb DEFAULT NULL::jsonb, p_monthly boolean DEFAULT false)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -45,7 +45,7 @@ begin
   -- the details a guest confirmed belong to the request; a member's purchase reads their own profile and ignores them
   v_buyer := case when v_guest then public.billing_party_clean(p_buyer) end;
   v_done := public.session_request_begin(p_workspace, p_request_id, 'book',
-    md5(concat_ws('|', 'class_buy', actor, p_session, coalesce(p_product::text, 'none'), md5(v_buyer::text))));
+    md5(concat_ws('|', 'class_buy', actor, p_session, coalesce(p_product::text, 'none'), md5(v_buyer::text), case when p_monthly then 'monthly' end)));
   if v_done is not null then
     return v_done;
   end if;
@@ -188,8 +188,8 @@ begin
   -- now and not when the payment starts: the payment path (an online claim, a transfer matched to it) pays an issued
   -- invoice, never a draft, so the caps above bound how many a person can cause. The sale's request id is the
   -- purchase's own, per buyer: a client's request id never names another sale.
-  v_sale := public.session_entitlement_sell_core(p_workspace, md5('class_buy_sale:' || p_request_id::text || actor::text)::uuid,
-                                                 v_who.id, v_p.id, null, v_who);
+  v_sale := public.session_entitlement_sell_from(p_workspace, md5('class_buy_sale:' || p_request_id::text || actor::text)::uuid,
+                                                 v_who.id, v_p.id, null, v_who, null, p_monthly);
   insert into public.session_place_purchases (workspace_id, session_id, booking_id, entitlement_id, invoice_id, request_id,
                                               amount_minor, currency, hold_until)
   select p_workspace, v_s.id, v_b.id, (v_sale ->> 'entitlement_id')::uuid, i.id, p_request_id, i.total_cents, i.currency,

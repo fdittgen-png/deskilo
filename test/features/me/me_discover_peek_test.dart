@@ -63,7 +63,7 @@ class _NoClasses implements ClassDirectory {
   Future<ClassBuyOffer> offer(String workspace, String session) => throw UnimplementedError('the peek never buys a class');
 
   @override
-  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId, PersonalInfo? buyer}) =>
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId, PersonalInfo? buyer, bool monthly = false}) =>
       throw UnimplementedError('the peek never buys a class');
 
   @override

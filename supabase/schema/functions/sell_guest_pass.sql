@@ -22,6 +22,7 @@ declare
   v_day int;
   v_invoice uuid;
   v_payment uuid;
+  v_taken jsonb;
   v_pass uuid;
   v_seller uuid;
 begin
@@ -135,8 +136,13 @@ begin
             (p_starts_at at time zone v_tz)::date, v_vat, 'general');
     v_invoice := public.create_invoice(p_workspace_id, v_member, v_period, null, true, 'full');
     if p_paid then
-      v_payment := public.record_payment(p_workspace_id, v_member, v_amount, v_offer.name,
-                                         coalesce(p_method, ''), (public.business_now(p_workspace_id) at time zone v_tz)::date, v_period);
+      -- Taken on the invoice, for what it asks: confirmed, it settles the invoice here; waiting for a second person, it
+      -- names the invoice and settles it when that person says yes. Refused, it takes the whole sale back.
+      v_taken := public.take_invoice_payment_v1(p_workspace_id, v_invoice, public.invoice_still_due_cents(v_invoice)::int,
+                                                coalesce(p_method, ''), null, v_offer.name, p_request_id);
+      -- a booked payment is told by its credit; one that waits by its own request
+      v_payment := coalesce((select l.event_id from public.ledger_entries l where l.id = (v_taken ->> 'payment_id')::uuid),
+                            (v_taken ->> 'waiting_event_id')::uuid);
     end if;
   end if;
 

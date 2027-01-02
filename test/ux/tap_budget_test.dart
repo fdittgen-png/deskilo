@@ -397,7 +397,7 @@ class _PaidClass implements ClassDirectory {
   Future<ClassBuyOffer> offer(String workspace, String session) => throw UnimplementedError('this journey books, it does not buy');
 
   @override
-  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId, PersonalInfo? buyer}) =>
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId, PersonalInfo? buyer, bool monthly = false}) =>
       throw UnimplementedError('this journey books, it does not buy');
 
   @override

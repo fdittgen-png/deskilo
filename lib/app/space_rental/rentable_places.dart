@@ -63,7 +63,7 @@ final hiredRoomsProvider = FutureProvider.autoDispose.family<HiredRooms, String>
 
 /// Each floor with its plan, in the order of the floors; held until the plans of the floors are asked for. What could not be
 /// read the last time is asked for again.
-Future<List<({Level level, FloorPlan plan})>> _floors(Ref ref) => readToEnd(ref, () async {
+Future<List<({Level level, FloorPlan plan})>> floorsWithPlans(Ref ref) => readToEnd(ref, () async {
   readAgainIfFailed(ref, levelsProvider);
   final levels = await ref.watch(levelsProvider.future);
   for (final level in levels) {
@@ -75,13 +75,13 @@ Future<List<({Level level, FloorPlan plan})>> _floors(Ref ref) => readToEnd(ref,
 
 /// Every level of the business, its offices, their tables and their seats, in the plan's order.
 final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>(
-  (ref) async => placesOfFloors(await _floors(ref)),
+  (ref) async => placesOfFloors(await floorsWithPlans(ref)),
   name: 'rentablePlacesProvider',
 );
 
 /// The ids of the areas that are for parking.
 final parkingAreasProvider = FutureProvider.autoDispose<Set<String>>((ref) async => {
-  for (final floor in await _floors(ref))
+  for (final floor in await floorsWithPlans(ref))
     for (final office in floor.plan.offices)
       if (office.areaKind == AreaKind.parking) office.id,
 }, name: 'parkingAreasProvider');
@@ -94,7 +94,7 @@ Future<({List<Site> sites, List<Level> levels, List<RentablePlace> places, Set<S
 ) async {
   readAgainIfFailed(ref, sitesProvider);
   final sites = ref.watch(sitesProvider.future);
-  final read = _floors(ref);
+  final read = floorsWithPlans(ref);
   await Future.wait<Object?>([sites, read]);
   final floors = await read;
   return (

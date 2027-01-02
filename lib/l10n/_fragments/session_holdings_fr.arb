@@ -97,7 +97,7 @@
   "@sessionSubscriptionsSection": {
     "description": "#3633 what I hold"
   },
-  "sessionSubscriptionHowToChange": "Pour suspendre ou résilier un abonnement, adressez-vous à l'entreprise : elle fait le changement, et la facturation le suit.",
+  "sessionSubscriptionHowToChange": "Vous pouvez mettre fin vous-même à un abonnement ici. Pour une pause, demandez à l'entreprise : elle fait le changement et la facturation le suit.",
   "@sessionSubscriptionHowToChange": {
     "description": "#3633 what I hold"
   },
@@ -149,5 +149,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sessionSubscriptionRunning": "Mois en cours : {month}",
+  "sessionSubscriptionInvoicedUntil": "Facturé jusqu'au {date}",
+  "endSubscription": "Mettre fin à l'abonnement",
+  "endSubscriptionQuestion": "Mettre fin à l'abonnement {name} ? Son dernier jour est le {date}. Ce qui est payé reste valable jusque-là et aucun autre mois n'est demandé. Un mois déjà facturé après ce jour est crédité, sauf si un cours est réservé avec lui.",
+  "endSubscriptionDone": "L'abonnement prend fin le {date}.",
+  "endOwnSubscriptionQuestion": "Mettre fin à l'abonnement {name} ? Son dernier jour est le {date}. Vous n'avez pas à donner de raison. Ce qui est payé reste valable jusque-là. Un mois déjà facturé après ce jour est crédité, sauf si un cours est réservé avec lui.",
+  "refusalSubscriptionNotEnded": "Il n'est plus possible de mettre fin à cet abonnement : il est terminé ou inconnu ici. Ouvrez la page à nouveau."
 }

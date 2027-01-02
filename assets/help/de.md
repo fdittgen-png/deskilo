@@ -2962,6 +2962,9 @@ Ein Gast, der kein Mitglied ist, nimmt einen Platz für einen Tag oder einige St
 - Widerrufen storniert die Buchungen, die noch nicht begonnen haben. Die schon begonnenen Tage bleiben, und kein Geld bewegt sich: Korrigieren Sie die Rechnung des Gastes auf ihrer Seite, wenn ihm Geld zurücksteht.
 - **Widerrufen, Rechnung nicht korrigiert** listet die widerrufenen Pässe, deren Rechnung noch auf ihre Korrektur wartet; **Rechnung öffnen** bringt Sie dorthin.
 - Ein Stundenpass gilt für einen Tag; ein Tagespass dauert 1 bis 31 Tage.
+- Die Plätze stehen Etage für Etage; ein Platz, der in der Zeit des Passes gebucht oder gesperrt ist, ist gekennzeichnet und kann nicht gewählt werden.
+- Ein Pass mit **Am Empfang bezahlt** hinterlässt eine bezahlte Rechnung, der nichts mehr zuzuordnen ist.
+- Sind die Angaben des Unternehmens für Rechnungen unvollständig, wird der Verkauf abgelehnt, nennt, was fehlt, und zeigt, wo es eingetragen wird.
 
 **Siehe auch:** [Die Seite Verkauf](help:user.money.sales) · [Eine Rechnung verfolgen](help:user.invoicing.open)
 
@@ -6697,7 +6700,7 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 
 1. Öffnen Sie **Kurse** und tippen Sie auf **Meine Karten und Mitgliedschaften** oder wählen Sie es in [Meine Finanzen](app:/me/data?view=finances) hinter den drei Punkten.
 2. Jede Karte zeigt die übrigen von den verkauften Einheiten und den Tag, bis zu dem sie gilt; eine Mitgliedschaft mit Kontingent zeigt die in dieser Woche oder diesem Monat genutzten Einheiten.
-3. Unter **Monatliche Abonnements** zeigt jedes seinen Preis pro Monat, den nächsten abgerechneten Monat und den Tag, an dem eine Pause, eine Kündigung oder ein Ende wirkt.
+3. Unter **Monatliche Abonnements** zeigt jedes seinen Preis pro Monat, den laufenden Monat, den nächsten abgerechneten Monat und den Tag, an dem eine Pause, eine Kündigung oder ein Ende wirkt. **Abonnement beenden** beendet eines mit dem laufenden Monat, ohne Angabe eines Grundes; die Frage nennt den letzten Tag.
 
 **Gut zu wissen**
 
@@ -7027,7 +7030,7 @@ Auch wer bisher nur eine Rechnung von Ihnen bekommen hat, wird beim Buchen und b
 1. Öffnen Sie **Kunden** im Menü, in der Gruppe des Studios.
 2. Geben Sie einen Teil eines Namens in den Filter ein, um jemanden zu finden, oder tippen Sie auf **Besitzt etwas**, um nur die zu behalten, die gerade eine Karte oder eine Mitgliedschaft besitzen.
 3. Tippen Sie auf die Überschrift einer Spalte, um danach zu sortieren: **Bis** stellt das zuerst Endende nach oben.
-4. Um vor jeder Buchung zu verkaufen, tippen Sie auf **Karte verkaufen**. Geben Sie den Namen des Kunden ein und wählen Sie ihn, wählen Sie das Produkt (jedes zeigt seinen Preis mit MwSt. und was es enthält) und tippen Sie auf **Karte verkaufen**. Die Rechnung wird geschrieben, und die Karte zählt, sobald sie bezahlt ist.
+4. Um vor jeder Buchung zu verkaufen, tippen Sie auf **Karte verkaufen**. Geben Sie den Namen des Kunden ein und wählen Sie ihn, wählen Sie das Produkt (jedes zeigt seinen Preis mit MwSt. und was es enthält) und tippen Sie auf **Karte verkaufen**. Die Rechnung wird geschrieben, und die Karte zählt, sobald sie bezahlt ist. Eine Mitgliedschaft mit Preis wird monatlich verkauft: Wählen Sie, ob sie heute oder am Ersten des nächsten Monats beginnt, und lesen Sie, welche Tage der erste Preis abdeckt.
 5. Für jemand Neues tippen Sie auf **Neuer Kunde** (am Telefon unter ⋮) und buchen den ersten Kurs oder Termin. Danach steht die Person in der Liste, und Sie können ihr eine Karte verkaufen.
 6. Für die Rechnung öffnen Sie die Person und tippen auf **Adresse und Steuerangaben**: Es öffnet sich das Formular des vorhandenen Eintrags. Wer ein Konto hat, pflegt beides im eigenen Profil, und die Seite sagt es.
 
@@ -7035,8 +7038,9 @@ Auch wer bisher nur eine Rechnung von Ihnen bekommen hat, wird beim Buchen und b
 
 - Mitarbeitende mit **Reservierungen anderer verwalten** oder **Services & Pakete verwalten** sehen alle Kunden: Eine Person erscheint, sobald sie für einen Termin gebucht ist oder etwas besitzt. Unter **Besitzt** zeigt eine Karte die übrigen Termine, eine pausierte den Tag, an dem die Pause endet, und eine verkaufte, noch nicht bezahlte sagt es.
 - Ein Praktiker mit **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** oder **Termine für meine Kunden buchen** sieht nur seine eigenen Kunden, mit ihrem letzten Besuch bei ihm. Er sieht nichts davon, was ein Kunde besitzt, keine späte Absage und kein Nichterscheinen.
+- Auf der Seite eines Kunden zeigt jedes monatliche Abonnement den laufenden und den nächsten Monat; wer Rechnungen ausstellen darf, beendet es dort mit **Abonnement beenden**, und die Frage nennt den letzten Tag.
 - Die Spalte **Offen** und der Filter **Mit offenem Betrag** erscheinen nur für Personen mit **Workspace-Finanzen einsehen** oder **Rechnungen ausstellen & Zahlungen zuordnen**. Jede Währung steht in ihrer eigenen Zeile; Beträge in zwei Währungen werden nie addiert.
-- Ein fehlendes Produkt legen Sie im Verkauf mit **Neue Karte oder Mitgliedschaft** an, wenn Sie die Leistungen verwalten dürfen. Ein Verkauf schreibt eine Rechnung: Sind Rechnungen an Kunden ausgeschaltet, wird er abgelehnt und sagt es. Bricht die Verbindung ab, tippen Sie erneut auf **Karte verkaufen**: Es wird nur einmal verkauft.
+- Ein fehlendes Produkt legen Sie im Verkauf mit **Neue Karte oder Mitgliedschaft** an, wenn Sie die Leistungen verwalten dürfen. Ein Verkauf schreibt eine Rechnung: Sind Rechnungen an Kunden ausgeschaltet, wird er abgelehnt und sagt es. Er wird auch abgelehnt, solange die eigenen Angaben des Unternehmens für Rechnungen unvollständig sind, und nennt, was fehlt. Bricht die Verbindung ab, tippen Sie erneut auf **Karte verkaufen**: Es wird nur einmal verkauft.
 - Wer die Abrechnung verwaltet, findet beim Verkauf auch **Sofort gültig, später bezahlt**. Nutzen Sie es, wenn Sie zuerst die Rechnung stellen und später bezahlt werden, zum Beispiel von einem Arbeitgeber am Monatsende: Die Karte gilt ab dem Tag des Verkaufs, ihre Rechnung bleibt offen, und der angegebene Grund wird bei der Karte festgehalten. Lassen Sie es aus, wenn die Person jetzt oder online bezahlt: Dann gilt die Karte, sobald sie bezahlt ist.
 - Die Rechnung einer Karte und die für einen Monat einer Mitgliedschaft sind nach den Zahlungsbedingungen des Kunden fällig, sonst nach denen Ihres Unternehmens. Wird sie sofort am Empfang bezahlt, ist sie beglichen, welcher Tag auch darauf steht.
 - Wird die Rechnung einer Karte storniert oder durch Gutschriften ganz zurückgenommen, endet die Karte: Sie bezahlt nichts mehr, und die Besuche mit ihr bleiben im Verlauf. Plätze, die für später mit ihr gebucht sind, bleiben gebucht, und Sie entscheiden darüber. Eine teilweise gutgeschriebene Rechnung ändert nichts.

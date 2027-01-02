@@ -36,6 +36,7 @@ import '../features/projects/providers/member_time_providers.dart';
 import '../features/projects/providers/project_providers.dart';
 import '../features/projects/providers/realtime_invalidations.dart';
 import '../features/reservations/providers/realtime_invalidations.dart';
+import '../features/sessions/providers/realtime_invalidations.dart';
 import '../features/stock/providers/realtime_invalidations.dart';
 import '../features/take_on/providers/realtime_invalidations.dart';
 import '../features/workspace/providers/realtime_invalidations.dart';
@@ -83,6 +84,7 @@ final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
     customerContactsProvider,
     customerVatNumbersProvider,
   ]),
+  ...sessionsInvalidations,
   ...stockInvalidations,
   ...takeOnInvalidations,
   ...workspaceInvalidations,

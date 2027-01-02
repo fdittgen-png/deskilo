@@ -395,6 +395,9 @@ Un invitado que no es miembro ocupa un puesto un día o unas horas, paga en rece
 - Revocar anula las reservas que aún no han empezado. Los días ya empezados se quedan, y no se mueve dinero: corrija la factura del invitado en su página si hay que devolverle dinero.
 - **Revocados, factura sin corregir** lista los pases revocados cuya factura aún espera su corrección; **Abrir la factura** le lleva a ella.
 - Un pase por horas vale para un día; un pase por días dura de 1 a 31 días.
+- Los puestos aparecen planta por planta; el que está reservado o cerrado en el horario del pase se señala y no se puede elegir.
+- Un pase marcado como **Pagado en recepción** deja una factura pagada, sin nada más que conciliar.
+- Si los datos del negocio para las facturas están incompletos, la venta se rechaza, nombra lo que falta y muestra dónde se introduce.
 
 **Véase también:** [La página Ventas](help:user.money.sales) · [Seguir una factura](help:user.invoicing.open)
 

@@ -138,7 +138,7 @@ insert into stops_on_argument values
   ('session_business_cancel_offer_v1(uuid,uuid)'),
   ('session_cancel_for_business_v1(uuid,uuid,uuid,bigint)'),
   ('session_check_in_me_v1(uuid,uuid,uuid)'),
-  ('session_entitlement_sell_v1(uuid,uuid,uuid,uuid,text,text)'),
+  ('session_entitlement_sell_v1(uuid,uuid,uuid,uuid,text,text,date)'),
   ('session_join_request_withdraw_v1(uuid,uuid,uuid)'),
   ('session_late_check_in_v1(uuid,uuid,uuid)'),
   ('session_substitute_request_v1(uuid,uuid,uuid,text)'),

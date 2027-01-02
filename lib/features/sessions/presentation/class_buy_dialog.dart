@@ -20,15 +20,18 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../money/application/refused_invoice.dart';
 import '../../money/domain/late_deposits.dart' show LateDepositState;
 import '../../money/domain/passes_by_activity.dart';
 import '../../money/domain/withdrawal_notices.dart' show WithdrawalTerms;
 import '../../money/presentation/widgets/pass_group_heading.dart';
+import '../../money/presentation/widgets/refused_invoice_notice.dart';
 import '../../money/presentation/widgets/withdrawal_words.dart';
 import '../../profile/domain/personal_info.dart';
 import '../providers/class_directory_provider.dart';
 import 'class_booked_dialog.dart' show classBookedWords;
 import 'class_buyer_form.dart';
+import 'session_subscription_words.dart';
 
 /// The purchase of a place in [row], over [directory]. Pops a [ClassBuyOutcome] once the class is booked directly, and
 /// nothing otherwise: a held place is shown here until the person pays it ([onPay], which takes them to their invoices)
@@ -40,8 +43,10 @@ class ClassBuyDialog extends StatefulWidget {
     required this.row,
     required this.format,
     required this.now,
+    required this.today,
     required this.onPay,
     this.grouped,
+    this.ofTheBusiness = false,
   });
 
   final ClassDirectory directory;
@@ -51,12 +56,19 @@ class ClassBuyDialog extends StatefulWidget {
   /// The clock the time left is read against.
   final DateTime Function() now;
 
+  /// The day of the business that sells: a membership bought starts then.
+  final DateTime Function() today;
+
   /// Takes the person to the invoice of [purchase], to pay it through the payment path.
   final void Function(ClassPurchase purchase) onPay;
 
   /// The passes on offer under the activity each is for; null where the activities of the business are not known, as in
   /// the directory: the passes then stand in one list.
   final List<PassGroup<ClassPassOption>> Function(List<ClassPassOption> passes)? grouped;
+
+  /// Whether the person who buys may change the details of the business that sells: they read which facts its invoice lacks
+  /// and where to enter them. Any other buyer is told only that the business has to complete its details.
+  final bool ofTheBusiness;
 
   @override
   State<ClassBuyDialog> createState() => _ClassBuyDialogState();
@@ -67,6 +79,9 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
   ClassPurchase? pending;
   String? chosen;
   String? problem;
+
+  /// What the business's invoice was refused for, where the person who buys can enter it; else empty.
+  List<String> lacking = const [];
 
   /// The buyer a guest confirmed here, kept so a refused purchase asks nothing twice.
   PersonalInfo? buyer;
@@ -98,6 +113,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
       setState(() {
         busy = true;
         problem = null;
+        lacking = const [];
       });
     }
     Object? failure;
@@ -113,6 +129,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
       if (buys) unanswered = failure != null && writeMayBeSaved(failure, earlier: unanswered);
       if (failure == null) return;
       problem = buys && unanswered ? context.l10n.sessionBookingLost : refusal(failure);
+      if (widget.ofTheBusiness) lacking = invoiceFactsMissingIn(failure);
       if (buys && !unanswered) request = newRequestId();
     });
   }
@@ -125,11 +142,17 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
     chosen = next.products.firstOrNull?.id;
   }
 
-  /// Why the server refused, in words; an invoice it could not issue (DKI01) is said of the buyer's details, which is
-  /// what the person can change.
-  String refusal(Object error) => refusalCodeOf(error).code == DkCode.dki01
-      ? context.l10n.classBuyNotInvoiceable
-      : knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed;
+  /// Why the server refused, in words. An invoice it could not issue (DKI01) is said of the business where the business
+  /// holds it back, else of the buyer's details, which is what the person can change.
+  String refusal(Object error) {
+    final l10n = context.l10n;
+    final invoice = refusalCodeOf(error).code == DkCode.dki01;
+    if (invoice && widget.ofTheBusiness && invoiceFactsMissingIn(error).isNotEmpty) return l10n.invoiceEssentialsRefused;
+    if (invoice && !widget.ofTheBusiness) {
+      return invoiceHeldByBusiness(error) ? l10n.classBuyBusinessIncomplete : l10n.classBuyNotInvoiceable;
+    }
+    return knownRefusalText(l10n, error) ?? l10n.sessionBookingFailed;
+  }
 
   /// Buys [pass]: a member at once, a guest once they confirmed who the invoice names. Closing that form buys nothing.
   /// A purchase without an answer is sent again as it was, and asks nothing.
@@ -143,10 +166,10 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
   }
 
   /// Buys [product] (null books the class with what the person holds), invoiced to [buyer] when a guest
-  /// named one: a direct booking closes the dialog with its outcome, a held place stays shown here to be paid.
+  /// named one; a membership is bought by the month, as the dialog said under it: a direct booking closes the dialog with its outcome, a held place stays shown here to be paid.
   Future<void> buy(String? product, {PersonalInfo? buyer}) => ask('a class purchase was not made', buys: true, () async {
     final outcome = await widget.directory.buy(widget.row.workspace, widget.row.id, product,
-        requestId: request, buyer: buyer);
+        requestId: request, buyer: buyer, monthly: offer?.products.any((p) => p.id == product && p.monthly) ?? false);
     if (!mounted) return;
     if (outcome.purchase == null) Navigator.of(context).pop(outcome);
     pending = outcome.purchase;
@@ -185,6 +208,13 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
                 child: Text(problem, key: const ValueKey('class-buy-problem'),
                     style: TextStyle(color: Theme.of(context).colorScheme.error)),
               ),
+            RefusedInvoiceNotice(
+              missing: lacking,
+              onFilled: () => setState(() {
+                lacking = const [];
+                problem = null;
+              }),
+            ),
           ],
         ),
       ),
@@ -236,6 +266,7 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
         Text(l.classBuyPass, style: Theme.of(context).textTheme.labelLarge),
         ...passes(offer.products, chosen),
         if (chosen != null) spoken(l.classBuyTotal(format.money(chosen.priceMinor, currency: chosen.currency)), 'class-buy-total'),
+        if (chosen != null && chosen.monthly) spoken(membershipFirstPriceText(l, format, widget.today()), 'class-buy-first-month'),
         Text(l.classBuyCancelPolicy(offer.cancelHours)),
         ...withdrawal(chosen),
         Text(l.classBuyHoldFor(offer.holdMinutes)),
@@ -257,13 +288,19 @@ class _ClassBuyDialogState extends State<ClassBuyDialog> {
         for (final p in group.passes)
           ChoiceChip(
             key: ValueKey('class-buy-pass-${p.id}'),
-            label: Text('${p.name} · ${widget.format.money(p.priceMinor, currency: p.currency)}'),
+            label: Text('${p.name} · ${price(p)}'),
             selected: p.id == chosen?.id,
             onSelected: busy || unanswered ? null : (_) => setState(() => this.chosen = p.id),
           ),
       ]),
     ],
   ];
+
+  /// The price of [pass], a month where it is asked every month.
+  String price(ClassPassOption pass) {
+    final amount = widget.format.money(pass.priceMinor, currency: pass.currency);
+    return pass.monthly ? context.l10n.sessionSubscriptionPrice(amount) : amount;
+  }
 
   /// Until when a withdrawal notice could be sent for [chosen], or that none can or no period is recorded; nothing where
   /// the server says nothing.

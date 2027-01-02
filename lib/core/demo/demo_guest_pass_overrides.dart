@@ -82,6 +82,13 @@ DemoGuestPasses demoGuestPasses(DemoFixture fixture, DemoSpaceKey key) {
       maySell: () => rights.has(WorkspacePermission.issueInvoices),
       mayPrice: () => rights.has(WorkspacePermission.manageServices),
       floorPlanSeats: () => parts.floorPlan.seats,
+      floorOf: (seat) {
+        final plan = parts.floorPlan;
+        final desk = plan.desks.where((d) => d.id == seat.deskId).firstOrNull;
+        final office = plan.offices.where((o) => o.id == desk?.officeId).firstOrNull;
+        final level = plan.levels.where((l) => l.id == office?.levelId).firstOrNull;
+        return (name: level?.name ?? '', order: level?.sortOrder ?? 0);
+      },
       offers: _offers(key),
     ),
     rights,

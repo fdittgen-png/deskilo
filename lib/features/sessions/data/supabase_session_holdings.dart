@@ -43,7 +43,7 @@ class SupabaseSessionHoldings implements SessionHoldingsPort {
       'session_subscriptions_mine',
       () => _client
           .from('session_subscriptions')
-          .select('id, product, start_date, end_date, state, state_from, session_subscription_periods(period)')
+          .select('id, product, start_date, end_date, state, state_from, revision, session_subscription_periods(period)')
           .eq('workspace_id', workspaceId)
           .eq('member_id', memberId)
           .order('start_date', ascending: false)

@@ -51,5 +51,12 @@
   "refusalSessionGiveBackUpcoming": "Diese Buchung steht noch bevor: Bitte stornieren Sie sie stattdessen, dann wird ihr Termin zurückgegeben.",
   "refusalSessionGiveBackRefused": "Der Termin konnte nicht zurückgegeben werden.",
   "deskCustomerDetails": "Adresse und Steuerangaben",
-  "deskCustomerDetailsOwn": "Diese Person hat ein Konto und pflegt Adresse und Steuernummer im eigenen Profil."
+  "deskCustomerDetailsOwn": "Diese Person hat ein Konto und pflegt Adresse und Steuernummer im eigenen Profil.",
+  "membershipFirstPrice": "Der erste Preis gilt vom {from} bis zum {to}, und ab dem {next} wird der Preis jeden Monat neu verlangt.",
+  "sellMembershipStart": "Beginn",
+  "sellMembershipFromToday": "Ab heute",
+  "sellMembershipFromNext": "Ab {date}",
+  "sellPassPaidLaterFrom": "Gültig ab {date}, später bezahlt",
+  "sellPassPaidLaterFromHint": "Die Karte gilt ab {date}, auch wenn ihre Rechnung bis dahin nicht bezahlt ist. Geben Sie den Grund an: Er wird bei der Karte festgehalten.",
+  "sellPassPaidLaterFromNote": "Für das gewählte Produkt wird eine Rechnung ausgestellt. Die Karte ist ab {date} gültig, die Rechnung wird später bezahlt."
 }

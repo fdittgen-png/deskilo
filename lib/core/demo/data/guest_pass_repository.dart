@@ -4,8 +4,8 @@
 // does them: the seller needs issueInvoices, the space's passes need
 // manageServices; a sale writes a customer record of origin guest (no
 // account, no subscription), books the place day by day, charges the pass
-// and issues its own invoice to the guest, and files the payment as a
-// pending request when the money was taken. The same request id never
+// and issues its own invoice to the guest, and takes the payment on that
+// invoice when the money was taken at the desk. The same request id never
 // sells twice. Nothing leaves the visitor's session: no money moves.
 // #3829 — a revoked pass cancels its bookings not started yet, as
 // revoke_guest_pass (0749) does; the same request id never acts twice.
@@ -23,6 +23,7 @@ import '../../text/collation.dart';
 import '../demo_clock.dart';
 import 'booking_right_reservations.dart';
 import 'demo_money.dart';
+import 'money/demo_invoice_payment.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
 
@@ -37,6 +38,7 @@ class FakeGuestPassRepository implements GuestPassRepository {
     required this.maySell,
     required this.mayPrice,
     required this.floorPlanSeats,
+    this.floorOf = _noFloor,
     List<GuestPassOffer> offers = const [],
   }) : offerList = [...offers];
 
@@ -49,6 +51,12 @@ class FakeGuestPassRepository implements GuestPassRepository {
   final bool Function() maySell;
   final bool Function() mayPrice;
   final List<Seat> Function() floorPlanSeats;
+
+  /// The floor a seat stands on and its place among the floors.
+  final ({String name, int order}) Function(Seat seat) floorOf;
+
+  /// A plan without floors: the seats by their name alone.
+  static ({String name, int order}) _noFloor(Seat seat) => (name: '', order: 0);
   final List<GuestPassOffer> offerList;
   final Map<String, GuestPassSale> sales = {};
 
@@ -85,7 +93,12 @@ class FakeGuestPassRepository implements GuestPassRepository {
 
   @override
   Future<List<GuestPassPlace>> places(String workspaceId) async => [
-    for (final s in floorPlanSeats()) (seatId: s.id, label: s.name),
+    ...guestPassPlacesOf([
+      for (final s in floorPlanSeats())
+        switch (floorOf(s)) {
+          final floor => (seatId: s.id, name: s.name, floor: floor.name, floorOrder: floor.order),
+        },
+    ]),
   ];
 
   @override
@@ -237,14 +250,11 @@ class FakeGuestPassRepository implements GuestPassRepository {
         ),
       );
       if (draft.paid) {
-        paymentId = await DemoMemberAccountCommands(money).recordPayment(
-          workspaceId: workspaceId,
-          memberId: memberId,
-          amountCents: amount,
-          note: offer.name,
-          paidOn: at,
-          period: period,
+        // taken on the invoice, as the server takes it: the payment settles it, or names it while it waits
+        await money.invoiceCommands.takeInvoicePayment(
+          draft.paymentOn(invoiceId, workspaceId: workspaceId, requestId: requestId, amountCents: amount),
         );
+        paymentId = DemoInvoicePayments.eventIdOf(requestId);
       }
     }
     final sale = GuestPassSale(

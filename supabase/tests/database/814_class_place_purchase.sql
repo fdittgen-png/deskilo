@@ -541,8 +541,8 @@ select is((select format('%s %s %s %s', d.state, b.state, e.state, e.sessions_le
 
 -- ── the signatures, the setting off again, and a guest who joins ────────────────────────────────────────────────────
 select is(format('%s %s %s', to_regprocedure('public.class_buy_v1(uuid, uuid, uuid, uuid)') is null,
-                 has_function_privilege('authenticated', 'public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb)', 'execute'),
-                 has_function_privilege('anon', 'public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb)', 'execute')),
+                 has_function_privilege('authenticated', 'public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb, boolean)', 'execute'),
+                 has_function_privilege('anon', 'public.class_buy_v1(uuid, uuid, uuid, uuid, jsonb, boolean)', 'execute')),
           't t f', 'one purchase command, for signed-in people');
 do $$ begin
   update public.setting_values set value = 'false'::jsonb where workspace_id = pg_temp.u(101) and key = 'sessions.guest_purchases';

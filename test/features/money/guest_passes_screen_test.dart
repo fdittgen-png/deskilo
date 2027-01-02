@@ -4,9 +4,11 @@
 // and a sale through THE identity form with the pass in its extra
 // section: one Save sends the guest's identity, the place and the window.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/presentation/screens/guest_passes_screen.dart';
 import 'package:deskilo/features/money/providers/guest_pass_providers.dart';
+import 'package:deskilo/features/money/providers/guest_pass_taken_seam.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -27,6 +29,12 @@ const _workspace = Workspace(
 
 class _Passes implements GuestPassRepository {
   _Passes({this.records = const [], this.refused = const {}});
+
+  /// What the server answers the next sales with, one after the other; then it sells.
+  final saleRefusals = <Exception>[];
+
+  /// The places booked by somebody else.
+  Set<String> taken = const {};
 
   final sold = <({GuestPassDraft draft, Map<String, dynamic> guest, String requestId})>[];
 
@@ -60,6 +68,7 @@ class _Passes implements GuestPassRepository {
   Future<GuestPassSale> sell(String workspaceId,
       {required GuestPassDraft draft, required Map<String, dynamic> guest, required String requestId}) async {
     sold.add((draft: draft, guest: guest, requestId: requestId));
+    if (saleRefusals.isNotEmpty) throw saleRefusals.removeAt(0);
     return GuestPassSale(
       passId: 'p',
       memberId: 'g',
@@ -109,6 +118,7 @@ Future<void> _pump(WidgetTester tester, _Passes passes, Set<WorkspacePermission>
         myMemberProvider.overrideWith((ref) async => null),
         myPermissionsProvider.overrideWithValue(held),
         guestPassRepositoryProvider.overrideWithValue(passes),
+        guestPassTakenSeatsProvider.overrideWith((ref, _) async => passes.taken),
         memberLabelsProvider.overrideWithValue(const {'g1': 'Gale Guest', 'g2': 'Hal Host'}),
         // #3837 — the table reads the invoices beside the passes.
         invoicesProvider.overrideWith((ref) async => const []),
@@ -122,6 +132,30 @@ Future<void> _pump(WidgetTester tester, _Passes passes, Set<WorkspacePermission>
   );
   await tester.pumpAndSettle();
 }
+
+/// Presses [target], scrolled to first, and waits for what it does.
+Future<void> _press(WidgetTester tester, Finder target) async {
+  await tester.ensureVisible(target);
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
+/// Opens the sale and fills in the guest.
+Future<void> _guest(WidgetTester tester) async {
+  await _press(tester, find.byKey(const ValueKey('guest-pass-sell')));
+  await tester.enterText(find.byKey(const ValueKey('personal-info-first-name')), 'Gina');
+  await tester.enterText(find.byKey(const ValueKey('personal-info-last-name')), 'Guest');
+}
+
+/// Opens the sale and fills in the guest and the place.
+Future<void> _fill(WidgetTester tester) async {
+  await _guest(tester);
+  await _press(tester, find.byKey(const ValueKey('guest-pass-seat')));
+  await _press(tester, find.text('Ground · A1').last);
+}
+
+/// Presses the button that sells.
+Future<void> _save(WidgetTester tester) => _press(tester, find.byKey(const ValueKey('personal-info-save')));
 
 void main() {
   testWidgets('the passes are listed; pricing and selling follow the rights', (tester) async {
@@ -140,22 +174,12 @@ void main() {
   testWidgets('one Save sells: the guest from the identity form, the pass from its section', (tester) async {
     final passes = _Passes();
     await _pump(tester, passes, {WorkspacePermission.issueInvoices});
-    await tester.tap(find.byKey(const ValueKey('guest-pass-sell')));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byKey(const ValueKey('personal-info-first-name')), 'Gina');
-    await tester.enterText(find.byKey(const ValueKey('personal-info-last-name')), 'Guest');
-    await tester.tap(find.byKey(const ValueKey('guest-pass-seat')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Ground · A1').last);
-    await tester.pumpAndSettle();
+    await _fill(tester);
     await tester.tap(find.byKey(const ValueKey('guest-pass-days-more')));
     await tester.pumpAndSettle();
     expect(find.textContaining('2 ×'), findsOneWidget, reason: 'the total says what will be charged');
 
-    await tester.ensureVisible(find.byKey(const ValueKey('personal-info-save')));
-    await tester.tap(find.byKey(const ValueKey('personal-info-save')));
-    await tester.pumpAndSettle();
+    await _save(tester);
 
     final sale = passes.sold.single;
     expect(sale.guest['first_name'], 'Gina');
@@ -170,15 +194,56 @@ void main() {
   testWidgets('without a place the pass is not sent', (tester) async {
     final passes = _Passes();
     await _pump(tester, passes, {WorkspacePermission.issueInvoices});
-    await tester.tap(find.byKey(const ValueKey('guest-pass-sell')));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('personal-info-first-name')), 'Gina');
-    await tester.enterText(find.byKey(const ValueKey('personal-info-last-name')), 'Guest');
+    await _guest(tester);
     expect(find.text('Choose a place.'), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const ValueKey('personal-info-save')));
-    await tester.tap(find.byKey(const ValueKey('personal-info-save')));
-    await tester.pumpAndSettle();
+    await _save(tester);
     expect(passes.sold, isEmpty);
+  });
+
+  testWidgets('a sale refused for what the invoice lacks names it and leads to where it is entered', (tester) async {
+    final passes = _Passes()
+      ..saleRefusals.add(
+        const PostgrestException(message: 'refused', code: DkCode.dki01, details: 'seller_region,seller_address'),
+      );
+    await _pump(tester, passes, {WorkspacePermission.issueInvoices, WorkspacePermission.workspaceSettings});
+    await _fill(tester);
+    expect(find.byKey(const ValueKey('invoice-missing-essentials')), findsNothing);
+    await _save(tester);
+
+    final notice = find.byKey(const ValueKey('invoice-missing-essentials'));
+    expect(find.descendant(of: notice, matching: find.textContaining("The region of the business's address")), findsOneWidget);
+    expect(find.descendant(of: notice, matching: find.textContaining("The business's postal address")), findsOneWidget);
+    expect(find.byKey(const ValueKey('inline-banner-action')), findsOneWidget);
+    expect(find.textContaining('The place may be taken'), findsNothing, reason: 'the place is not what stops the sale');
+
+    await _save(tester);
+    expect(notice, findsNothing);
+    expect(find.textContaining('Pass sold'), findsOneWidget);
+    expect(passes.sold.map((s) => s.requestId).toSet(), hasLength(1), reason: 'it is the same sale, sent again');
+  });
+
+  testWidgets('who sells and may not change the business reads what is missing and who can enter it', (tester) async {
+    final passes = _Passes()
+      ..saleRefusals.add(const PostgrestException(message: 'refused', code: DkCode.dki01, details: 'seller_address'));
+    await _pump(tester, passes, {WorkspacePermission.issueInvoices});
+    await _fill(tester);
+    await _save(tester);
+    expect(find.textContaining("The business's postal address"), findsOneWidget);
+    expect(find.byKey(const ValueKey('inline-banner-action')), findsNothing);
+  });
+
+  testWidgets('another refusal speaks of the place and the opening hours, and reads again what is taken', (tester) async {
+    final passes = _Passes()..saleRefusals.add(const PostgrestException(message: 'refused', code: PgCode.raiseException));
+    await _pump(tester, passes, {WorkspacePermission.issueInvoices});
+    await _fill(tester);
+    passes.taken = {'seat-1'};
+    await _save(tester);
+    expect(find.textContaining('The place may be taken'), findsOneWidget);
+    expect(find.text('Ground · A1 (taken at this time)'), findsOneWidget);
+    expect(find.byKey(const ValueKey('guest-pass-problem')), findsOneWidget);
+    await _save(tester);
+    expect(passes.sold, hasLength(1), reason: 'a pass for a taken place is not sent');
+    expect(find.byKey(const ValueKey('invoice-missing-essentials')), findsNothing);
   });
 
   // #3829 — whoever sells revokes a selection, one pass after another, with

@@ -395,6 +395,9 @@ Un invité qui n'est pas membre prend une place pour une journée ou quelques he
 - Révoquer annule les réservations qui n'ont pas encore commencé. Les jours déjà commencés restent, et aucun argent ne bouge : corrigez la facture de l'invité sur sa page s'il doit être remboursé.
 - **Révoqués, facture non corrigée** liste les pass révoqués dont la facture attend encore sa correction ; **Ouvrir la facture** vous y mène.
 - Un pass à l'heure vaut pour une journée ; un pass à la journée dure de 1 à 31 jours.
+- Les places sont rangées étage par étage ; une place réservée ou fermée pendant la durée du pass est signalée et ne peut pas être choisie.
+- Un pass marqué **Payé à l'accueil** laisse une facture payée, sans rien à rapprocher.
+- Si les informations de l'établissement pour les factures sont incomplètes, la vente est refusée, nomme ce qui manque et montre où le saisir.
 
 **Voir aussi:** [La page Ventes](help:user.money.sales) · [Suivre une facture](help:user.invoicing.open)
 

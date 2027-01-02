@@ -2962,6 +2962,9 @@ A guest who is not a member takes a place for a day or a few hours, pays at the 
 - Revoking cancels the bookings that have not started yet. The days already started stay, and no money moves: correct the guest's invoice on its page if they are owed money back.
 - **Revoked, invoice not corrected** lists the revoked passes whose invoice still waits for its correction; **Open the invoice** takes you there.
 - An hourly pass is for one day; a day pass lasts 1 to 31 days.
+- The places stand floor by floor; one that is booked or closed at the time of the pass is marked and cannot be chosen.
+- A pass marked **Paid at the desk** leaves a paid invoice, with nothing more to match.
+- If the business's details for invoices are incomplete, the sale is refused, names what is missing and shows where it is entered.
 
 **See also:** [The Sales page](help:user.money.sales) · [Follow one invoice](help:user.invoicing.open)
 
@@ -6697,7 +6700,7 @@ Your passes, trials, single sessions and memberships in the business you are in:
 
 1. Open **Classes** and tap **What I hold**, or choose it behind the three dots of [My finances](app:/me/data?view=finances).
 2. Each pass shows the sessions left of those it was sold with, and the day it is valid until; a membership with a quota shows the sessions used this week or this month.
-3. Under **Monthly subscriptions**, each shows its price a month, the next month billed, and the day a pause, a cancellation or an end takes effect.
+3. Under **Monthly subscriptions**, each shows its price a month, the month that runs, the next month billed, and the day a pause, a cancellation or an end takes effect. **End subscription** ends one with the month that runs, without a reason; the question names the last day.
 
 **Good to know**
 
@@ -7027,7 +7030,7 @@ Somebody you have only invoiced so far is found too when you book or sell and ma
 1. Open **Clients** from the menu, in the studio's group.
 2. Type part of a name in the filter to find someone, or tap **Holding something** to keep those who hold a pass or a membership now.
 3. Tap a column's header to sort by it: **Until** puts what ends first at the top.
-4. To sell before any booking, tap **Sell a pass**. Type the client's name and pick them, choose the product (each shows its price with VAT and what it gives), and tap **Sell a pass**. The invoice is written, and the pass counts once it is paid.
+4. To sell before any booking, tap **Sell a pass**. Type the client's name and pick them, choose the product (each shows its price with VAT and what it gives), and tap **Sell a pass**. The invoice is written, and the pass counts once it is paid. A membership with a price is sold by the month: choose whether it starts today or on the first of the next month, and read which days the first price covers.
 5. For someone new, tap **New client** (on a phone, under the ⋮) and book their first class or appointment. They are then in the list, and you can sell them a pass.
 6. For their invoice, open the client and tap **Address and tax details**: it opens the form of the record they already have. Somebody with an account keeps both in their own profile, and the page says so.
 
@@ -7035,8 +7038,9 @@ Somebody you have only invoiced so far is found too when you book or sell and ma
 
 - Staff who hold **Manage reservations of others** or **Manage services & packages** see every client: a person appears once booked into a session or holding something. Under **Holds**, a pass shows the sessions left, a frozen one the day its freeze ends, and one sold and not yet paid says so.
 - A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
+- On a client's page, under what they hold, each monthly subscription shows the month that runs and the next one; whoever may issue invoices ends it there with **End subscription**, and the question names the last day.
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
-- A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
+- A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. It is refused as well while the business's own details for invoices are incomplete, and names what is missing. If the connection drops, tap **Sell a pass** again: it is sold once.
 - Whoever manages the billing also finds **Valid at once, paid later** in the sale. Use it when you bill first and are paid afterwards, for example by an employer at the end of the month: the pass counts from the day of the sale, its invoice stays open, and the reason you give is kept with the pass. Leave it off when the person pays now or online: the pass then counts once it is paid.
 - The invoice of a pass and that of a month of a membership are due by the payment terms of the customer, or else by those of your business. Paid at the desk at once, it is settled, whatever day it names.
 - When the invoice of a pass is cancelled, or credit notes give it back in full, the pass ends: it pays for nothing more, and the visits made with it stay in the history. Places booked with it for later stay booked, and you decide about them. An invoice credited in part changes nothing.

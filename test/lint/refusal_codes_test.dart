@@ -81,6 +81,9 @@ const Map<String, int> _catchAllReviewed = {
   // those that wait: a row that cannot be written at all may not end the run, and its failure is kept by the handler around
   // it. Each ends the run when the server does. pgTAP 1503 to 1505 run them.
   'past_what_is_stuck.sql': 20,
+  // the credit of the months after the end of a subscription: an invoice that cannot be credited now keeps nobody from ending or
+  // leaving, and the night run tries again. Collisions are raised again. pgTAP 1610 runs it.
+  'a_subscription_every_month.sql': 1,
   // a run over many businesses and customers: a fault of the server at one of them may not stop the others. Each handler
   // leaves a collision of two runs to the next run and writes every other error down with its code, for whoever issues
   // invoices to read; none is silent. pgTAP 918 and 954 run them.

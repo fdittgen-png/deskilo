@@ -51,5 +51,12 @@
   "refusalSessionGiveBackUpcoming": "Questa prenotazione è ancora da venire: la annulli invece, il che restituisce la sua sessione.",
   "refusalSessionGiveBackRefused": "Non è stato possibile restituire la sessione.",
   "deskCustomerDetails": "Indirizzo e dati fiscali",
-  "deskCustomerDetailsOwn": "Questa persona ha un account e tiene indirizzo e codice fiscale nel proprio profilo."
+  "deskCustomerDetailsOwn": "Questa persona ha un account e tiene indirizzo e codice fiscale nel proprio profilo.",
+  "membershipFirstPrice": "Il primo prezzo copre il periodo dal {from} al {to}, e dal {next} il prezzo viene chiesto ogni mese.",
+  "sellMembershipStart": "Inizio",
+  "sellMembershipFromToday": "Da oggi",
+  "sellMembershipFromNext": "Dal {date}",
+  "sellPassPaidLaterFrom": "Valida dal {date}, pagata più tardi",
+  "sellPassPaidLaterFromHint": "La tessera vale dal {date}, anche se la sua fattura non è ancora pagata. Indichi il motivo: resta registrato con la tessera.",
+  "sellPassPaidLaterFromNote": "Viene emessa una fattura per il prodotto scelto. La tessera è valida dal {date} e la sua fattura viene pagata più tardi."
 }

@@ -9,16 +9,14 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/dk_code.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/kit/result_page.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
-import '../../domain/invoice_missing.dart';
+import '../../application/refused_invoice.dart';
 import '../../providers/money_providers.dart';
 import '../screens/money_view_data.dart';
 import '../widgets/invoice_issue_runner.dart';
@@ -47,22 +45,6 @@ class MonthResultView extends ConsumerWidget {
   final Future<void> Function(String memberId) onFixCustomer;
   final Future<void> Function(List<String> missing) onFixBusiness;
 
-  static bool _isEssentialKey(String key) =>
-      key.startsWith('seller_') ||
-      key.startsWith('buyer_') ||
-      key.startsWith('vat_') ||
-      switch (InvoiceMissing.fromWire(key)) {
-        InvoiceMissing.exemptionReason || InvoiceMissing.viesUnverified => true,
-        _ => false,
-      };
-
-  /// The missing essentials DKI01's DETAIL names, a comma-separated list
-  /// (none when it names none).
-  List<String> _missingIn(Object error) => [
-    for (final key in (refusalCodeOf(error).details ?? '').split(','))
-      if (_isEssentialKey(key.trim())) key.trim(),
-  ];
-
   /// What to say of a refused customer, in the issue form's own words, and
   /// the essentials to fix when that is what refused it.
   ({String text, List<String> missing}) _reasonOf(
@@ -78,10 +60,8 @@ class MonthResultView extends ConsumerWidget {
       error,
       fallback: l10n.invoiceMonthNotIssued,
     );
-    // #3811 — DKI01 is the essentials refusal; its DETAIL names them.
-    final missing = refusalCodeOf(error).code == DkCode.dki01
-        ? _missingIn(error)
-        : const <String>[];
+    // what an invoice lacks is named by the refusal itself
+    final missing = invoiceFactsMissingIn(error);
     return (
       text: missing.isEmpty
           ? text

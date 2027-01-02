@@ -254,6 +254,10 @@
   "@classBuyBuyerName": {
     "description": "One of the things the invoice may still need, in a list of field names."
   },
+  "classBuyBusinessIncomplete": "This class cannot be sold at the moment: the business first has to complete its own details for the invoice. Please ask the business.",
+  "@classBuyBusinessIncomplete": {
+    "description": "A purchase refused: the business still lacks details of its own that its invoices must state. Said to the customer, who cannot enter them."
+  },
   "classBuyNotInvoiceable": "This business cannot invoice you with these details. Check your address and tax number, or ask the business.",
   "@classBuyNotInvoiceable": {
     "description": "A purchase refused: the business cannot issue an invoice to this person with these details."

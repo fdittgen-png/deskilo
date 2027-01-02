@@ -57,6 +57,7 @@ String _passSaleWords(AppLocalizations l10n, String? details) => switch (_reason
   _holderRequired => l10n.refusalSessionSaleHolder, // #4578: a pass rung up at the till without a customer
   _holderLeft => l10n.refusalSessionSaleHolderLeft,
   _wholeUnits => l10n.refusalSessionSaleWhole,
+  _subscriptionUnknown || _subscriptionOver => l10n.refusalSubscriptionNotEnded,
   _ => l10n.refusalSessionSaleRefused,
 };
 
@@ -321,6 +322,8 @@ const _upcoming = 'upcoming';
 const _useUnknown = 'use_unknown';
 const _giveBackShape = 'give_back_shape';
 // the reasons of a refused sale or grant 1075 raises
+const _subscriptionUnknown = 'subscription_unknown';
+const _subscriptionOver = 'not_now';
 const _saleCurrency = 'currency';
 const _creditReason = 'credit_reason';
 const _reasonTooLong = 'reason_too_long';

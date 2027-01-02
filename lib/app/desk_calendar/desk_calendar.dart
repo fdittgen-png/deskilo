@@ -5,6 +5,7 @@
 // business-calendar dates (date-only values); instants come from the
 // business's calendar, never the device's.
 import '../../core/places/plan_places.dart';
+import '../../core/text/collation.dart' show compareNatural;
 import '../../features/plan/domain/floor_plan.dart';
 import '../../features/plan/domain/seat.dart';
 import '../../features/reservations/domain/reservation.dart';
@@ -148,7 +149,7 @@ List<DeskPlace> deskPlaceRows({
     if (filter.levelId != null && plan.levelId != filter.levelId) continue;
     final rows = seats.putIfAbsent(plan.levelId, () => []);
     // #4815 -- in the order a person reads them: 2 before 10, never the plan's drawing order
-    for (final seat in [...plan.seats]..sort((a, b) => _naturalCompare(a.name, b.name))) {
+    for (final seat in [...plan.seats]..sort((a, b) => compareNatural(a.name, b.name))) {
       if (filter.kind != null && seat.resourceKind != filter.kind) continue;
       if (scope != null && !scope.inside.contains(seat.id)) continue;
       taken.add(seat.id);
@@ -174,18 +175,4 @@ List<DeskPlace> deskPlaceRows({
     (seats[place.levelId] ?? others).add(place);
   }
   return [for (final rows in seats.values) ...rows, ...others];
-}
-
-/// [a] before [b] as a person reads names: numbers by their value ("2" before "10"), the rest by its letters.
-int _naturalCompare(String a, String b) {
-  final parts = RegExp(r'\d+|\D+');
-  final x = parts.allMatches(a.toLowerCase()).map((m) => m[0]!).toList();
-  final y = parts.allMatches(b.toLowerCase()).map((m) => m[0]!).toList();
-  for (var i = 0; i < x.length && i < y.length; i++) {
-    final nx = int.tryParse(x[i]);
-    final ny = int.tryParse(y[i]);
-    final c = nx != null && ny != null ? nx.compareTo(ny) : x[i].compareTo(y[i]);
-    if (c != 0) return c;
-  }
-  return x.length.compareTo(y.length);
 }

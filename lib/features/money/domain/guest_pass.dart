@@ -7,6 +7,10 @@
 // that the server would refuse for a reason the form can name.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/text/collation.dart';
+import 'invoice_payment.dart';
+import 'payment_method.dart';
+
 /// What a pass is counted in.
 enum GuestPassUnit {
   day('day'),
@@ -95,6 +99,26 @@ class GuestPassDraft {
       DateTime(day.year, day.month, day.day, 0, startMinutes);
   DateTime get endsAt => DateTime(day.year, day.month, day.day, 0, endMinutes);
 
+  /// The payment of the pass at the desk, on the invoice of its sale: whole, by the method the seller named.
+  InvoicePaymentRequest paymentOn(
+    String invoiceId, {
+    required String workspaceId,
+    required String requestId,
+    required int amountCents,
+  }) => InvoicePaymentRequest(
+    requestId: requestId,
+    workspaceId: workspaceId,
+    invoiceId: invoiceId,
+    amountCents: amountCents,
+    method: PaymentMethod.fromWire(method) ?? PaymentMethod.other,
+    note: offer?.name ?? '',
+  );
+
+  /// The time the pass asks its place for; null while the draft names none (an end before its start, no day at all).
+  GuestPassTime? get time => endMinutes <= startMinutes || days < 1 || days > guestPassMaxDays
+      ? null
+      : (day: DateTime(day.year, day.month, day.day), startMinutes: startMinutes, endMinutes: endMinutes, days: days);
+
   /// The last calendar day the pass covers.
   DateTime get lastDay => DateTime(day.year, day.month, day.day + days - 1);
 }
@@ -114,12 +138,29 @@ GuestPassWindow guestPassWindow(DateTime businessDay, int? horizonDays) => (
       : DateTime(businessDay.year, businessDay.month, businessDay.day + horizonDays),
 );
 
+/// When a pass needs its place, on the clock of the space: from its first [day] on, for [days], each from [startMinutes] to
+/// [endMinutes] after midnight.
+typedef GuestPassTime = ({DateTime day, int startMinutes, int endMinutes, int days});
+
+/// The stays of [time], one for each day, as the instants [at] gives for a time on the clock of the space.
+List<({DateTime from, DateTime to})> guestPassStays(
+  GuestPassTime time,
+  DateTime Function(int year, int month, int day, int hour, int minute) at,
+) => [
+  for (var n = 0; n < time.days; n++)
+    (
+      from: at(time.day.year, time.day.month, time.day.day + n, time.startMinutes ~/ 60, time.startMinutes % 60),
+      to: at(time.day.year, time.day.month, time.day.day + n, time.endMinutes ~/ 60, time.endMinutes % 60),
+    ),
+];
+
 /// Why a draft cannot be sold.
 enum GuestPassProblem {
   noOffer,
   offerUnavailable,
   noSeat,
   seatUnavailable,
+  seatTaken,
   beforeToday,
   beyondHorizon,
   endBeforeStart,
@@ -130,12 +171,14 @@ enum GuestPassProblem {
 /// The draft's problems, in the order the form shows them; empty = sellable.
 /// #5237 -- with the space's [window], every day of the pass must lie in it;
 /// with the [offers] and [places] as read now, the chosen ones must still be
-/// there (an offer still on sale): a refresh never silently swaps them.
+/// there (an offer still on sale): a refresh never silently swaps them. [taken] are the places that are booked or closed
+/// at the time of the pass.
 List<GuestPassProblem> guestPassProblems(
   GuestPassDraft d, {
   GuestPassWindow? window,
   List<GuestPassOffer>? offers,
   List<GuestPassPlace>? places,
+  Set<String> taken = const {},
 }) => [
   if (d.offer == null) GuestPassProblem.noOffer,
   if (d.offer != null &&
@@ -147,6 +190,7 @@ List<GuestPassProblem> guestPassProblems(
       places != null &&
       !places.any((p) => p.seatId == d.seatId))
     GuestPassProblem.seatUnavailable,
+  if (taken.contains(d.seatId)) GuestPassProblem.seatTaken,
   if (window != null && _ordinal(d.day) < _ordinal(window.first))
     GuestPassProblem.beforeToday,
   if (window?.last case final last? when _ordinal(d.lastDay) > _ordinal(last))
@@ -218,6 +262,24 @@ class GuestPassSale {
 
 /// A place a pass can book, named the way the desk reads it.
 typedef GuestPassPlace = ({String seatId, String label});
+
+/// A seat as it is read for the sale: its [name], and the floor it stands on with that floor's place among the floors.
+typedef GuestPassSeat = ({String seatId, String name, String floor, int floorOrder});
+
+/// The [seats] as the sale lists them: floor by floor in the order of the floors, and by name on each.
+List<GuestPassPlace> guestPassPlacesOf(Iterable<GuestPassSeat> seats) {
+  final ordered = [...seats]..sort((a, b) {
+    final floor = a.floorOrder.compareTo(b.floorOrder);
+    if (floor != 0) return floor;
+    final floorName = compareNatural(a.floor, b.floor);
+    if (floorName != 0) return floorName;
+    final name = compareNatural(a.name, b.name);
+    return name != 0 ? name : a.seatId.compareTo(b.seatId);
+  });
+  return [
+    for (final s in ordered) (seatId: s.seatId, label: [s.floor, s.name].where((part) => part.isNotEmpty).join(' · ')),
+  ];
+}
 
 /// #3614 — a pass sold: who holds it, which pass, its window and price.
 class GuestPassRecord {

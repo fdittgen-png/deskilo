@@ -806,7 +806,7 @@ void main() {
         ]);
         var paid = false;
         final store = DemoDeskStore(products: (_) async => const [], invoicesOn: () => true,
-            invoice: (_, {required requestId, required holderId, required product}) async => '',
+            invoice: (_, {required requestId, required holderId, required product, month}) async => '',
             today: () => facts.today, paid: (id) => id == 'demo-studio-invoice-SBC-1' && paid, history: unpaid)
           ..seed = (memberId, _) => demoStudioHeldBy(unpaid, memberId);
         expect(store.takeClass(sale.customerId), isNull, reason: 'a pass not paid pays for no class');

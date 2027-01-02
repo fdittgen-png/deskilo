@@ -53,6 +53,7 @@ class _Directory implements ClassDirectory {
     String workspace,
     String session,
     String? product, {
+    bool monthly = false,
     required String requestId,
     PersonalInfo? buyer,
   }) => throw UnimplementedError('buying is read in class_directory_buy_test.dart');

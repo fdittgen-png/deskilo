@@ -11,6 +11,7 @@ import '../../money/domain/withdrawal_notices.dart' show WithdrawalTerms;
 import '../../profile/domain/personal_info.dart';
 import 'session_booking.dart';
 import 'session_booking_refusal.dart' show ClassBuyerField;
+import 'session_products.dart' show SessionProductKind;
 
 const _context = 'class_buy';
 
@@ -38,11 +39,15 @@ final class ClassPassOption {
     required this.name,
     required this.priceMinor,
     required this.currency,
+    this.monthly = false,
     this.withdrawal = WithdrawalTerms.unnamed,
   });
 
   final String id;
   final String name;
+
+  /// Whether the price is asked every month: a membership with a price.
+  final bool monthly;
 
   /// The pass's price in minor units of [currency]: the purchase's total.
   final int priceMinor;
@@ -186,6 +191,7 @@ ClassPassOption _pass(JsonReader p) => ClassPassOption(
   name: p.stringOr('name'),
   priceMinor: p.intOrNull('price_minor') ?? 0,
   currency: p.stringOr('currency'),
+  monthly: p.stringOr('kind') == SessionProductKind.membership.wire && (p.intOrNull('price_minor') ?? 0) > 0,
   withdrawal: WithdrawalTerms.fromReader(p.objectOrNull('withdrawal')),
 );
 

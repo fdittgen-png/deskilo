@@ -22,6 +22,11 @@ List<(String, String)> _sharedWords() {
 }
 
 void main() {
+  test('names are ordered as a person counts, whatever their case and accents', () {
+    final names = ['Desk 10', 'desk 2', 'Écran 1', 'Desk 1', 'Desk', 'Salle'];
+    expect(names..sort(compareNatural), ['Desk', 'Desk 1', 'desk 2', 'Desk 10', 'Écran 1', 'Salle']);
+  });
+
   test('each shared word folds in the app as it does on the server', () {
     final words = _sharedWords();
     expect(words.length, greaterThan(25), reason: 'the block of words is not read');

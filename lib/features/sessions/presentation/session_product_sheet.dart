@@ -174,7 +174,7 @@ class _ProductForm {
   }
 
   /// The price, its VAT inside named in the label and the amount without it below; a business that charges no VAT, or a
-  /// rate of zero, reads the price alone.
+  /// rate of zero, reads the price alone. A membership's price is read again below as it is asked: a month.
   Widget _priceField(BuildContext context, VoidCallback refresh) => Consumer(
     builder: (context, ref, _) {
       final l10n = context.l10n;
@@ -182,7 +182,7 @@ class _ProductForm {
       final vat = ref.watch(sessionProductVatProvider);
       final percent = vat.percentOf(item);
       final gross = _price().minor;
-      return AppAmountField(
+      final field = AppAmountField(
         key: const ValueKey('session-product-price'),
         controller: fields['productPrice'],
         fieldKey: 'productPrice',
@@ -199,6 +199,17 @@ class _ProductForm {
         allowNegative: false,
         isRequired: true,
         onChanged: (_) => refresh(),
+      );
+      if (kind != SessionProductKind.membership || gross == null || gross == 0) return field;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          field,
+          Text(
+            l10n.sessionSubscriptionPrice(format.money(gross, currency: currency)),
+            key: const ValueKey('session-product-price-month'),
+          ),
+        ],
       );
     },
   );

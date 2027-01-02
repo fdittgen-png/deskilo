@@ -25,6 +25,7 @@ AS $function$
        and not exists (select 1 from public.session_entitlement_freezes f
                         where f.entitlement_id = e.id and c.day between f.from_date and f.to_date)
        and not exists (select 1 from public.session_place_purchases pp where pp.entitlement_id = e.id and pp.state <> 'paid')
+       and not public.session_month_held_back(p_workspace_id, e.id)
        and (case when e.sessions_left is not null
                  then e.sessions_left >= case when e.unit = 'hour' then c.hours else 1 end
                  when (e.product ->> 'quota') is not null

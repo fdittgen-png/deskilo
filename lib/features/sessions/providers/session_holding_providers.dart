@@ -5,16 +5,29 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../../workspace/providers/workspace_core_providers.dart' show joinedRecordsProvider;
+import '../application/own_subscription_commands.dart';
+import '../data/supabase_own_subscriptions.dart';
 import '../data/supabase_session_holdings.dart';
 import '../domain/session_holdings.dart';
 
 export '../data/in_memory_session_holdings.dart' show InMemorySessionHoldings;
+export '../data/in_memory_session_subscriptions.dart' show InMemoryOwnSubscriptions;
 export '../domain/session_holdings.dart';
 export '../domain/session_products.dart' show SessionProductKind, SessionQuotaPeriod; // the words a holding is read in
 
 /// Where holdings are read. The Demo overrides it.
 final sessionHoldingsPortProvider = Provider<SessionHoldingsPort>(
   (ref) => SupabaseSessionHoldings(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// Where a person ends their own subscription. The Demo overrides it.
+final ownSubscriptionsPortProvider = Provider<OwnSubscriptionsPort>(
+  (ref) => SupabaseOwnSubscriptions(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// Ends a person's own subscriptions, one request id per attempt until it is answered.
+final ownSubscriptionCommandsProvider = Provider<OwnSubscriptionCommands>(
+  (ref) => OwnSubscriptionCommands(ref.watch(ownSubscriptionsPortProvider)),
 );
 
 /// What a member holds in a business, with the used and ended ones that stayed on the records joined into theirs.

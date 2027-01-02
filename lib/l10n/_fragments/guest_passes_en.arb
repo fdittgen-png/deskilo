@@ -182,6 +182,19 @@
   "@guestPassProblemOfferUnavailable": {
     "description": "#5237 guest pass sale: days of the pass, its payment and its summary"
   },
+  "guestPassSeatTaken": "{place} (taken at this time)",
+  "@guestPassSeatTaken": {
+    "description": "A place in the list of a guest pass sale that is booked or closed at the time of the pass; it cannot be chosen.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "guestPassProblemSeatTaken": "This place is taken at the time of the pass. Choose another place or another time.",
+  "@guestPassProblemSeatTaken": {
+    "description": "Why a guest pass cannot be sold: the chosen place is booked or closed at the time of the pass."
+  },
   "guestPassProblemSeatUnavailable": "This place can no longer be booked. Choose another place.",
   "@guestPassProblemSeatUnavailable": {
     "description": "#5237 guest pass sale: days of the pass, its payment and its summary"

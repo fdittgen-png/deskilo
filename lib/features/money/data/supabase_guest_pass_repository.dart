@@ -4,6 +4,7 @@
 // (guest_pass_offers under its select policy; save_guest_pass_offer and
 // sell_guest_pass, 0685; revoke_guest_pass, 0749).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
@@ -43,22 +44,11 @@ class SupabaseGuestPassRepository implements GuestPassRepository {
   Future<List<GuestPassPlace>> places(String workspaceId) async {
     final rows = await fetchConfigurationList(table: ServerTable.seats, build: () => _client
         .from(ServerTable.seats)
-        .select('id, name, desks(offices(levels(name)))')
+        .select('id, name, desks(offices(levels(name, sort_order)))')
         .eq('workspace_id', workspaceId)
         .order('name', ascending: true)
         .order('id', ascending: true));
-    String level(Map<String, Object?> r) {
-      final desk = JsonReader.orEmpty(r).objectOrAbsent('desks');
-      return desk.objectOrAbsent('offices').objectOrAbsent('levels').stringOr('name');
-    }
-
-    return [
-      for (final r in rows)
-        (
-          seatId: r['id'] as String,
-          label: [level(r), r['name'] as String? ?? ''].where((s) => s.isNotEmpty).join(' · '),
-        ),
-    ];
+    return guestPassPlacesOf([for (final r in rows) guestPassSeatOf(r)]);
   }
 
   @override
@@ -117,4 +107,17 @@ class SupabaseGuestPassRepository implements GuestPassRepository {
     final cancelled = (row! as Map)['cancelled_reservation_ids'];
     return cancelled is List ? cancelled.length : 0;
   }
+}
+
+/// The seat in [row], a row of the seats with its table, room and floor.
+@visibleForTesting
+GuestPassSeat guestPassSeatOf(Map<String, Object?> row) {
+  final seat = JsonReader.orEmpty(row);
+  final floor = seat.objectOrAbsent('desks').objectOrAbsent('offices').objectOrAbsent('levels');
+  return (
+    seatId: row['id'] as String,
+    name: seat.stringOr('name'),
+    floor: floor.stringOr('name'),
+    floorOrder: floor.intOrNull('sort_order') ?? 0,
+  );
 }
