@@ -18,10 +18,12 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../workspace/providers/business_date_provider.dart' show businessDateOfProvider;
 import '../../domain/book_period_days.dart';
 import '../../providers/book_period_providers.dart';
 import '../../providers/business_day_provider.dart';
 import 'accounting_export_sheet.dart' show accountingFormatNameOf;
+import 'closing_warnings.dart';
 import 'premises_lease_dialogs.dart';
 
 Future<void> showBookPeriodsSheet(
@@ -53,6 +55,62 @@ class BookPeriodsButton extends StatelessWidget {
           showBookPeriodsSheet(context, workspaceId, isOwner: isOwner),
       icon: const Icon(Icons.lock_clock_outlined),
       label: Text(context.l10n.bookPeriodsTitle),
+    );
+  }
+}
+
+/// A period with its days, how it stands, who closed it and the door to open it again.
+class _PeriodCard extends ConsumerWidget {
+  const _PeriodCard({required this.period, required this.onReopen});
+
+  final BookPeriod period;
+
+  /// Asks for the reason and reopens the period; null for whoever may not.
+  final VoidCallback? onReopen;
+
+  /// Who closed a period, and the business's [day] of it; the day alone where nobody is named.
+  String _closedLine(BuildContext context, String name, DateTime day) {
+    final on = appFormatOf(context).dates(DateShape.date).format(day);
+    return name.isEmpty ? context.l10n.bookPeriodsClosedOn(on) : context.l10n.bookPeriodsClosedBy(name, on);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final p = period;
+    return Card(
+      key: ValueKey('book-period-${p.id}'),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${appFormatOf(context).dates(DateShape.date).format(p.from)} – ${appFormatOf(context).dates(DateShape.date).format(p.to)}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Text(
+              p.closed
+                  ? (p.reason == BookPeriodReason.vatFiled
+                        ? l10n.bookPeriodsClosedVat
+                        : l10n.bookPeriodsClosedOwner)
+                  : l10n.bookPeriodsReopened(p.reopenReason),
+              key: ValueKey('book-period-state-${p.id}'),
+            ),
+            if (p.closedAt case final at? when p.closed)
+              Text(
+                _closedLine(context, p.closedBy, ref.watch(businessDateOfProvider)(at)),
+                key: ValueKey('book-period-by-${p.id}'),
+              ),
+            if (onReopen != null && p.closed)
+              TextButton(
+                key: ValueKey('book-period-reopen-${p.id}'),
+                onPressed: onReopen,
+                child: Text(l10n.bookPeriodsReopen),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -126,38 +184,9 @@ class BookPeriodsView extends ConsumerWidget {
               if (o.periods.isEmpty)
                 Text(l10n.bookPeriodsEmpty, key: const ValueKey('book-periods-empty')),
               for (final p in o.periods)
-                Card(
-                  key: ValueKey('book-period-${p.id}'),
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${appFormatOf(context).dates(DateShape.date).format(p.from)} – ${appFormatOf(context).dates(DateShape.date).format(p.to)}',
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        Text(
-                          p.closed
-                              ? (p.reason == BookPeriodReason.vatFiled
-                                    ? l10n.bookPeriodsClosedVat
-                                    : l10n.bookPeriodsClosedOwner)
-                              : l10n.bookPeriodsReopened(p.reopenReason),
-                          key: ValueKey('book-period-state-${p.id}'),
-                        ),
-                        if (isOwner && p.closed)
-                          TextButton(
-                            key: ValueKey('book-period-reopen-${p.id}'),
-                            onPressed: () => _change(
-                              context,
-                              ref,
-                              () => _showReopenDialog(context, workspaceId, p),
-                            ),
-                            child: Text(l10n.bookPeriodsReopen),
-                          ),
-                      ],
-                    ),
-                  ),
+                _PeriodCard(
+                  period: p,
+                  onReopen: isOwner ? () => _change(context, ref, () => _showReopenDialog(context, workspaceId, p)) : null,
                 ),
               const SizedBox(height: AppSpacing.md),
               Text(l10n.bookPeriodsExports, style: Theme.of(context).textTheme.titleSmall),
@@ -211,8 +240,9 @@ class _CloseDialog extends ConsumerStatefulWidget {
 }
 
 class _CloseDialogState extends ConsumerState<_CloseDialog> {
-  DateTime? _from;
-  DateTime? _to;
+  /// The next days to close stand proposed; both stay changeable.
+  late DateTime? _from = widget.days.proposed;
+  late DateTime? _to = widget.days.lastDayFor(widget.days.proposed);
   var _invalid = false;
 
   void _edit(VoidCallback change) => setState(change);
@@ -291,6 +321,8 @@ class _CloseDialogState extends ConsumerState<_CloseDialog> {
               opensAt: widget.days.lastDayFor(_from ?? proposed),
               onPicked: (d) => _edit(() => _to = d),
             ),
+            if ((_from, _to) case (final from?, final to?))
+              ClosingWarnings(days: (workspaceId: widget.workspaceId, from: from, to: to)),
             if (_invalid)
               Text(
                 l10n.bookPeriodsInvalid,

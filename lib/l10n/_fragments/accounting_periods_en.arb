@@ -11,7 +11,7 @@
   "@bookPeriodsTitle": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsIntro": "A closed period is final: no invoice issued inside it can be voided and no payment dated inside it can be matched. Corrections go to the open period, for example a credit note. Every accounting export is logged below.",
+  "bookPeriodsIntro": "While a period is closed, no invoice issued inside it can be voided and no payment dated inside it can be matched. Corrections go to the open period, for example a credit note. An owner can reopen a period and says why. Every accounting export is logged below.",
   "@bookPeriodsIntro": {
     "description": "#2365 accounting periods"
   },
@@ -138,5 +138,59 @@
   "bookPeriodsExportClosed": "closed period: the same file every time",
   "@bookPeriodsExportClosed": {
     "description": "#2365 accounting periods"
+  },
+  "bookPeriodsOpenFees": "Not invoiced yet in these months: {amount} for {people, plural, =1{1 person} other{{people} people}}.",
+  "@bookPeriodsOpenFees": {
+    "description": "Closing a period of the books: the amount and the number of people whose fees and use of the months are not invoiced",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsOpenFeesUnknown": "Not known: whether everything in these months is invoiced.",
+  "@bookPeriodsOpenFeesUnknown": {
+    "description": "Closing a period: said instead of a figure when the bills of the months could not all be read"
+  },
+  "bookPeriodsDifferences": "The check of these days found {count, plural, =1{1 difference} other{{count} differences}}.",
+  "@bookPeriodsDifferences": {
+    "description": "Closing a period: how many differences the check of the chosen days lists",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsDifferencesUnknown": "Not known: whether the check of these days finds differences.",
+  "@bookPeriodsDifferencesUnknown": {
+    "description": "Closing a period: said instead of a figure when the check could not be read or not every part of it was checked"
+  },
+  "bookPeriodsCloseAnyway": "You can close the period all the same.",
+  "@bookPeriodsCloseAnyway": {
+    "description": "Closing a period: below what is still open, which warns and does not prevent the closing"
+  },
+  "bookPeriodsClosedBy": "Closed by {name} on {day}",
+  "@bookPeriodsClosedBy": {
+    "description": "A closed period: the person who closed it and the day",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookPeriodsClosedOn": "Closed on {day}",
+  "@bookPeriodsClosedOn": {
+    "description": "A closed period whose closing names nobody: the day",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -32,6 +32,8 @@ class BookPeriod {
     required this.reason,
     this.reopenedAt,
     this.reopenReason = '',
+    this.closedAt,
+    this.closedBy = '',
   });
 
   factory BookPeriod.fromJson(Object? raw) {
@@ -43,6 +45,8 @@ class BookPeriod {
       reason: BookPeriodReason.of(r.stringOrNull('reason')),
       reopenedAt: DateTime.tryParse(r.stringOr('reopened_at')),
       reopenReason: r.stringOr('reopen_reason'),
+      closedAt: DateTime.tryParse(r.stringOr('closed_at')),
+      closedBy: r.stringOr('closed_by'),
     );
   }
 
@@ -54,6 +58,12 @@ class BookPeriod {
   final BookPeriodReason reason;
   final DateTime? reopenedAt;
   final String reopenReason;
+
+  /// When it was closed; null from a server that does not say.
+  final DateTime? closedAt;
+
+  /// The name of who closed it; '' where a filed VAT return closed it or nobody is named.
+  final String closedBy;
 
   bool get closed => reopenedAt == null;
 

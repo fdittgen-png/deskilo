@@ -4971,9 +4971,34 @@
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
   },
+  "bookPeriodsCloseAnyway": "Vous pouvez quand même clôturer la période.",
+  "@bookPeriodsCloseAnyway": {
+    "description": "Closing a period: below what is still open, which warns and does not prevent the closing"
+  },
   "bookPeriodsCloseBody": "Choisissez le premier et le dernier jour. Une période qui n’est pas terminée ne peut pas être clôturée : le dernier jour possible est le {day}.",
   "@bookPeriodsCloseBody": {
     "description": "Closing a period of the books: what to choose; day is yesterday, the last day a period can end on",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookPeriodsClosedBy": "Clôturée par {name} le {day}",
+  "@bookPeriodsClosedBy": {
+    "description": "A closed period: the person who closed it and the day",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookPeriodsClosedOn": "Clôturée le {day}",
+  "@bookPeriodsClosedOn": {
+    "description": "A closed period whose closing names nobody: the day",
     "placeholders": {
       "day": {
         "type": "String"
@@ -4987,6 +5012,19 @@
   "bookPeriodsClosedVat": "Clôturée au dépôt de sa déclaration de TVA",
   "@bookPeriodsClosedVat": {
     "description": "#2365 accounting periods"
+  },
+  "bookPeriodsDifferences": "Le contrôle de ces jours a trouvé {count, plural, =1{1 écart} other{{count} écarts}}.",
+  "@bookPeriodsDifferences": {
+    "description": "Closing a period: how many differences the check of the chosen days lists",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsDifferencesUnknown": "Non connu : si le contrôle de ces jours trouve des écarts.",
+  "@bookPeriodsDifferencesUnknown": {
+    "description": "Closing a period: said instead of a figure when the check could not be read or not every part of it was checked"
   },
   "bookPeriodsEmpty": "Aucune période n'est clôturée.",
   "@bookPeriodsEmpty": {
@@ -5019,7 +5057,7 @@
   "@bookPeriodsFrom": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsIntro": "Une période clôturée est définitive : aucune facture émise dans cette période ne peut être annulée et aucun règlement daté dans cette période ne peut être rapproché. Les corrections vont dans la période ouverte, par exemple un avoir. Chaque export comptable est consigné ci-dessous.",
+  "bookPeriodsIntro": "Tant qu’une période est clôturée, aucune facture émise dans cette période ne peut être annulée et aucun règlement daté dans cette période ne peut être rapproché. Les corrections vont dans la période ouverte, par exemple un avoir. Un propriétaire peut rouvrir une période en donnant la raison. Chaque export comptable est consigné ci-dessous.",
   "@bookPeriodsIntro": {
     "description": "#2365 accounting periods"
   },
@@ -5039,6 +5077,22 @@
         "type": "String"
       }
     }
+  },
+  "bookPeriodsOpenFees": "Pas encore facturé sur ces mois : {amount} pour {people, plural, =1{1 personne} other{{people} personnes}}.",
+  "@bookPeriodsOpenFees": {
+    "description": "Closing a period of the books: the amount and the number of people whose fees and use of the months are not invoiced",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsOpenFeesUnknown": "Non connu : si tout est facturé sur ces mois.",
+  "@bookPeriodsOpenFeesUnknown": {
+    "description": "Closing a period: said instead of a figure when the bills of the months could not all be read"
   },
   "bookPeriodsReason": "Pourquoi elle est rouverte",
   "@bookPeriodsReason": {

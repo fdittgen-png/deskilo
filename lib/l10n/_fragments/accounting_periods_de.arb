@@ -11,7 +11,7 @@
   "@bookPeriodsTitle": {
     "description": "#2365 accounting periods"
   },
-  "bookPeriodsIntro": "Eine abgeschlossene Periode ist endgültig: Keine darin ausgestellte Rechnung kann storniert und keine darin datierte Zahlung zugeordnet werden. Korrekturen gehören in die offene Periode, zum Beispiel eine Gutschrift. Jeder Buchhaltungsexport wird unten protokolliert.",
+  "bookPeriodsIntro": "Solange eine Periode abgeschlossen ist, kann keine darin ausgestellte Rechnung storniert und keine darin datierte Zahlung zugeordnet werden. Korrekturen gehören in die offene Periode, zum Beispiel eine Gutschrift. Ein Eigentümer kann eine Periode wieder öffnen und nennt den Grund. Jeder Buchhaltungsexport wird unten protokolliert.",
   "@bookPeriodsIntro": {
     "description": "#2365 accounting periods"
   },
@@ -138,5 +138,59 @@
   "bookPeriodsExportClosed": "abgeschlossene Periode: immer dieselbe Datei",
   "@bookPeriodsExportClosed": {
     "description": "#2365 accounting periods"
+  },
+  "bookPeriodsOpenFees": "In diesen Monaten noch nicht berechnet: {amount} für {people, plural, =1{1 Person} other{{people} Personen}}.",
+  "@bookPeriodsOpenFees": {
+    "description": "Closing a period of the books: the amount and the number of people whose fees and use of the months are not invoiced",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsOpenFeesUnknown": "Nicht bekannt: ob in diesen Monaten alles berechnet ist.",
+  "@bookPeriodsOpenFeesUnknown": {
+    "description": "Closing a period: said instead of a figure when the bills of the months could not all be read"
+  },
+  "bookPeriodsDifferences": "Die Prüfung dieser Tage hat {count, plural, =1{1 Abweichung} other{{count} Abweichungen}} gefunden.",
+  "@bookPeriodsDifferences": {
+    "description": "Closing a period: how many differences the check of the chosen days lists",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPeriodsDifferencesUnknown": "Nicht bekannt: ob die Prüfung dieser Tage Abweichungen findet.",
+  "@bookPeriodsDifferencesUnknown": {
+    "description": "Closing a period: said instead of a figure when the check could not be read or not every part of it was checked"
+  },
+  "bookPeriodsCloseAnyway": "Sie können die Periode trotzdem abschließen.",
+  "@bookPeriodsCloseAnyway": {
+    "description": "Closing a period: below what is still open, which warns and does not prevent the closing"
+  },
+  "bookPeriodsClosedBy": "Abgeschlossen von {name} am {day}",
+  "@bookPeriodsClosedBy": {
+    "description": "A closed period: the person who closed it and the day",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookPeriodsClosedOn": "Abgeschlossen am {day}",
+  "@bookPeriodsClosedOn": {
+    "description": "A closed period whose closing names nobody: the day",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

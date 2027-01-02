@@ -5,7 +5,7 @@ import 'dart:async';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider, WidgetRef;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Provider, WidgetRef;
 import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -114,6 +114,13 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
 
   return (period: period, toInvoice: toInvoice, open: open, unchecked: unchecked);
 }
+
+/// What of a month is still to invoice, as the billing assistant lists it, for a page that asks about one month.
+final monthToInvoiceProvider = FutureProvider.autoDispose
+    .family<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked}), ({String workspaceId, String period})>(
+      (ref, month) async => _toInvoice(ref, month.workspaceId, month.period, await ref.watch(invoicesProvider.future)),
+      name: 'monthToInvoiceProvider',
+    );
 
 /// What of [period] is still to invoice in the business [workspaceId], member by member and for who left, by name; and
 /// whose bill could not be read, never taken for nothing to bill.

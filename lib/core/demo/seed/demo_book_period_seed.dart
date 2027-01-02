@@ -18,12 +18,15 @@ FakeBookPeriodRepository seedDemoBookPeriods(DateTime now, {String? actor}) =>
       // #2377 — the demo's exports name the person who made them, as the
       // server's log does.
       actorMemberId: actor,
+      actorName: 'Ada Lindqvist',
       periods: [
         BookPeriod(
           id: 'demo-period-last-year',
           from: DateTime(now.year - 1),
           to: DateTime(now.year - 1, 12, 31),
           reason: BookPeriodReason.owner,
+          closedAt: DateTime(now.year, 1, 2),
+          closedBy: 'Ada Lindqvist',
         ),
       ],
       exports: [

@@ -10452,8 +10452,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookPeriodsClose => 'Close a period';
 
   @override
+  String get bookPeriodsCloseAnyway => 'You can close the period all the same.';
+
+  @override
   String bookPeriodsCloseBody(String day) {
     return 'Choose the first and the last day. A period that has not ended cannot be closed: $day is the last day you can choose.';
+  }
+
+  @override
+  String bookPeriodsClosedBy(String name, String day) {
+    return 'Closed by $name on $day';
+  }
+
+  @override
+  String bookPeriodsClosedOn(String day) {
+    return 'Closed on $day';
   }
 
   @override
@@ -10461,6 +10474,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookPeriodsClosedVat => 'Closed when its VAT return was filed';
+
+  @override
+  String bookPeriodsDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count differences',
+      one: '1 difference',
+    );
+    return 'The check of these days found $_temp0.';
+  }
+
+  @override
+  String get bookPeriodsDifferencesUnknown =>
+      'Not known: whether the check of these days finds differences.';
 
   @override
   String get bookPeriodsEmpty => 'No period is closed.';
@@ -10482,7 +10510,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookPeriodsIntro =>
-      'A closed period is final: no invoice issued inside it can be voided and no payment dated inside it can be matched. Corrections go to the open period, for example a credit note. Every accounting export is logged below.';
+      'While a period is closed, no invoice issued inside it can be voided and no payment dated inside it can be matched. Corrections go to the open period, for example a credit note. An owner can reopen a period and says why. Every accounting export is logged below.';
 
   @override
   String get bookPeriodsInvalid =>
@@ -10495,6 +10523,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String bookPeriodsNothingYet(String day) {
     return 'Every day that is over is closed already. The next period can be closed from $day on.';
   }
+
+  @override
+  String bookPeriodsOpenFees(String amount, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: '$people people',
+      one: '1 person',
+    );
+    return 'Not invoiced yet in these months: $amount for $_temp0.';
+  }
+
+  @override
+  String get bookPeriodsOpenFeesUnknown =>
+      'Not known: whether everything in these months is invoiced.';
 
   @override
   String get bookPeriodsReason => 'Why it is reopened';

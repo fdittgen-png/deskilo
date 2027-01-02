@@ -15006,11 +15006,29 @@ abstract class AppLocalizations {
   /// **'Close a period'**
   String get bookPeriodsClose;
 
+  /// Closing a period: below what is still open, which warns and does not prevent the closing
+  ///
+  /// In en, this message translates to:
+  /// **'You can close the period all the same.'**
+  String get bookPeriodsCloseAnyway;
+
   /// Closing a period of the books: what to choose; day is yesterday, the last day a period can end on
   ///
   /// In en, this message translates to:
   /// **'Choose the first and the last day. A period that has not ended cannot be closed: {day} is the last day you can choose.'**
   String bookPeriodsCloseBody(String day);
+
+  /// A closed period: the person who closed it and the day
+  ///
+  /// In en, this message translates to:
+  /// **'Closed by {name} on {day}'**
+  String bookPeriodsClosedBy(String name, String day);
+
+  /// A closed period whose closing names nobody: the day
+  ///
+  /// In en, this message translates to:
+  /// **'Closed on {day}'**
+  String bookPeriodsClosedOn(String day);
 
   /// #2365 accounting periods
   ///
@@ -15023,6 +15041,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Closed when its VAT return was filed'**
   String get bookPeriodsClosedVat;
+
+  /// Closing a period: how many differences the check of the chosen days lists
+  ///
+  /// In en, this message translates to:
+  /// **'The check of these days found {count, plural, =1{1 difference} other{{count} differences}}.'**
+  String bookPeriodsDifferences(int count);
+
+  /// Closing a period: said instead of a figure when the check could not be read or not every part of it was checked
+  ///
+  /// In en, this message translates to:
+  /// **'Not known: whether the check of these days finds differences.'**
+  String get bookPeriodsDifferencesUnknown;
 
   /// #2365 accounting periods
   ///
@@ -15057,7 +15087,7 @@ abstract class AppLocalizations {
   /// #2365 accounting periods
   ///
   /// In en, this message translates to:
-  /// **'A closed period is final: no invoice issued inside it can be voided and no payment dated inside it can be matched. Corrections go to the open period, for example a credit note. Every accounting export is logged below.'**
+  /// **'While a period is closed, no invoice issued inside it can be voided and no payment dated inside it can be matched. Corrections go to the open period, for example a credit note. An owner can reopen a period and says why. Every accounting export is logged below.'**
   String get bookPeriodsIntro;
 
   /// #2365 accounting periods
@@ -15077,6 +15107,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every day that is over is closed already. The next period can be closed from {day} on.'**
   String bookPeriodsNothingYet(String day);
+
+  /// Closing a period of the books: the amount and the number of people whose fees and use of the months are not invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'Not invoiced yet in these months: {amount} for {people, plural, =1{1 person} other{{people} people}}.'**
+  String bookPeriodsOpenFees(String amount, int people);
+
+  /// Closing a period: said instead of a figure when the bills of the months could not all be read
+  ///
+  /// In en, this message translates to:
+  /// **'Not known: whether everything in these months is invoiced.'**
+  String get bookPeriodsOpenFeesUnknown;
 
   /// #2365 accounting periods
   ///

@@ -10554,8 +10554,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookPeriodsClose => 'Periode abschließen';
 
   @override
+  String get bookPeriodsCloseAnyway =>
+      'Sie können die Periode trotzdem abschließen.';
+
+  @override
   String bookPeriodsCloseBody(String day) {
     return 'Wählen Sie den ersten und den letzten Tag. Eine Periode, die noch nicht zu Ende ist, kann nicht abgeschlossen werden: Der letzte wählbare Tag ist der $day.';
+  }
+
+  @override
+  String bookPeriodsClosedBy(String name, String day) {
+    return 'Abgeschlossen von $name am $day';
+  }
+
+  @override
+  String bookPeriodsClosedOn(String day) {
+    return 'Abgeschlossen am $day';
   }
 
   @override
@@ -10564,6 +10578,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bookPeriodsClosedVat =>
       'Mit Abgabe der Umsatzsteuererklärung abgeschlossen';
+
+  @override
+  String bookPeriodsDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Abweichungen',
+      one: '1 Abweichung',
+    );
+    return 'Die Prüfung dieser Tage hat $_temp0 gefunden.';
+  }
+
+  @override
+  String get bookPeriodsDifferencesUnknown =>
+      'Nicht bekannt: ob die Prüfung dieser Tage Abweichungen findet.';
 
   @override
   String get bookPeriodsEmpty => 'Keine Periode ist abgeschlossen.';
@@ -10585,7 +10614,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookPeriodsIntro =>
-      'Eine abgeschlossene Periode ist endgültig: Keine darin ausgestellte Rechnung kann storniert und keine darin datierte Zahlung zugeordnet werden. Korrekturen gehören in die offene Periode, zum Beispiel eine Gutschrift. Jeder Buchhaltungsexport wird unten protokolliert.';
+      'Solange eine Periode abgeschlossen ist, kann keine darin ausgestellte Rechnung storniert und keine darin datierte Zahlung zugeordnet werden. Korrekturen gehören in die offene Periode, zum Beispiel eine Gutschrift. Ein Eigentümer kann eine Periode wieder öffnen und nennt den Grund. Jeder Buchhaltungsexport wird unten protokolliert.';
 
   @override
   String get bookPeriodsInvalid =>
@@ -10598,6 +10627,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String bookPeriodsNothingYet(String day) {
     return 'Alle vergangenen Tage sind schon abgeschlossen. Die nächste Periode können Sie ab dem $day abschließen.';
   }
+
+  @override
+  String bookPeriodsOpenFees(String amount, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: '$people Personen',
+      one: '1 Person',
+    );
+    return 'In diesen Monaten noch nicht berechnet: $amount für $_temp0.';
+  }
+
+  @override
+  String get bookPeriodsOpenFeesUnknown =>
+      'Nicht bekannt: ob in diesen Monaten alles berechnet ist.';
 
   @override
   String get bookPeriodsReason => 'Warum sie wieder geöffnet wird';

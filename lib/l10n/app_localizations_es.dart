@@ -10512,8 +10512,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bookPeriodsClose => 'Cerrar un periodo';
 
   @override
+  String get bookPeriodsCloseAnyway => 'Aun así puede cerrar el periodo.';
+
+  @override
   String bookPeriodsCloseBody(String day) {
     return 'Elija el primer y el último día. Un periodo que no ha terminado no se puede cerrar: el último día que puede elegir es el $day.';
+  }
+
+  @override
+  String bookPeriodsClosedBy(String name, String day) {
+    return 'Cerrado por $name el $day';
+  }
+
+  @override
+  String bookPeriodsClosedOn(String day) {
+    return 'Cerrado el $day';
   }
 
   @override
@@ -10522,6 +10535,21 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bookPeriodsClosedVat =>
       'Cerrado al presentar su declaración de IVA';
+
+  @override
+  String bookPeriodsDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count diferencias',
+      one: '1 diferencia',
+    );
+    return 'El control de estos días encontró $_temp0.';
+  }
+
+  @override
+  String get bookPeriodsDifferencesUnknown =>
+      'No se sabe si el control de estos días encuentra diferencias.';
 
   @override
   String get bookPeriodsEmpty => 'Ningún periodo está cerrado.';
@@ -10543,7 +10571,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bookPeriodsIntro =>
-      'Un periodo cerrado es definitivo: no se puede anular ninguna factura emitida en él ni conciliar ningún cobro fechado en él. Las correcciones van al periodo abierto, por ejemplo una factura rectificativa. Cada exportación contable queda registrada abajo.';
+      'Mientras un periodo está cerrado, no se puede anular ninguna factura emitida en él ni conciliar ningún cobro fechado en él. Las correcciones van al periodo abierto, por ejemplo una factura rectificativa. Un propietario puede reabrir un periodo indicando el motivo. Cada exportación contable queda registrada abajo.';
 
   @override
   String get bookPeriodsInvalid =>
@@ -10556,6 +10584,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String bookPeriodsNothingYet(String day) {
     return 'Todos los días pasados ya están cerrados. Podrá cerrar el próximo periodo a partir del $day.';
   }
+
+  @override
+  String bookPeriodsOpenFees(String amount, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: '$people personas',
+      one: '1 persona',
+    );
+    return 'Sin facturar todavía en estos meses: $amount de $_temp0.';
+  }
+
+  @override
+  String get bookPeriodsOpenFeesUnknown =>
+      'No se sabe si todo está facturado en estos meses.';
 
   @override
   String get bookPeriodsReason => 'Por qué se reabre';

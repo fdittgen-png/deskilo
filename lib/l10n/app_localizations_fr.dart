@@ -10564,8 +10564,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookPeriodsClose => 'Clôturer une période';
 
   @override
+  String get bookPeriodsCloseAnyway =>
+      'Vous pouvez quand même clôturer la période.';
+
+  @override
   String bookPeriodsCloseBody(String day) {
     return 'Choisissez le premier et le dernier jour. Une période qui n’est pas terminée ne peut pas être clôturée : le dernier jour possible est le $day.';
+  }
+
+  @override
+  String bookPeriodsClosedBy(String name, String day) {
+    return 'Clôturée par $name le $day';
+  }
+
+  @override
+  String bookPeriodsClosedOn(String day) {
+    return 'Clôturée le $day';
   }
 
   @override
@@ -10574,6 +10588,21 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bookPeriodsClosedVat =>
       'Clôturée au dépôt de sa déclaration de TVA';
+
+  @override
+  String bookPeriodsDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count écarts',
+      one: '1 écart',
+    );
+    return 'Le contrôle de ces jours a trouvé $_temp0.';
+  }
+
+  @override
+  String get bookPeriodsDifferencesUnknown =>
+      'Non connu : si le contrôle de ces jours trouve des écarts.';
 
   @override
   String get bookPeriodsEmpty => 'Aucune période n\'est clôturée.';
@@ -10595,7 +10624,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bookPeriodsIntro =>
-      'Une période clôturée est définitive : aucune facture émise dans cette période ne peut être annulée et aucun règlement daté dans cette période ne peut être rapproché. Les corrections vont dans la période ouverte, par exemple un avoir. Chaque export comptable est consigné ci-dessous.';
+      'Tant qu’une période est clôturée, aucune facture émise dans cette période ne peut être annulée et aucun règlement daté dans cette période ne peut être rapproché. Les corrections vont dans la période ouverte, par exemple un avoir. Un propriétaire peut rouvrir une période en donnant la raison. Chaque export comptable est consigné ci-dessous.';
 
   @override
   String get bookPeriodsInvalid =>
@@ -10608,6 +10637,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String bookPeriodsNothingYet(String day) {
     return 'Tous les jours passés sont déjà clôturés. Vous pourrez clôturer la prochaine période à partir du $day.';
   }
+
+  @override
+  String bookPeriodsOpenFees(String amount, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      people,
+      locale: localeName,
+      other: '$people personnes',
+      one: '1 personne',
+    );
+    return 'Pas encore facturé sur ces mois : $amount pour $_temp0.';
+  }
+
+  @override
+  String get bookPeriodsOpenFeesUnknown =>
+      'Non connu : si tout est facturé sur ces mois.';
 
   @override
   String get bookPeriodsReason => 'Pourquoi elle est rouverte';
