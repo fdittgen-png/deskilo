@@ -206,6 +206,13 @@ void main() {
       expect(billPartOf(month, InvoiceKind.full).totalCents, 17470);
     });
 
+    test('of 0.00 alone is stated as it is', () {
+      const free = (lines: [InvoiceLine(kind: 'service', label: 'Free trial', amountCents: 0)], totalCents: 0);
+      expect(billPartOf(free, InvoiceKind.full).lines, hasLength(1));
+      expect(billPartOf(free, InvoiceKind.usage).lines, hasLength(1));
+      expect(billPartOf(free, InvoiceKind.subscription).lines, isEmpty);
+    });
+
     test('is nothing when it holds credits alone', () {
       const own = (lines: [_expense], totalCents: -8750);
       for (final kind in [InvoiceKind.full, InvoiceKind.usage, InvoiceKind.subscription]) {

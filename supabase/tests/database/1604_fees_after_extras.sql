@@ -5,7 +5,7 @@
 -- Worked out by hand: a plan of 100 % costs 100.00 and one of 50 % costs 50.00. Person 2 (100 %) has 74.70 of extras. Person 3
 -- (50 %) has 87.50 of an approved expense. The owner (no plan) has 87.50 of their own. 100.00 + 50.00 = 150.00 of fees.
 begin;
-select plan(27);
+select plan(36);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005943' || lpad(n::text, 4, '0'))::uuid;
 $$;
@@ -25,7 +25,7 @@ begin
 end $f$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-       'fees-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 4) n;
+       'fees-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 5) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, street, city, postal_code,
                                vat_regime, legal_id, vat_regime_confirmed_at, billing_rules, feature_flags, vat_id)
 values (pg_temp.u(101), 'Atelier', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '1 Synthetic Street', 'Capital', '1000',
@@ -40,11 +40,11 @@ insert into public.fee_bands (workspace_id, from_pct, to_pct, fee_cents, overage
 values (pg_temp.u(101), 0, 50, 5000, 1000), (pg_temp.u(101), 50, 100, 10000, 1000);
 update public.profiles set display_name = 'Person ' || right(id::text, 1), first_name = 'Synthetic', last_name = 'Person ' || right(id::text, 1),
        country_code = 'FR', street = '2 Synthetic Street', city = 'Capital', postal_code = '1000', legal_id = 'REG-C'
- where id in (select pg_temp.u(n) from generate_series(1, 4) n);
+ where id in (select pg_temp.u(n) from generate_series(1, 5) n);
 delete from public.members where workspace_id = pg_temp.u(101);
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, subscription_pct, overage_policy, joined_at, customer_capacity)
 select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 1, 'active', pct, 'blocked', '2020-01-01', 'business'
-  from (values (1, 0), (2, 100), (3, 50), (4, 100)) as s(n, pct);
+  from (values (1, 0), (2, 100), (3, 50), (4, 100), (5, 0)) as s(n, pct);
 create function pg_temp.first(p_months int) returns date language sql as $f$
   select (date_trunc('month', public.workspace_today(pg_temp.u(101))) + make_interval(months => p_months))::date $f$;
 create function pg_temp.month() returns text language sql as $f$ select to_char(pg_temp.first(-1), 'YYYY-MM') $f$;
@@ -80,6 +80,8 @@ select ok(not pg_temp.try(202, 'subscription'), 'a second night issues no second
 select ok(pg_temp.issue(1, 204, 'subscription') not like 'ERR%', 'a fee issued by hand');
 select ok(not pg_temp.try(204, 'subscription'), 'is not issued again at night');
 select lives_ok($$ select public.billing_business_run(pg_temp.u(101)) $$, 'a whole night run goes through');
+select is(public.billing_business_run(pg_temp.u(101)), 0, 'a second night invoices nothing');
+select is(pg_temp.standing(202), 'subscription 10000 Person 1, usage 7470 Person 1', 'the fee beside the extras still stands once');
 select is((select max(n) from (select count(*) n from public.invoices where workspace_id = pg_temp.u(101) and voided_at is null
              group by member_id, period, kind) c), 1::bigint, 'and nobody has two invoices of a kind for a month');
 
@@ -97,6 +99,18 @@ select ok(pg_temp.standing(203) in ('none', 'subscription 5000 Person 1'), 'of t
 select ok(pg_temp.standing(203) <> 'none' or pg_temp.try(203, 'subscription'), 'the fee of 50.00 is issued');
 select ok(not pg_temp.try(203, 'usage'), 'and the 87.50 beside it make no credit note');
 select is(pg_temp.standing(203), 'subscription 5000 Person 1', 'the fee stands alone');
+
+-- ── a month of 0.00 ──
+select throws_ok(format($$ insert into public.ledger_entries (workspace_id, member_id, kind, category, description, amount_cents, period)
+  values (%L, %L, 'charge', 'service', 'Free trial', 0, %L) $$, pg_temp.u(101), pg_temp.u(205), pg_temp.month()), '23514', null, 'the account takes no entry of 0.00');
+select is(pg_temp.total(205), '0', 'so a month of 0.00 is one without a line');
+select is(pg_temp.issue(1, 205, 'full'), 'ERR DKN02', 'which is nothing to invoice');
+select ok(not pg_temp.try(205, 'usage'), 'nor at night');
+select is(pg_temp.standing(205), 'none', 'so there is no invoice of 0.00');
+select set_config('deskilo.billing_run', pg_temp.u(101)::text, true);
+select ok(public.billing_invoice_try(pg_temp.u(101), pg_temp.u(205), pg_temp.month(), 'usage', true), 'unless the business wants one each month');
+select set_config('deskilo.billing_run', '', true);
+select is(pg_temp.standing(205), 'usage 0 Person 1', 'and then it stands for 0.00');
 
 -- ── a document that takes the place of another ──
 select ok(pg_temp.issue(1, 202, 'usage', (select id from public.invoices where member_id = pg_temp.u(202) and kind = 'usage')) not like 'ERR%', 'the extras are corrected');

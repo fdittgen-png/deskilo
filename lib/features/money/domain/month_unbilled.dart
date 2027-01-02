@@ -17,14 +17,15 @@ bool lineBelongsTo(InvoiceLine line, InvoiceKind kind) => switch (kind) {
     };
 
 /// The lines and the total of [bill], a whole month, that an invoice of [kind] states: what a page shows before it is
-/// issued is what is issued. Empty when [kind] is null, as invoices hold the whole month already, and when none of them is a charge: a month with credits alone makes no document, and the
-/// credit stays on the account (the server's own rule, `invoice_lines_for`).
+/// issued is what is issued. Empty when [kind] is null, as invoices hold the whole month already, and when it holds
+/// credits and no charge: a month with credits alone makes no document (the server's own rule, `invoice_lines_for`).
 ({List<InvoiceLine> lines, int totalCents}) billPartOf(
   ({List<InvoiceLine> lines, int totalCents}) bill,
   InvoiceKind? kind,
 ) {
   final lines = [if (kind != null) ...bill.lines.where((l) => lineBelongsTo(l, kind))];
-  if (!lines.any((l) => l.amountCents > 0)) return (lines: const [], totalCents: 0);
+  // A month of 0.00 holds no credit and is stated as it is.
+  if (lines.any((l) => l.amountCents < 0) && !lines.any((l) => l.amountCents > 0)) return (lines: const [], totalCents: 0);
   return (
     lines: lines,
     totalCents: kind == InvoiceKind.full ? bill.totalCents : lines.fold(0, (sum, l) => sum + l.amountCents + l.taxCents),
